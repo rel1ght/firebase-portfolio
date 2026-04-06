@@ -6,11 +6,15 @@ import "animate.css"
 // Components
 import Navbar from "../components/navBar"
 import Head from "../components/head"
+
 import { siteSections } from "../config/siteSections"
 import firebaseSetup from "../config/firebaseSetup"
+import logrocketSetup from "../config/logrocketSetup"
+
 export default function Index() {
   useEffect(() => {
     firebaseSetup()
+    logrocketSetup()
   }, [])
   return (
     <>
