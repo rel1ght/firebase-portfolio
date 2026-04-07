@@ -5,11 +5,19 @@ import Skills from "./skills"
 
 jest.mock("framer-motion", () => {
   const React = require("react")
+  const Passthrough = (tag) =>
+    function MotionStub({ children, ...props }) {
+      return React.createElement(tag, props, children)
+    }
   return {
-    motion: {
-      div: ({ children, ...props }) => <div {...props}>{children}</div>,
-    },
-    AnimatePresence: ({ children }) => <>{children}</>,
+    __esModule: true,
+    motion: new Proxy(
+      {},
+      {
+        get: (_, tag) => Passthrough(tag),
+      }
+    ),
+    AnimatePresence: ({ children }) => children,
   }
 })
 

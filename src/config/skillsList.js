@@ -32,9 +32,6 @@ import { GrGatsbyjs, GrGraphQl } from "react-icons/gr"
 import { CgFigma, CgPerformance } from "react-icons/cg"
 import { IoMdRocket } from "react-icons/io"
 import {
-  SiAdobeindesign,
-  SiAdobepremierepro,
-  SiAdobexd,
   SiCypress,
   SiExpress,
   SiFirebase,
@@ -47,6 +44,11 @@ import {
   SiServerless,
   SiTypescript,
 } from "react-icons/si"
+import {
+  TbBrandAdobeIndesign,
+  TbBrandAdobePremier,
+  TbBrandAdobeXd,
+} from "react-icons/tb"
 import {
   AiFillApi,
   AiFillExperiment,
@@ -304,7 +306,7 @@ export const skillDict = {
     tags: [tags.technique],
   },
   xd: {
-    icon: <SiAdobexd />,
+    icon: <TbBrandAdobeXd />,
     title: "XD",
     description: "",
     category: categories.design,
@@ -541,7 +543,7 @@ export const skillDict = {
   },
   // premiere
   premiere: {
-    icon: <SiAdobepremierepro />,
+    icon: <TbBrandAdobePremier />,
     title: "Premiere",
     description: "",
     category: categories.design,
@@ -549,7 +551,7 @@ export const skillDict = {
   },
   // inDesign
   inDesign: {
-    icon: <SiAdobeindesign />,
+    icon: <TbBrandAdobeIndesign />,
     title: "inDesign",
     description: "",
     category: categories.design,

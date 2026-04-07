@@ -5,8 +5,10 @@ import "react-tooltip/dist/react-tooltip.css"
 import "animate.css"
 // Components
 import Navbar from "../components/navBar"
-import Head from "../components/head"
+import { SiteHead } from "../components/siteHead"
 import { siteSections } from "../config/siteSections"
+
+export const Head = SiteHead
 import firebaseSetup from "../config/firebaseSetup"
 export default function FourOhFour() {
   useEffect(() => {
@@ -14,7 +16,6 @@ export default function FourOhFour() {
   }, [])
   return (
     <>
-      <Head />
       <Navbar siteSections={siteSections} />
       <div className="container-fluid d-flex align-items-center p-0 flex-bg-primary position-relative min-height-100">
         <div className="w-100 h-100 d-flex flex-column justify-content-center align-items-center">

@@ -5,9 +5,11 @@ import "react-tooltip/dist/react-tooltip.css"
 import "animate.css"
 // Components
 import Navbar from "../components/navBar"
-import Head from "../components/head"
+import { SiteHead } from "../components/siteHead"
 
 import { siteSections } from "../config/siteSections"
+
+export const Head = SiteHead
 import firebaseSetup from "../config/firebaseSetup"
 import logrocketSetup from "../config/logrocketSetup"
 
@@ -18,7 +20,6 @@ export default function Index() {
   }, [])
   return (
     <>
-      <Head />
       <Navbar siteSections={siteSections} />
       <div className="container-fluid p-0 flex-bg-primary position-relative">
         {siteSections.map((section, index) => (
