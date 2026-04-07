@@ -1,5 +1,5 @@
 import React from "react"
-
+import Fonts from "./fonts"
 /**
  * Shared document head markup for Gatsby's built-in Head API.
  * Use: `export { SiteHead as Head } from "../components/siteHead"` on each page.
@@ -35,26 +35,8 @@ export function SiteHead() {
       />
       <meta name="author" content="Tyler Manion" />
       <link rel="icon" href="/favicon.ico" />
-      <link
-        href="https://fonts.googleapis.com/css?family=Rambla&display=swap"
-        rel="stylesheet"
-      />
-      <link
-        href="https://fonts.googleapis.com/css?family=Saira+Extra+Condensed:500,700"
-        rel="stylesheet"
-      />
-      <link
-        href="https://fonts.googleapis.com/css?family=Noto+Sans+HK&display=swap"
-        rel="stylesheet"
-      />
-      <link
-        href="https://fonts.googleapis.com/css?family=Neuton&display=swap"
-        rel="stylesheet"
-      />
-      <link
-        href="https://fonts.googleapis.com/css?family=Muli:400,400i,800,800i"
-        rel="stylesheet"
-      />
+
+      <Fonts />
     </>
   )
 }
