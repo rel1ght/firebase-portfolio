@@ -1,5 +1,2 @@
-import "./node_modules/bootstrap/dist/css/bootstrap.min.css"
-import "popper.js"
-import $ from "jquery"
-import "bootstrap"
+import "./src/styles/tailwind.css"
 import "./src/styles/resume.css"

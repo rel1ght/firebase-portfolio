@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+/* Theme migrated from custom-bootstrap.scss ($theme-colors) + layout tokens */
+@theme {
+  --color-success: #58682d;
+  --color-info: #41769b;
+  --color-warning: #bd5d38;
+  --color-light: #7d8491;
+  --color-yellow: #f7db3c;
+  --color-dark: #282a36;
+  --color-portfolio-text: #acb0b9;
+  --color-portfolio-canvas: #181823;
+  --color-portfolio-nav: #282a36;
+  --color-secondary: #868e96;
+  --radius-theme: 1.5rem;
+}

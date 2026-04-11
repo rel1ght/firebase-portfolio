@@ -32,14 +32,6 @@ jest.mock("gatsby-plugin-image", () => {
   }
 })
 
-jest.mock("jquery", () => {
-  const $ = jest.fn(() => ({
-    collapse: jest.fn(),
-  }))
-  $.fn = { extend: jest.fn() }
-  return $
-})
-
 jest.mock("react-scroll", () => {
   const React = require("react")
   return {
