@@ -1,128 +1,104 @@
 import React from "react"
 import { FaLinkedinIn, FaGithub, FaFileAlt } from "react-icons/fa"
-import Typist from "react-typist-component"
 import Particles from "./particles"
-import calculateAge from "../utils/calculateAge"
 
-const typingStatements = [
-  "a designer",
-  "a developer",
-  "an artist",
-  "a maker",
-  "a team player",
-  "a knot untangler",
-  "an envelope pusher",
-  "a story teller",
-  "a problem solver",
-  "a canvas filler",
-  "a challenge seeker",
-  "a bar raiser",
-  "a brain stormer",
-  "a curve learner",
-  "a ball roller",
-  // `${calculateAge(5, 3, 1996)} years old`,
+const RESUME_HREF = "/img/Tyler Manion Resume.pdf"
+const FOCUS_CLASS_NAME =
+  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-warning"
+const PRIMARY_CTA_CLASS_NAME = `inline-flex items-center justify-center rounded-full bg-warning px-6 py-3 font-semibold text-white hover:opacity-90 ${FOCUS_CLASS_NAME}`
+const SECONDARY_CTA_CLASS_NAME = `inline-flex items-center justify-center rounded-full border border-portfolio-text px-6 py-3 font-semibold text-portfolio-text hover:border-warning hover:text-warning ${FOCUS_CLASS_NAME}`
+const TEXT_LINK_CLASS_NAME = `text-info hover:text-warning ${FOCUS_CLASS_NAME}`
+
+const SOCIAL_LINKS = [
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/tylermanion/",
+    Icon: FaLinkedinIn,
+    ariaLabel: "LinkedIn (opens in new tab)",
+  },
+  {
+    label: "GitHub",
+    href: "https://github.com/rel1ght",
+    Icon: FaGithub,
+    ariaLabel: "GitHub (opens in new tab)",
+  },
+  {
+    label: "Résumé",
+    href: RESUME_HREF,
+    Icon: FaFileAlt,
+    ariaLabel: "Résumé PDF (opens in new tab)",
+  },
 ]
 
 export default function About() {
   return (
     <div className="relative">
       <Particles />
-      <section
-        id="about"
-        className="pnone resume-section items-center p-3 p-lg-5"
-      >
-        <div
-          className="relative w-full"
-          style={{ zIndex: 1 }}
-          id="aboutbody"
-        >
-          <div className="hidden lg:block" id="emptydiv"></div>
-          <h2 className="pauto mb-2 mb-lg-0 pb-0 green display-4" id="hi">
-            Hi,
-          </h2>
-          <div id="extraspace">
-            <h2 className="pauto mb-2 block lg:inline">My name is&nbsp;</h2>
-            <h2 className="pauto mb-2 block text-primary display-3 lg:inline">
-              Tyler Manion
-            </h2>
-            <div className="typeStatement">
-              <h2 className="pauto mb-2 d-inline typeStatement">
-                and I&apos;m&nbsp;
-              </h2>
-              <Typist
-                loop
-                typingDelay={() => Math.max(Math.random() * 150, 40)}
-                className="inline"
-                startDelay={2000}
-                backspaceDelay={40}
-              >
-                {typingStatements.map((statement) => (
-                  <span key={statement}>
-                    <h2 className="pauto inline orange typeStatement">
-                      {statement}.
-                    </h2>
-                    <Typist.Delay ms={4000} />
-                    {/* +1 to delete period */}
-                    <Typist.Backspace count={statement.length + 1} />
-                    <Typist.Delay ms={500} />
-                  </span>
-                ))}
-                <span className="pauto wrap"></span>
-              </Typist>
-            </div>
-          </div>
-          <div className="block md:hidden" id="mobileonlyextraspace"></div>
-          <br />
-          <div className="pauto subheading mb-5 ml-1">
-            <a href="tel:402-612-3862">(402) 612-3862</a>
-            <span className="md:hidden">
-              <br />
-            </span>
-            <span className="hidden md:inline">&nbsp;·&nbsp;</span>
+      <section id="about" className="resume-section flex items-center">
+        <div className="relative z-10 w-full">
+          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-success px-3 py-1 text-sm font-medium text-portfolio-text">
+            <span
+              aria-hidden="true"
+              className="h-2 w-2 shrink-0 rounded-full bg-success"
+            />
+            Available for new opportunities
+          </p>
+          <h1 className="mb-3 text-5xl leading-none text-portfolio-text sm:text-6xl lg:text-7xl">
+            Tyler Manion
+          </h1>
+          <p className="mb-4 text-2xl font-semibold text-warning sm:text-3xl">
+            UX Designer &amp; Frontend Developer
+          </p>
+          <p className="lead mb-8 max-w-2xl">
+            Led a cross-framework design system spanning{" "}
+            <strong>100+ components</strong> across{" "}
+            <strong>6 enterprise web apps</strong> used by{" "}
+            <strong>90+ engineers</strong> — cutting frontend bundle size by{" "}
+            <strong>85%</strong> and improving build pipeline speed{" "}
+            <strong>15×</strong>.
+          </p>
+          <div className="mb-8 flex flex-wrap items-center gap-4">
+            {/* Native anchor (not react-scroll): prerendered anchors there
+                carry no href, leaving the CTA unfocusable without JS. */}
+            <a href="#projects" className={PRIMARY_CTA_CLASS_NAME}>
+              View projects
+            </a>
             <a
-              className="pauto text-lowercase"
+              href={RESUME_HREF}
+              target="_blank"
+              rel="noreferrer"
+              className={SECONDARY_CTA_CLASS_NAME}
+            >
+              Download résumé
+            </a>
+          </div>
+          <p className="mb-6 text-base">
+            <a
               href="mailto:contact@tylermanion.xyz"
+              className={TEXT_LINK_CLASS_NAME}
             >
               contact@tylermanion.xyz
             </a>
-          </div>
-          <p className="pauto lead mb-5 ">
-            I&apos;m a lot of things, including looking for a job! Please send a
-            message if you have a question, comment, or just want to chat.
+            <span aria-hidden="true">&nbsp;·&nbsp;</span>
+            <a href="tel:402-612-3862" className={TEXT_LINK_CLASS_NAME}>
+              (402) 612-3862
+            </a>
           </p>
-          <div className="social-icons">
-            <div className="mr-4 inline-flex flex-col">
-              <a
-                className="pauto mx-auto"
-                target="_blank"
-                href="https://www.linkedin.com/in/tylermanion/"
-                rel="noreferrer"
-              >
-                <FaLinkedinIn />
-              </a>
-              <p className="text-subtitle small text-center mt-1">LinkedIn</p>
-            </div>
-            <div className="mr-4 inline-flex flex-col">
-              <a
-                className="pauto mx-auto"
-                target="_blank"
-                href="https://github.com/rel1ght"
-                rel="noreferrer"
-              >
-                <FaGithub />
-              </a>
-              <p className="text-subtitle small text-center mt-1">GitHub</p>
-            </div>
-            <div className="mr-0 inline-flex flex-col">
-              <a
-                className="pauto mx-auto"
-                target="_blank"
-                href="/img/Tyler Manion Resume.pdf"
-              >
-                <FaFileAlt className="p-0" />
-              </a>
-              <p className="text-subtitle small text-center mt-1">Resume</p>
-            </div>
+          <div className="social-icons flex gap-4">
+            {SOCIAL_LINKS.map(({ label, href, Icon, ariaLabel }) => (
+              <div key={label} className="inline-flex flex-col">
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={ariaLabel}
+                  className={`mx-auto ${FOCUS_CLASS_NAME}`}
+                >
+                  <Icon aria-hidden="true" />
+                </a>
+                <p className="mt-1 text-center text-sm">{label}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

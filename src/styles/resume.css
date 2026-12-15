@@ -61,17 +61,6 @@ h3 {
   font-size: 2rem;
 }
 
-/* Former Bootstrap display heading helpers (about hero) */
-.display-4 {
-  font-size: 3.5rem;
-  line-height: 1.2;
-}
-
-.display-3 {
-  font-size: 4.5rem;
-  line-height: 1.1;
-}
-
 p.lead {
   font-size: 1.15rem;
   font-weight: 400;
@@ -246,9 +235,6 @@ section.resume-section .resume-item .resume-date {
 .green-bg {
   background-color: #58682d;
 }
-#hi {
-  line-height: 2.5rem !important;
-}
 a {
   color: #41769b;
 }
@@ -263,14 +249,6 @@ hr.seperator {
   border: 5px solid#282a36;
 }
 
-.pauto {
-  pointer-events: auto;
-}
-
-.pnone {
-  pointer-events: none;
-}
-
 #particles-js {
   z-index: 0;
   position: absolute;
@@ -279,27 +257,6 @@ hr.seperator {
   top: 0px;
 }
 
-#aboutbody {
-  z-index: 1;
-  pointer-events: inherit;
-  position: relative;
-}
-
-#emptydiv {
-  margin-top: 190px;
-}
-
-#extraspace {
-  height: 300px;
-}
-
-#mobileonlyextraspace {
-  height: 125px;
-}
-
-.typeStatement {
-  line-height: 1em !important;
-}
 .is-current > * {
   color: white !important;
 }
