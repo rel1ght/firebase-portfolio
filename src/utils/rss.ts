@@ -3,14 +3,30 @@
 // stay unit-testable without invoking a Gatsby build. No feed plugin is
 // installed, and notes are plain data, so generating the feed here keeps
 // the feed in lockstep with the same NOTES array the pages render from.
-// No imports, for the same reason notes.js has none: gatsby-node loads
-// this file in Node, and sibling imports here surface as ESM-loader
-// warnings in build output. rss.test.js pins the default site URL to
-// SITE_URL in siteLinks.js so the two cannot drift apart silently.
+// No imports, for the same reason notes.ts has none: gatsby-node loads
+// this file outside the webpack bundle, and sibling imports here surface
+// as ESM-loader warnings in build output. The rss tests pin the default
+// site URL to SITE_URL in siteLinks.ts so the two cannot drift apart
+// silently.
 const DEFAULT_SITE_URL = "https://tylermanion.xyz"
 
-export function escapeXml(value) {
-  return String(value)
+export interface RssFeedNote {
+  slug: string
+  title: string
+  date: string
+  summary: string
+  tags?: string[]
+}
+
+export interface BuildRssXmlOptions {
+  siteUrl?: string
+  channelTitle?: string
+  channelDescription?: string
+  lastBuildDate?: string
+}
+
+export function escapeXml(value: string): string {
+  return value
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
@@ -20,11 +36,14 @@ export function escapeXml(value) {
 
 // RFC-822 pubDate from an ISO calendar date, anchored at UTC midnight so
 // the weekday/day never shifts with the build machine's timezone.
-export function formatRssPubDate(isoDate) {
+export function formatRssPubDate(isoDate: string): string {
   return new Date(`${isoDate}T00:00:00Z`).toUTCString()
 }
 
-export function buildRssXml(notes, options = {}) {
+export function buildRssXml(
+  notes: readonly RssFeedNote[],
+  options: BuildRssXmlOptions = {}
+): string {
   const siteUrl = (options.siteUrl || DEFAULT_SITE_URL).replace(/\/+$/, "")
   const channelTitle = options.channelTitle || "Tyler Manion — Writing"
   const channelDescription =

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react"
 import {
   MdAutoFixHigh,
   MdConstruction,
@@ -76,21 +77,46 @@ export const categories = {
   design: "design",
   development: "development",
   personal: "personal",
-}
+} as const
+
+export type SkillCategory =
+  (typeof categories)[keyof typeof categories]
+export type CategoryKey = keyof typeof categories
+
 export const tags = {
   tool: "tool",
   technique: "technique",
   knowledge: "knowledge",
   aquainted: "aquainted",
+} as const
+
+export type SkillTag = (typeof tags)[keyof typeof tags]
+export type TagKey = keyof typeof tags
+export type TagColor = "info" | "success" | "warning" | "light"
+
+export interface SkillEvidenceLink {
+  label: string
+  href: string
 }
 
-export const tagColors = {
+export interface Skill {
+  icon: ReactNode
+  title: string
+  description: string
+  category: SkillCategory
+  // Every skill carries at least one tag; the pill renders the first
+  // tag's color, so the tuple keeps that lookup total.
+  tags: readonly [SkillTag, ...SkillTag[]]
+  evidence?: SkillEvidenceLink[]
+}
+
+export const tagColors: Record<TagKey, TagColor> = {
   [tags.tool]: "info",
   [tags.technique]: "success",
   [tags.knowledge]: "warning",
   [tags.aquainted]: "light",
 }
-export const skillDict = {
+export const skillDict: Record<string, Skill> = {
   agile: {
     icon: <GiRabbit />,
     title: "Agile",
@@ -120,7 +146,7 @@ export const skillDict = {
     tags: [tags.technique],
   },
   // evidence links are optional and only added where a project stack field
-  // in src/config/projects.js or case-study text verifies the usage, so each
+  // in src/config/projects.ts or case-study text verifies the usage, so each
   // href points at a real case study or section that proves the claim.
   figma: {
     icon: <CgFigma />,

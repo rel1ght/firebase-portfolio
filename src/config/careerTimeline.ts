@@ -10,7 +10,21 @@ import {
 export const TIMELINE_START_YEAR = 2014
 export const TIMELINE_END_YEAR = 2026
 
-export const CAREER_TIMELINE_ENTRIES = [
+export type CareerEntryKind = "education" | "work"
+
+export interface CareerEntry {
+  id: string
+  kind: CareerEntryKind
+  shortLabel: string
+  title: string
+  organization: string
+  startYear: number
+  startLabel: string
+  endYear: number | null
+  summary: string
+}
+
+export const CAREER_TIMELINE_ENTRIES: CareerEntry[] = [
   {
     id: "uvu-bfa",
     kind: "education",
@@ -73,23 +87,26 @@ export const CAREER_TIMELINE_ENTRIES = [
 
 // A null end year means the entry is current, so it runs to the end of the
 // timeline rather than ending at its start year.
-export function getCareerEntryEndYear(careerEntry) {
+export function getCareerEntryEndYear(careerEntry: CareerEntry): number {
   return careerEntry.endYear ?? TIMELINE_END_YEAR
 }
 
-export function isCareerEntryActiveInYear(careerEntry, year) {
+export function isCareerEntryActiveInYear(
+  careerEntry: CareerEntry,
+  year: number
+): boolean {
   return (
     careerEntry.startYear <= year && year <= getCareerEntryEndYear(careerEntry)
   )
 }
 
-export function getActiveCareerEntries(year) {
+export function getActiveCareerEntries(year: number): CareerEntry[] {
   return CAREER_TIMELINE_ENTRIES.filter((careerEntry) =>
     isCareerEntryActiveInYear(careerEntry, year)
   )
 }
 
-export function getStartedCareerEntryCount(year) {
+export function getStartedCareerEntryCount(year: number): number {
   return CAREER_TIMELINE_ENTRIES.filter(
     (careerEntry) => careerEntry.startYear <= year
   ).length

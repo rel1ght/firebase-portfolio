@@ -1,10 +1,11 @@
-const fs = require("fs")
-const path = require("path")
-const { PROJECTS } = require("./src/config/projects")
-const { NOTES } = require("./src/config/notes")
-const { buildRssXml } = require("./src/utils/rss")
+import fs from "fs"
+import path from "path"
+import type { GatsbyNode } from "gatsby"
+import { PROJECTS } from "./src/config/projects"
+import { NOTES } from "./src/config/notes"
+import { buildRssXml } from "./src/utils/rss"
 
-exports.createPages = ({ actions }) => {
+export const createPages: GatsbyNode["createPages"] = ({ actions }) => {
   const { createPage } = actions
 
   PROJECTS.forEach((project) => {
@@ -15,7 +16,7 @@ exports.createPages = ({ actions }) => {
     })
   })
 
-  // The /notes/ index is file-routed from src/pages/notes.js; only the
+  // The /notes/ index is file-routed from src/pages/notes.tsx; only the
   // per-note articles need programmatic pages here.
   NOTES.forEach((note) => {
     createPage({
@@ -30,7 +31,7 @@ exports.createPages = ({ actions }) => {
 // so /rss.xml can never point at notes that do not exist (or miss ones
 // that do). Writing it in onPostBuild puts it in public/ after Gatsby
 // has copied static assets there.
-exports.onPostBuild = () => {
+export const onPostBuild: GatsbyNode["onPostBuild"] = () => {
   const rssXmlPath = path.join(__dirname, "public", "rss.xml")
   // public/ exists by onPostBuild in a normal build, but creating it here
   // keeps the feed write from depending on build-order assumptions.

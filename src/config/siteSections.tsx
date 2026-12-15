@@ -1,4 +1,5 @@
 
+import type { ReactNode } from "react"
 import About from "../components/about"
 import Experience from "../components/experience"
 import Education from "../components/education"
@@ -7,6 +8,12 @@ import Projects from "../components/projects/projects"
 import Interests from "../components/interests"
 import Awards from "../components/awards"
 import Contact from "../components/contact"
+
+export interface SiteSection {
+  title: string
+  anchor: string
+  component: ReactNode
+}
 
 export const siteSectionsObj = {
   about: { title: "About", anchor: "about", component: <About /> },
@@ -31,7 +38,7 @@ export const siteSectionsObj = {
   contact: { title: "Contact", anchor: "contact", component: <Contact /> },
 }
 
-export const siteSections = [
+export const siteSections: SiteSection[] = [
   siteSectionsObj.about,
   siteSectionsObj.experience,
   siteSectionsObj.projects,

@@ -1,17 +1,31 @@
-// Single metadata + body source for Writing notes. gatsby-node.js loads
-// this file directly in Node (no bundler beyond Gatsby's node transpiler,
-// same as projects.js), so bodies are plain block arrays
+// Single metadata + body source for Writing notes. gatsby-node.ts loads
+// this file outside the webpack bundle (same as projects.ts), so bodies
+// are plain block arrays
 // ({ type: "p" | "h2" | "quote", text } / { type: "list", items }) instead
 // of per-note JSX components: the text stays readable and editable in one
 // markdown-ish place, and no MDX dependency is needed to render it.
-// Metric literals below are guarded by notes.test.js against metrics.js,
+// Metric literals below are guarded by the notes tests against metrics.ts,
 // the constants Experience renders from, so a note cannot drift from the
 // published numbers. This file deliberately imports nothing: like
-// projects.js it is loaded by gatsby-node in Node, where importing a
-// sibling config triggers Node ESM-loader warnings in the build output.
+// projects.ts it is loaded by gatsby-node outside the webpack bundle,
+// where importing a sibling config triggers Node ESM-loader warnings
+// in the build output.
 // Dates are placeholders (Nov/Dec 2026) for Tyler to adjust.
 
-export const NOTES = [
+export type NoteBodyBlock =
+  | { type: "p" | "h2" | "quote"; text: string }
+  | { type: "list"; items: string[] }
+
+export interface Note {
+  slug: string
+  title: string
+  date: string
+  summary: string
+  tags?: string[]
+  body: NoteBodyBlock[]
+}
+
+export const NOTES: Note[] = [
   {
     slug: "smaller-bundle-faster-pipeline",
     title:
@@ -151,12 +165,12 @@ export const NOTES = [
 // Newest-first is derived, not hand-ordered, so adding a note in any
 // position in the array above cannot silently break listing, prev/next
 // navigation, or feed order.
-export const NOTES_BY_DATE_DESCENDING = [...NOTES].sort(
+export const NOTES_BY_DATE_DESCENDING: Note[] = [...NOTES].sort(
   (firstNote, secondNote) => secondNote.date.localeCompare(firstNote.date)
 )
 
 // Parse at noon UTC so the displayed day never shifts west of UTC.
-export function formatNoteDate(isoDate) {
+export function formatNoteDate(isoDate: string): string {
   return new Intl.DateTimeFormat("en-US", {
     year: "numeric",
     month: "long",

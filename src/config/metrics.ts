@@ -8,7 +8,13 @@ export const FRONTEND_BUNDLE_SIZE_REDUCTION = "85%"
 export const BUILD_PIPELINE_SPEEDUP = "15×"
 export const BILLING_TOOLS_MONTHLY_USER_COUNT = "600+"
 
-export const PROOF_STATS = [
+export interface ProofStat {
+  id: string
+  value: string
+  label: string
+}
+
+export const PROOF_STATS: ProofStat[] = [
   {
     id: "design-system-components",
     value: DESIGN_SYSTEM_COMPONENT_COUNT,

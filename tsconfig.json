@@ -29,7 +29,7 @@
     "__mocks__",
     "gatsby-browser.js",
     "gatsby-config.js",
-    "gatsby-node.js",
+    "gatsby-node.ts",
     "gatsby-node.test.js",
     "eslint.config.ts",
     "jest-preprocess.js",

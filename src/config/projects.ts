@@ -1,10 +1,21 @@
-// Single metadata source for project case studies. gatsby-node.js loads
-// this file directly in Node (no bundler), so it must stay free of JSX/CSS
+// Single metadata source for project case studies. gatsby-node.ts loads
+// this file outside the webpack bundle, so it must stay free of JSX/CSS
 // imports — case-study body components are mapped by slug in
-// src/components/projects/projectContent.js instead. Role/stack/outcome
+// src/components/projects/projectContent.tsx instead. Role/stack/outcome
 // facts below are derived from the existing content components; fields with
 // no factual basis in those files are omitted rather than invented.
-export const PROJECTS = [
+export interface Project {
+  slug: string
+  title: string
+  tagline: string
+  role: string
+  stack?: string[]
+  outcome: string
+  imageSrc: string
+  imageAlt: string
+}
+
+export const PROJECTS: Project[] = [
   {
     slug: "leads",
     title: "LEADS",
