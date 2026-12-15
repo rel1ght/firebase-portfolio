@@ -75,8 +75,8 @@ export default function Skills() {
 
   return (
     <>
-      <section className="section-shell flex">
-        <div className="w-full" id="skills">
+      <section id="skills" className="section-shell flex">
+        <div className="w-full">
           <SectionHeading eyebrow="Capabilities" title="Skills" />
           <FilterBar
             enabledTags={enabledTags}

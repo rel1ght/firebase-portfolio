@@ -2,9 +2,38 @@ import React from "react"
 import { render, screen } from "../test-utils"
 import About from "./about"
 
-jest.mock("./particles", () => () => null)
+jest.mock("./particles", () => {
+  const React = require("react")
+  return () => React.createElement("div", { "data-testid": "particles-mock" })
+})
+
+function mockMatchMedia({ isWideViewport, prefersReducedMotion }) {
+  window.matchMedia = jest.fn((query) => ({
+    matches: query.includes("prefers-reduced-motion")
+      ? prefersReducedMotion
+      : isWideViewport,
+    media: query,
+    addEventListener: jest.fn(),
+    removeEventListener: jest.fn(),
+  }))
+}
 
 describe("About", () => {
+  afterEach(() => {
+    delete window.matchMedia
+  })
+
+  test("loads particles only on wide viewports without reduced motion", async () => {
+    mockMatchMedia({ isWideViewport: true, prefersReducedMotion: false })
+    const wideRender = render(<About />)
+    expect(await screen.findByTestId("particles-mock")).toBeInTheDocument()
+    wideRender.unmount()
+
+    mockMatchMedia({ isWideViewport: true, prefersReducedMotion: true })
+    render(<About />)
+    expect(screen.queryByTestId("particles-mock")).not.toBeInTheDocument()
+  })
+
   test("renders a single h1 name, role, availability badge, and proof metrics", () => {
     const { container } = render(<About />)
 
@@ -31,6 +60,9 @@ describe("About", () => {
 
     expect(container.textContent).not.toMatch(/knot untangler|ball roller/i)
     expect(screen.queryByTestId("typist-mock")).not.toBeInTheDocument()
+    expect(container.querySelector("section").className).toContain(
+      "min-h-screen"
+    )
   })
 
   test("renders View projects and Download résumé CTAs", () => {

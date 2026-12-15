@@ -1,5 +1,6 @@
 import React from "react"
 import SectionHeading from "./sectionHeading"
+import Reveal from "./reveal"
 
 const collegeOfEdExperience = {
   startDate: "June 2018",
@@ -57,8 +58,11 @@ const biberkExperience = {
 export default function Experience() {
   return (
     <>
-      <section className="section-shell flex justify-center bg-canvas">
-        <div id="experience" className="w-full">
+      <section
+        id="experience"
+        className="section-shell flex justify-center bg-canvas"
+      >
+        <div className="w-full">
           <SectionHeading eyebrow="Work history" title="Experience" />
           <ExperienceItem {...biberkExperience} />
           <ExperienceItem {...htiLabsExperience} />
@@ -77,23 +81,25 @@ function ExperienceItem({
   bulletPoints = [],
 }) {
   return (
-    <article className="mb-5 rounded-theme border border-white/10 bg-surface p-6">
-      <div className="flex flex-col-reverse justify-between gap-2 xl:flex-row xl:items-center">
-        <h3 className="text-accent">{positionName}</h3>
-        <p className="shrink-0 text-info">
-          {startDate} - {endDate}
-        </p>
-      </div>
-      <div className="mb-3 font-display text-2xl font-medium text-success uppercase">
-        {employerName}
-      </div>
-      <ul>
-        {bulletPoints.map((bulletPoint) => (
-          <li className="pb-3" key={JSON.stringify(bulletPoint)}>
-            {bulletPoint}
-          </li>
-        ))}
-      </ul>
-    </article>
+    <Reveal>
+      <article className="mb-5 rounded-theme border border-white/10 bg-surface p-6">
+        <div className="flex flex-col-reverse justify-between gap-2 xl:flex-row xl:items-center">
+          <h3 className="text-accent">{positionName}</h3>
+          <p className="shrink-0 text-info">
+            {startDate} - {endDate}
+          </p>
+        </div>
+        <div className="mb-3 font-display text-2xl font-medium text-success uppercase">
+          {employerName}
+        </div>
+        <ul>
+          {bulletPoints.map((bulletPoint) => (
+            <li className="pb-3" key={JSON.stringify(bulletPoint)}>
+              {bulletPoint}
+            </li>
+          ))}
+        </ul>
+      </article>
+    </Reveal>
   )
 }

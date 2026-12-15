@@ -1,6 +1,7 @@
 import React from "react"
 import { FaTrophy } from "react-icons/fa"
 import SectionHeading from "./sectionHeading"
+import Reveal from "./reveal"
 export default function Awards() {
   return (
     <>
@@ -16,34 +17,46 @@ export default function Awards() {
           />
           <ul className="mb-0 list-none pl-0">
             <li>
-              <div className="my-2 inline-flex items-start">
-                <FaTrophy className="text-gold mr-2 mt-1"></FaTrophy>
-                IRB Certification
-              </div>
+              <Reveal>
+                <div className="my-2 inline-flex items-start">
+                  <FaTrophy className="text-gold mr-2 mt-1"></FaTrophy>
+                  IRB Certification
+                </div>
+              </Reveal>
             </li>
             <li>
-              <div className="my-2 inline-flex items-start">
-                <FaTrophy className="text-gold mr-2 mt-1"></FaTrophy>
-                Eagle Scout Award Recipient
-              </div>
+              <Reveal>
+                <div className="my-2 inline-flex items-start">
+                  <FaTrophy className="text-gold mr-2 mt-1"></FaTrophy>
+                  Eagle Scout Award Recipient
+                </div>
+              </Reveal>
             </li>
             <li>
-              <div className="my-2 inline-flex items-start">
-                <FaTrophy className="text-gold mr-2 mt-1"></FaTrophy>2
-                Scholastic State Gold Keys for Excellence in the Visual Arts
-              </div>
+              <Reveal>
+                <div className="my-2 inline-flex items-start">
+                  <FaTrophy className="text-gold mr-2 mt-1"></FaTrophy>2
+                  Scholastic State Gold Keys for Excellence in the Visual Arts
+                </div>
+              </Reveal>
             </li>
             <li>
-              <div className="my-2 inline-flex items-start">
-                <FaTrophy className="text-gold mr-2 mt-1"></FaTrophy>2
-                Scholastic State Silver Keys for Excellence in the Visual Arts
-              </div>
+              <Reveal>
+                <div className="my-2 inline-flex items-start">
+                  <FaTrophy className="text-gold mr-2 mt-1"></FaTrophy>2
+                  Scholastic State Silver Keys for Excellence in the Visual
+                  Arts
+                </div>
+              </Reveal>
             </li>
             <li>
-              <div className="my-2 inline-flex items-start">
-                <FaTrophy className="text-gold mr-2 mt-1"></FaTrophy>1 Scolastic
-                National Gold Medal for Excellence in the Visual Arts
-              </div>
+              <Reveal>
+                <div className="my-2 inline-flex items-start">
+                  <FaTrophy className="text-gold mr-2 mt-1"></FaTrophy>1
+                  Scolastic National Gold Medal for Excellence in the Visual
+                  Arts
+                </div>
+              </Reveal>
             </li>
           </ul>
         </div>

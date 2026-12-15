@@ -33,28 +33,6 @@ jest.mock("gatsby-plugin-image", () => {
   }
 })
 
-jest.mock("react-scroll", () => {
-  const React = require("react")
-  return {
-    Link: React.forwardRef(function ScrollLink(
-      { children, onClick, to, className, ...rest },
-      ref
-    ) {
-      return (
-        <a
-          ref={ref}
-          href={`#${to}`}
-          onClick={onClick}
-          className={className}
-          {...rest}
-        >
-          {children}
-        </a>
-      )
-    }),
-  }
-})
-
 describe("Index page", () => {
   test("renders mocked sections", () => {
     render(<Index />)
@@ -63,6 +41,14 @@ describe("Index page", () => {
     expect(screen.getByText("Beta section body")).toBeInTheDocument()
 
     expect(screen.getByRole("link", { name: "Alpha" })).toBeInTheDocument()
+    expect(screen.getByRole("link", { name: "Alpha" })).toHaveAttribute(
+      "href",
+      "#alpha"
+    )
     expect(screen.getByRole("link", { name: "Beta" })).toBeInTheDocument()
+    expect(screen.getByRole("link", { name: "Beta" })).toHaveAttribute(
+      "href",
+      "#beta"
+    )
   })
 })

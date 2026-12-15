@@ -15,28 +15,6 @@ jest.mock("gatsby-plugin-image", () => {
   }
 })
 
-jest.mock("react-scroll", () => {
-  const React = require("react")
-  return {
-    Link: React.forwardRef(function ScrollLink(
-      { children, onClick, to, className, ...rest },
-      ref
-    ) {
-      return (
-        <a
-          ref={ref}
-          href={`#${to}`}
-          onClick={onClick}
-          className={className}
-          {...rest}
-        >
-          {children}
-        </a>
-      )
-    }),
-  }
-})
-
 describe("FourOhFour page", () => {
   test("renders 404 message", () => {
     render(<FourOhFour />)

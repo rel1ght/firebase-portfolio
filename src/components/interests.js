@@ -1,15 +1,20 @@
 import React from "react"
 import SectionHeading from "./sectionHeading"
+import Reveal from "./reveal"
 
 export default function Interests() {
   return (
     <>
-      <section className="section-shell flex items-center">
-        <div className="w-full" id="interests">
+      <section id="interests" className="section-shell flex items-center">
+        <div className="w-full">
           <SectionHeading eyebrow="Beyond work" title="Interests" />
-          <ArtInterest />
+          <Reveal>
+            <ArtInterest />
+          </Reveal>
           <br />
-          <GenArtInterest />
+          <Reveal>
+            <GenArtInterest />
+          </Reveal>
         </div>
       </section>
     </>

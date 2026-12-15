@@ -3,7 +3,8 @@ import { FaLinkedinIn, FaGithub, FaFileAlt } from "react-icons/fa"
 
 // Decorative-only, and its wrapper hides it below the lg breakpoint, so
 // load it after the hero text paints and skip the download entirely on
-// narrow viewports instead of paying for it in the initial bundle.
+// narrow viewports or for reduced-motion users instead of paying for it
+// in the initial bundle.
 const Particles = lazy(() => import("./particles"))
 
 const RESUME_HREF = "/img/Tyler Manion Resume.pdf"
@@ -35,28 +36,46 @@ const SOCIAL_LINKS = [
 ]
 
 export default function About() {
-  const [isWideViewport, setIsWideViewport] = useState(false)
+  const [shouldLoadParticles, setShouldLoadParticles] = useState(false)
 
   useEffect(() => {
     if (typeof window.matchMedia !== "function") {
       return undefined
     }
     const wideViewportQuery = window.matchMedia("(min-width: 1024px)")
-    const syncViewportWidth = () => setIsWideViewport(wideViewportQuery.matches)
-    syncViewportWidth()
-    wideViewportQuery.addEventListener("change", syncViewportWidth)
-    return () =>
-      wideViewportQuery.removeEventListener("change", syncViewportWidth)
+    const reducedMotionQuery = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    )
+    const syncParticlesAvailability = () =>
+      setShouldLoadParticles(
+        wideViewportQuery.matches && !reducedMotionQuery.matches
+      )
+    syncParticlesAvailability()
+    wideViewportQuery.addEventListener("change", syncParticlesAvailability)
+    reducedMotionQuery.addEventListener("change", syncParticlesAvailability)
+    return () => {
+      wideViewportQuery.removeEventListener(
+        "change",
+        syncParticlesAvailability
+      )
+      reducedMotionQuery.removeEventListener(
+        "change",
+        syncParticlesAvailability
+      )
+    }
   }, [])
 
   return (
     <div className="relative">
-      {isWideViewport && (
+      {shouldLoadParticles && (
         <Suspense fallback={null}>
           <Particles />
         </Suspense>
       )}
-      <section id="about" className="section-shell flex items-center">
+      <section
+        id="about"
+        className="section-shell flex min-h-screen items-center"
+      >
         <div className="relative z-10 w-full">
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-success px-3 py-1 text-sm font-medium text-text">
             <span
@@ -80,8 +99,8 @@ export default function About() {
             <strong>15×</strong>.
           </p>
           <div className="mb-8 flex flex-wrap items-center gap-4">
-            {/* Native anchor (not react-scroll): prerendered anchors there
-                carry no href, leaving the CTA unfocusable without JS. */}
+            {/* Native anchor so the prerendered CTA carries a real href
+                and stays focusable without JS. */}
             <a href="#projects" className={PRIMARY_CTA_CLASS_NAME}>
               View projects
             </a>
