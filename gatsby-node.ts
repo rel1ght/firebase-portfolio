@@ -11,7 +11,7 @@ export const createPages: GatsbyNode["createPages"] = ({ actions }) => {
   PROJECTS.forEach((project) => {
     createPage({
       path: `/projects/${project.slug}/`,
-      component: path.resolve(__dirname, "src/templates/projectCaseStudy.js"),
+      component: path.resolve(__dirname, "src/templates/projectCaseStudy.tsx"),
       context: { slug: project.slug },
     })
   })
@@ -21,7 +21,7 @@ export const createPages: GatsbyNode["createPages"] = ({ actions }) => {
   NOTES.forEach((note) => {
     createPage({
       path: `/notes/${note.slug}/`,
-      component: path.resolve(__dirname, "src/templates/noteArticle.js"),
+      component: path.resolve(__dirname, "src/templates/noteArticle.tsx"),
       context: { slug: note.slug },
     })
   })

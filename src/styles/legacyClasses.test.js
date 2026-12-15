@@ -57,7 +57,7 @@ function collectSourceFiles(dir) {
     if (entry.isDirectory()) {
       return collectSourceFiles(entryPath)
     }
-    return entry.name.endsWith(".js") && !entry.name.endsWith(".test.js")
+    return /\.(js|tsx)$/.test(entry.name) && !entry.name.endsWith(".test.js")
       ? [entryPath]
       : []
   })

@@ -1,15 +1,23 @@
-import { Link } from "gatsby"
-import { NOTES_BY_DATE_DESCENDING, formatNoteDate } from "../config/notes"
+import { Link, type HeadFC, type PageProps } from "gatsby"
+import {
+  NOTES_BY_DATE_DESCENDING,
+  formatNoteDate,
+  type NoteBodyBlock,
+} from "../config/notes"
 import { SiteHead } from "../components/siteHead"
 
 const FOCUS_CLASS_NAME =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
 
-function findNoteIndex(slug) {
+interface NoteArticlePageContext {
+  slug: string
+}
+
+function findNoteIndex(slug: string): number {
   return NOTES_BY_DATE_DESCENDING.findIndex((note) => note.slug === slug)
 }
 
-function NoteBodyBlock({ block }) {
+function NoteBodyBlock({ block }: { block: NoteBodyBlock }) {
   if (block.type === "h2") {
     return <h2 className="mt-10 mb-4 text-3xl">{block.text}</h2>
   }
@@ -32,9 +40,14 @@ function NoteBodyBlock({ block }) {
   return <p className="mb-4 leading-relaxed">{block.text}</p>
 }
 
-export default function NoteArticle({ pageContext }) {
+export default function NoteArticle({
+  pageContext,
+}: PageProps<object, NoteArticlePageContext>) {
   const noteIndex = findNoteIndex(pageContext.slug)
   const note = NOTES_BY_DATE_DESCENDING[noteIndex]
+  if (!note) {
+    return null
+  }
   // Newest-first order: the element before this note is newer, the one
   // after it is older.
   const newerNote = NOTES_BY_DATE_DESCENDING[noteIndex - 1]
@@ -104,7 +117,9 @@ export default function NoteArticle({ pageContext }) {
   )
 }
 
-export function Head({ pageContext }) {
+export const Head: HeadFC<object, NoteArticlePageContext> = ({
+  pageContext,
+}) => {
   const note = NOTES_BY_DATE_DESCENDING[findNoteIndex(pageContext.slug)]
   if (!note) {
     return <SiteHead />

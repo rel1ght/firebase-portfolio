@@ -12,7 +12,13 @@ const FOCUS_CLASS_NAME =
 const PRIMARY_LINK_CLASS_NAME = `inline-flex min-h-11 items-center justify-center rounded-full bg-accent-strong px-6 py-2 font-semibold text-white hover:opacity-90 ${FOCUS_CLASS_NAME}`
 const SECONDARY_LINK_CLASS_NAME = `inline-flex min-h-11 items-center justify-center rounded-full border border-text/10 bg-surface px-6 py-2 font-semibold text-heading hover:bg-surface-raised ${FOCUS_CLASS_NAME}`
 
-const RECOVERY_LINKS = [
+interface RecoveryLink {
+  label: string
+  to: string
+  isPrimary: boolean
+}
+
+const RECOVERY_LINKS: RecoveryLink[] = [
   { label: "Home", to: "/", isPrimary: true },
   { label: "Projects", to: "/#projects", isPrimary: false },
   { label: "Writing", to: "/notes/", isPrimary: false },

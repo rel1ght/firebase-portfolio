@@ -55,7 +55,12 @@ const PERSON_STRUCTURED_DATA = {
  * or pass title/description for per-page metadata. Title and description
  * are kept optional so existing pages keep their current defaults.
  */
-export function SiteHead({ title, description } = {}) {
+export interface SiteHeadProps {
+  title?: string
+  description?: string
+}
+
+export function SiteHead({ title, description }: SiteHeadProps = {}) {
   const pageTitle = title ? `${title} | Tyler Manion` : "Tyler Manion"
   const socialTitle = title
     ? `${title} | Tyler Manion's Portfolio Site`

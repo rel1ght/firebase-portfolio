@@ -23,7 +23,7 @@ describe("gatsby-node createPages", () => {
     projectCalls.forEach(([page]) => {
       expect(
         page.component.endsWith(
-          path.join("src", "templates", "projectCaseStudy.js")
+          path.join("src", "templates", "projectCaseStudy.tsx")
         )
       ).toBe(true)
       expect(page.context).toEqual({ slug: page.context.slug })
@@ -47,7 +47,9 @@ describe("gatsby-node createPages", () => {
 
     noteCalls.forEach(([page]) => {
       expect(
-        page.component.endsWith(path.join("src", "templates", "noteArticle.js"))
+        page.component.endsWith(
+          path.join("src", "templates", "noteArticle.tsx")
+        )
       ).toBe(true)
       expect(page.context).toEqual({ slug: page.context.slug })
       expect(page.context.slug).toBeTruthy()

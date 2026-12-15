@@ -1,17 +1,29 @@
-import { Link } from "gatsby"
+import { Link, type HeadFC, type PageProps } from "gatsby"
 import { PROJECTS } from "../config/projects"
 import { PROJECT_CONTENT_BY_SLUG } from "../components/projects/projectContent"
 import ProjectImage from "../components/projects/projectImage"
 import { SiteHead } from "../components/siteHead"
 
-function findProjectIndex(slug) {
+interface ProjectCaseStudyPageContext {
+  slug: string
+}
+
+function findProjectIndex(slug: string): number {
   return PROJECTS.findIndex((project) => project.slug === slug)
 }
 
-export default function ProjectCaseStudy({ pageContext }) {
+export default function ProjectCaseStudy({
+  pageContext,
+}: PageProps<object, ProjectCaseStudyPageContext>) {
   const projectIndex = findProjectIndex(pageContext.slug)
   const project = PROJECTS[projectIndex]
+  if (!project) {
+    return null
+  }
   const Content = PROJECT_CONTENT_BY_SLUG[project.slug]
+  if (!Content) {
+    return null
+  }
   const previousProject = PROJECTS[projectIndex - 1]
   const nextProject = PROJECTS[projectIndex + 1]
 
@@ -98,7 +110,9 @@ export default function ProjectCaseStudy({ pageContext }) {
   )
 }
 
-export function Head({ pageContext }) {
+export const Head: HeadFC<object, ProjectCaseStudyPageContext> = ({
+  pageContext,
+}) => {
   const projectIndex = findProjectIndex(pageContext.slug)
   const project = PROJECTS[projectIndex]
   if (!project) {
