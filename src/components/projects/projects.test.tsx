@@ -5,16 +5,25 @@ import { PROJECTS } from "../../config/projects"
 jest.mock("gatsby", () => {
   const React = require("react")
   return {
-    Link: ({ to, children, className }) =>
-      React.createElement("a", { href: to, className }, children),
+    Link: ({
+      to,
+      children,
+      className,
+    }: {
+      to: string
+      children?: React.ReactNode
+      className?: string
+    }) => React.createElement("a", { href: to, className }, children),
   }
 })
 
 jest.mock("gatsby-plugin-image", () => {
   return {
-    StaticImage: (props) => (
-      <img alt={props.alt} src={props.src} loading={props.loading} />
-    ),
+    StaticImage: (props: {
+      alt: string
+      src: string
+      loading?: "eager" | "lazy"
+    }) => <img alt={props.alt} src={props.src} loading={props.loading} />,
   }
 })
 

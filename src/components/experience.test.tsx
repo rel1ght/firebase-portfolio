@@ -23,6 +23,9 @@ describe("Experience", () => {
     const { container } = render(<Experience />)
     const articles = container.querySelectorAll("article")
     const biBerkArticle = articles[0]
+    if (!biBerkArticle) {
+      throw new Error("Expected the biBerk experience article")
+    }
 
     expect(within(biBerkArticle).getAllByRole("listitem")).toHaveLength(7)
 
@@ -51,7 +54,12 @@ describe("Experience", () => {
     const articles = container.querySelectorAll("article")
 
     expect(articles).toHaveLength(3)
-    expect(within(articles[1]).getAllByRole("listitem")).toHaveLength(9)
-    expect(within(articles[2]).getAllByRole("listitem")).toHaveLength(5)
+    const htiLabsArticle = articles[1]
+    const collegeOfEdArticle = articles[2]
+    if (!htiLabsArticle || !collegeOfEdArticle) {
+      throw new Error("Expected three experience articles")
+    }
+    expect(within(htiLabsArticle).getAllByRole("listitem")).toHaveLength(9)
+    expect(within(collegeOfEdArticle).getAllByRole("listitem")).toHaveLength(5)
   })
 })

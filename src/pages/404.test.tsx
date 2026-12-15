@@ -4,14 +4,21 @@ import FourOhFour, { Head } from "./404"
 jest.mock("gatsby", () => {
   const React = require("react")
   return {
-    Link: ({ to, children, className }) =>
-      React.createElement("a", { href: to, className }, children),
+    Link: ({
+      to,
+      children,
+      className,
+    }: {
+      to: string
+      children?: React.ReactNode
+      className?: string
+    }) => React.createElement("a", { href: to, className }, children),
   }
 })
 
 jest.mock("gatsby-plugin-image", () => {
   return {
-    StaticImage: (props) => (
+    StaticImage: (props: { alt?: string }) => (
       <img
         alt={props.alt || "avatar"}
         data-testid="static-image"
@@ -21,13 +28,16 @@ jest.mock("gatsby-plugin-image", () => {
   }
 })
 
-function findLinkByHref(href) {
+function findLinkByHref(href: string): HTMLElement | undefined {
   return screen
     .getAllByRole("link")
     .find((link) => link.getAttribute("href") === href)
 }
 
-function findInHeadOrContainer(container, selector) {
+function findInHeadOrContainer(
+  container: HTMLElement,
+  selector: string
+): Element | null {
   return (
     document.head.querySelector(selector) || container.querySelector(selector)
   )

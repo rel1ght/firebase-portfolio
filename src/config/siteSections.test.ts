@@ -16,8 +16,8 @@ describe("siteSections", () => {
     expect(siteSections).toHaveLength(expected.length)
 
     siteSections.forEach((section, i) => {
-      expect(section.title).toBe(expected[i].title)
-      expect(section.anchor).toBe(expected[i].anchor)
+      expect(section.title).toBe(expected[i]?.title)
+      expect(section.anchor).toBe(expected[i]?.anchor)
       expect(section.component).toBeDefined()
     })
   })

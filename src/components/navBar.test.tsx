@@ -5,7 +5,7 @@ import { siteSections } from "../config/siteSections"
 
 jest.mock("gatsby-plugin-image", () => {
   return {
-    StaticImage: (props) => (
+    StaticImage: (props: { alt?: string }) => (
       <img
         alt={props.alt || "avatar"}
         data-testid="static-image"
@@ -57,6 +57,9 @@ describe("Navbar", () => {
     const user = userEvent.setup()
     const { container } = render(<Navbar siteSections={siteSections} />)
     const menuContent = container.querySelector("#navbarSupportedContent")
+    if (!menuContent) {
+      throw new Error("Expected the mobile menu content element")
+    }
 
     expect(menuContent.className).toContain("hidden")
 
@@ -79,6 +82,9 @@ describe("Navbar", () => {
     const user = userEvent.setup()
     const { container } = render(<Navbar siteSections={siteSections} />)
     const menuContent = container.querySelector("#navbarSupportedContent")
+    if (!menuContent) {
+      throw new Error("Expected the mobile menu content element")
+    }
     const toggleButton = screen.getByRole("button", {
       name: /toggle navigation/i,
     })
@@ -135,7 +141,11 @@ describe("Navbar", () => {
         expect(trigger).toHaveAttribute("aria-haspopup", "dialog")
       })
 
-      await user.click(paletteTriggers[0])
+      const firstPaletteTrigger = paletteTriggers[0]
+      if (!firstPaletteTrigger) {
+        throw new Error("Expected a command palette trigger button")
+      }
+      await user.click(firstPaletteTrigger)
       expect(handleOpenRequest).toHaveBeenCalled()
     } finally {
       window.removeEventListener("open-command-palette", handleOpenRequest)
@@ -154,7 +164,11 @@ describe("Navbar", () => {
     // One toggle for the mobile top bar and one for the desktop rail.
     expect(themeToggles).toHaveLength(2)
 
-    await user.click(themeToggles[0])
+    const firstThemeToggle = themeToggles[0]
+    if (!firstThemeToggle) {
+      throw new Error("Expected a theme toggle button")
+    }
+    await user.click(firstThemeToggle)
     expect(document.documentElement.dataset.theme).toBe("light")
     expect(window.localStorage.getItem("portfolio-theme")).toBe("light")
     expect(
@@ -179,6 +193,13 @@ describe("Navbar", () => {
       return element
     })
 
+    const requestAnimationFrameSpy = jest
+      .spyOn(window, "requestAnimationFrame")
+      .mockImplementation((callback) => {
+        callback(0)
+        return 1
+      })
+
     try {
       Object.defineProperty(document.documentElement, "scrollHeight", {
         configurable: true,
@@ -188,12 +209,6 @@ describe("Navbar", () => {
         configurable: true,
         value: 0,
       })
-      jest
-        .spyOn(window, "requestAnimationFrame")
-        .mockImplementation((callback) => {
-          callback()
-          return 1
-        })
 
       render(<Navbar siteSections={siteSections} />)
       expect(screen.getByTestId("scroll-progress-bar").style.transform).toBe(
@@ -218,7 +233,7 @@ describe("Navbar", () => {
       const progressBar = screen.getByTestId("scroll-progress-bar")
       expect(progressBar.style.transform).toContain("scaleX(0.3")
     } finally {
-      window.requestAnimationFrame.mockRestore()
+      requestAnimationFrameSpy.mockRestore()
       sectionElements.forEach((element) => element.remove())
       Object.defineProperty(document.documentElement, "scrollHeight", {
         configurable: true,

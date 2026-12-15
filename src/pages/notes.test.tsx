@@ -5,12 +5,22 @@ import { NOTES, NOTES_BY_DATE_DESCENDING } from "../config/notes"
 jest.mock("gatsby", () => {
   const React = require("react")
   return {
-    Link: ({ to, children, className }) =>
-      React.createElement("a", { href: to, className }, children),
+    Link: ({
+      to,
+      children,
+      className,
+    }: {
+      to: string
+      children?: React.ReactNode
+      className?: string
+    }) => React.createElement("a", { href: to, className }, children),
   }
 })
 
-function findInHeadOrContainer(container, selector) {
+function findInHeadOrContainer(
+  container: HTMLElement,
+  selector: string
+): Element | null {
   return (
     document.head.querySelector(selector) || container.querySelector(selector)
   )
@@ -36,7 +46,8 @@ describe("Notes index page", () => {
       )
       expect(timeElement).toBeTruthy()
 
-      note.tags.forEach((tag) => {
+      const tags = note.tags ?? []
+      tags.forEach((tag) => {
         expect(screen.getAllByText(tag).length).toBeGreaterThan(0)
       })
     })
@@ -63,7 +74,7 @@ describe("Notes index page", () => {
       container,
       'meta[name="description"]'
     )
-    expect(description.getAttribute("content")).toBe(
+    expect(description?.getAttribute("content")).toBe(
       "Notes on design systems, design tokens, and frontend performance."
     )
   })

@@ -47,27 +47,27 @@ const LEGACY_COLOR_WORDS = ["orange", "green", "blue", "gray"]
 
 const SCAN_DIRS = ["src/components", "src/pages", "src/templates"]
 
-function escapeRegExp(value) {
+function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
 }
 
-function collectSourceFiles(dir) {
+function collectSourceFiles(dir: string): string[] {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const entryPath = path.join(dir, entry.name)
     if (entry.isDirectory()) {
       return collectSourceFiles(entryPath)
     }
-    return /\.(js|tsx)$/.test(entry.name) && !entry.name.endsWith(".test.js")
+    return /\.(ts|tsx)$/.test(entry.name) && !entry.name.includes(".test.")
       ? [entryPath]
       : []
   })
 }
 
-function extractClassNameValues(sourceText) {
+function extractClassNameValues(sourceText: string): string[] {
   return [
     ...sourceText.matchAll(/className="([^"]*)"/g),
     ...sourceText.matchAll(/className=\{`([^`]*)`\}/g),
-  ].map((match) => match[1])
+  ].flatMap((match) => (match[1] ? [match[1]] : []))
 }
 
 describe("legacy stylesheet classes", () => {
@@ -77,7 +77,7 @@ describe("legacy stylesheet classes", () => {
     )
     expect(sourceFiles.length).toBeGreaterThan(0)
 
-    const violations = []
+    const violations: string[] = []
     sourceFiles.forEach((filePath) => {
       const sourceText = fs.readFileSync(filePath, "utf8")
       LEGACY_TOKENS.forEach((token) => {

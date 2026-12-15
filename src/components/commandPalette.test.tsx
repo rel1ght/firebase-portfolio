@@ -15,7 +15,9 @@ jest.mock("gatsby", () => ({
   navigate: jest.fn(),
 }))
 
-function mockClipboard(writeText) {
+const mockNavigate = navigate as jest.MockedFunction<typeof navigate>
+
+function mockClipboard(writeText: (text: string) => Promise<void>) {
   Object.defineProperty(window.navigator, "clipboard", {
     value: { writeText },
     configurable: true,
@@ -28,13 +30,13 @@ function openWithKeyboard() {
 
 describe("CommandPalette", () => {
   beforeEach(() => {
-    navigate.mockClear()
+    mockNavigate.mockClear()
   })
 
   afterEach(() => {
-    delete window.navigator.clipboard
-    delete document.execCommand
-    delete window.open
+    Reflect.deleteProperty(window.navigator, "clipboard")
+    Reflect.deleteProperty(document, "execCommand")
+    Reflect.deleteProperty(window, "open")
     delete document.documentElement.dataset.theme
     window.localStorage.clear()
     document.body.style.overflow = ""

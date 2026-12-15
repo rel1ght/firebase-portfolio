@@ -71,7 +71,7 @@ describe("rss utils", () => {
     const rssXml = buildRssXml(NOTES, { lastBuildDate: "2026-12-14" })
 
     // The builder's default site URL must stay identical to the shared
-    // SITE_URL siteHead publishes, since it cannot import it (see rss.js).
+    // SITE_URL siteHead publishes, since it cannot import it (see rss.ts).
     expect(rssXml).toContain(`<link>${SITE_URL}/</link>`)
     NOTES.forEach((note) => {
       expect(rssXml).toContain(`<link>${SITE_URL}/notes/${note.slug}/</link>`)

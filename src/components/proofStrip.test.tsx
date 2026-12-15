@@ -47,13 +47,12 @@ describe("ProofStrip", () => {
     const { container } = render(<ProofStrip />)
 
     const band = container.querySelector(".bg-surface-raised")
-    expect(band).not.toBeNull()
-    expect(band.className).toContain("rounded-theme")
+    expect(band?.className).toContain("rounded-theme")
 
     // Two columns on mobile so stats wrap instead of overflowing.
-    expect(container.querySelector("dl").className).toContain("grid-cols-2")
+    expect(container.querySelector("dl")?.className).toContain("grid-cols-2")
 
     const firstValue = container.querySelector("dd")
-    expect(firstValue.className).toContain("text-accent-hover")
+    expect(firstValue?.className).toContain("text-accent-hover")
   })
 })

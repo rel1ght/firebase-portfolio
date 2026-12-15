@@ -1,4 +1,4 @@
-import { render, screen } from "../test-utils"
+import { render, screen, stubMatchMedia, unstubMatchMedia } from "../test-utils"
 import About from "./about"
 
 jest.mock("./particles", () => {
@@ -8,20 +8,23 @@ jest.mock("./particles", () => {
   }
 })
 
-function mockMatchMedia({ isWideViewport, prefersReducedMotion }) {
-  window.matchMedia = jest.fn((query) => ({
-    matches: query.includes("prefers-reduced-motion")
+function mockMatchMedia({
+  isWideViewport,
+  prefersReducedMotion,
+}: {
+  isWideViewport: boolean
+  prefersReducedMotion: boolean
+}) {
+  stubMatchMedia((query) =>
+    query.includes("prefers-reduced-motion")
       ? prefersReducedMotion
-      : isWideViewport,
-    media: query,
-    addEventListener: jest.fn(),
-    removeEventListener: jest.fn(),
-  }))
+      : isWideViewport
+  )
 }
 
 describe("About", () => {
   afterEach(() => {
-    delete window.matchMedia
+    unstubMatchMedia()
   })
 
   test("loads particles only on wide viewports without reduced motion", async () => {
@@ -40,7 +43,7 @@ describe("About", () => {
 
     const headings = screen.getAllByRole("heading")
     expect(headings).toHaveLength(1)
-    expect(headings[0].tagName).toBe("H1")
+    expect(headings[0]?.tagName).toBe("H1")
     expect(
       screen.getByRole("heading", { name: /Tyler Manion/i })
     ).toBeInTheDocument()
@@ -61,7 +64,7 @@ describe("About", () => {
 
     expect(container.textContent).not.toMatch(/knot untangler|ball roller/i)
     expect(screen.queryByTestId("typist-mock")).not.toBeInTheDocument()
-    expect(container.querySelector("section").className).toContain(
+    expect(container.querySelector("section")?.className).toContain(
       "min-h-screen"
     )
   })

@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "../test-utils"
 import Contact from "./contact"
 
-function mockClipboard(writeText) {
+function mockClipboard(writeText: (text: string) => Promise<void>) {
   Object.defineProperty(window.navigator, "clipboard", {
     value: { writeText },
     configurable: true,
@@ -10,8 +10,8 @@ function mockClipboard(writeText) {
 
 describe("Contact", () => {
   afterEach(() => {
-    delete window.navigator.clipboard
-    delete document.execCommand
+    Reflect.deleteProperty(window.navigator, "clipboard")
+    Reflect.deleteProperty(document, "execCommand")
   })
 
   test("renders heading, invitation, mailto CTA, and profile links", () => {

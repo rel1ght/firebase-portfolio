@@ -1,4 +1,9 @@
-import { NOTES, NOTES_BY_DATE_DESCENDING, formatNoteDate } from "./notes"
+import {
+  NOTES,
+  NOTES_BY_DATE_DESCENDING,
+  formatNoteDate,
+  type Note,
+} from "./notes"
 import {
   DESIGN_SYSTEM_COMPONENT_COUNT,
   ENTERPRISE_WEB_APP_COUNT,
@@ -10,7 +15,7 @@ import {
 
 const ALLOWED_BLOCK_TYPES = ["p", "h2", "quote", "list"]
 
-function noteFullText(note) {
+function noteFullText(note: Note): string {
   const parts = [note.title, note.summary]
   note.body.forEach((block) => {
     if (block.type === "list") {
@@ -22,7 +27,7 @@ function noteFullText(note) {
   return parts.join(" ")
 }
 
-function noteWordCount(note) {
+function noteWordCount(note: Note): number {
   return noteFullText(note).split(/\s+/).filter(Boolean).length
 }
 

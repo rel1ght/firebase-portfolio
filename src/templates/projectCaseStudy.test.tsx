@@ -4,22 +4,31 @@ import ProjectCaseStudy, { Head } from "./projectCaseStudy"
 jest.mock("gatsby", () => {
   const React = require("react")
   return {
-    Link: ({ to, children, className }) =>
-      React.createElement("a", { href: to, className }, children),
+    Link: ({
+      to,
+      children,
+      className,
+    }: {
+      to: string
+      children?: React.ReactNode
+      className?: string
+    }) => React.createElement("a", { href: to, className }, children),
   }
 })
 
 jest.mock("gatsby-plugin-image", () => {
   return {
-    StaticImage: (props) => (
-      <img alt={props.alt} src={props.src} loading={props.loading} />
-    ),
+    StaticImage: (props: {
+      alt: string
+      src: string
+      loading?: "eager" | "lazy"
+    }) => <img alt={props.alt} src={props.src} loading={props.loading} />,
   }
 })
 
 jest.mock("../components/projects/projectContent", () => {
   const React = require("react")
-  const stub = (label) =>
+  const stub = (label: string) =>
     function StubContent() {
       return React.createElement("div", null, `${label} case study body`)
     }
@@ -35,7 +44,10 @@ jest.mock("../components/projects/projectContent", () => {
   }
 })
 
-function findInHeadOrContainer(container, selector) {
+function findInHeadOrContainer(
+  container: HTMLElement,
+  selector: string
+): Element | null {
   return (
     document.head.querySelector(selector) || container.querySelector(selector)
   )
@@ -115,7 +127,7 @@ describe("ProjectCaseStudy template", () => {
       container,
       'meta[name="description"]'
     )
-    expect(description.getAttribute("content")).toBe(
+    expect(description?.getAttribute("content")).toBe(
       "Working prototype published at deepict.xyz"
     )
   })

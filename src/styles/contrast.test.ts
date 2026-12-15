@@ -6,7 +6,9 @@ import path from "path"
 // fix instead of a vague contrast regression. Dark and light blocks are
 // parsed separately so the light remap cannot silently overwrite the
 // dark values these pairs were tuned against.
-function readTokenValuesForBlock(blockSelector) {
+function readTokenValuesForBlock(
+  blockSelector: string
+): Record<string, string> {
   const css = fs.readFileSync(path.join(__dirname, "tailwind.css"), "utf8")
   const selectorIndex = css.indexOf(blockSelector)
   if (selectorIndex === -1) {
@@ -31,27 +33,30 @@ function readTokenValuesForBlock(blockSelector) {
     }
   }
   const blockBody = css.slice(openingBraceIndex + 1, closingBraceIndex)
-  const tokenValues = {}
+  const tokenValues: Record<string, string> = {}
   for (const match of blockBody.matchAll(/--([\w-]+):\s*(#[0-9a-f]{6})\b/gi)) {
-    tokenValues[match[1]] = match[2]
+    const [, tokenName, tokenValue] = match
+    if (tokenName && tokenValue) {
+      tokenValues[tokenName] = tokenValue
+    }
   }
   return tokenValues
 }
 
-function getLinearChannel(channelValue) {
+function getLinearChannel(channelValue: number): number {
   return channelValue <= 0.03928
     ? channelValue / 12.92
     : Math.pow((channelValue + 0.055) / 1.055, 2.4)
 }
 
-function getRelativeLuminance(hexColor) {
+function getRelativeLuminance(hexColor: string): number {
   const red = getLinearChannel(parseInt(hexColor.slice(1, 3), 16) / 255)
   const green = getLinearChannel(parseInt(hexColor.slice(3, 5), 16) / 255)
   const blue = getLinearChannel(parseInt(hexColor.slice(5, 7), 16) / 255)
   return 0.2126 * red + 0.7152 * green + 0.0722 * blue
 }
 
-function getContrastRatio(firstHex, secondHex) {
+function getContrastRatio(firstHex: string, secondHex: string): number {
   const firstLuminance = getRelativeLuminance(firstHex)
   const secondLuminance = getRelativeLuminance(secondHex)
   const lighterLuminance = Math.max(firstLuminance, secondLuminance)
@@ -63,8 +68,18 @@ const darkTokenValues = readTokenValuesForBlock(":root {")
 const lightTokenValues = readTokenValuesForBlock(':root[data-theme="light"] {')
 const WHITE_HEX = "#ffffff"
 
-function resolveColor(tokenName, tokenValues) {
-  return tokenName === "white" ? WHITE_HEX : tokenValues[tokenName]
+function resolveColor(
+  tokenName: string,
+  tokenValues: Record<string, string>
+): string {
+  if (tokenName === "white") {
+    return WHITE_HEX
+  }
+  const tokenValue = tokenValues[tokenName]
+  if (tokenValue === undefined) {
+    throw new Error(`Unknown design token: ${tokenName}`)
+  }
+  return tokenValue
 }
 
 // Normal-size text pairs in shipped UI. The two text-muted-on-raised

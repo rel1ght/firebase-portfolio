@@ -10,8 +10,12 @@ describe("Reveal", () => {
     )
 
     expect(screen.getByText("Revealed content")).toBeInTheDocument()
+    const wrapper = container.firstChild
+    if (!(wrapper instanceof HTMLElement)) {
+      throw new Error("Expected Reveal to render an element wrapper")
+    }
     // framer-motion may already be mid-animation by assertion time.
-    expect(Number(container.firstChild.style.opacity)).toBeLessThan(0.01)
+    expect(Number(wrapper.style.opacity)).toBeLessThan(0.01)
   })
 
   test("accepts a delay for stagger while keeping children in the DOM", () => {

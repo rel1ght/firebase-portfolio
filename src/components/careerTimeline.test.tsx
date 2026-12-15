@@ -11,8 +11,14 @@ import {
 
 jest.mock("framer-motion", () => {
   const React = require("react")
-  const Passthrough = (tag) =>
-    function MotionStub({ children, ...props }) {
+  const Passthrough = (tag: string) =>
+    function MotionStub({
+      children,
+      ...props
+    }: {
+      children?: React.ReactNode
+      [prop: string]: unknown
+    }) {
       // Framer-only props must not reach the DOM element below.
       for (const framerProp of [
         "initial",
@@ -31,19 +37,23 @@ jest.mock("framer-motion", () => {
     motion: new Proxy(
       {},
       {
-        get: (_, tag) => Passthrough(tag),
+        get: (_target, property) => Passthrough(String(property)),
       }
     ),
-    AnimatePresence: ({ children }) => children,
+    AnimatePresence: ({ children }: { children?: React.ReactNode }) => children,
     useReducedMotion: () => false,
   }
 })
 
-function getLiveDetailPanel() {
-  return document.querySelector('[aria-live="polite"]')
+function getLiveDetailPanel(): HTMLElement {
+  const panel = document.querySelector<HTMLElement>('[aria-live="polite"]')
+  if (!panel) {
+    throw new Error("Expected the career timeline live detail panel")
+  }
+  return panel
 }
 
-function scrubToYear(year) {
+function scrubToYear(year: number) {
   fireEvent.change(screen.getByLabelText(/career timeline year/i), {
     target: { value: String(year) },
   })
@@ -70,6 +80,9 @@ describe("CareerTimeline data", () => {
     const biBerkEntry = CAREER_TIMELINE_ENTRIES.find(
       (careerEntry) => careerEntry.id === "biberk-ux-designer"
     )
+    if (!biBerkEntry) {
+      throw new Error("Expected the biBerk career timeline entry")
+    }
 
     expect(biBerkEntry.endYear).toBeNull()
     expect(biBerkEntry.startYear).toBe(2023)

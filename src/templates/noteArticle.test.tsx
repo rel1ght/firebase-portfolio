@@ -1,27 +1,45 @@
 import { render, screen } from "../test-utils"
 import NoteArticle, { Head } from "./noteArticle"
-import { NOTES_BY_DATE_DESCENDING } from "../config/notes"
+import { NOTES_BY_DATE_DESCENDING, type Note } from "../config/notes"
 
 jest.mock("gatsby", () => {
   const React = require("react")
   return {
-    Link: ({ to, children, className }) =>
-      React.createElement("a", { href: to, className }, children),
+    Link: ({
+      to,
+      children,
+      className,
+    }: {
+      to: string
+      children?: React.ReactNode
+      className?: string
+    }) => React.createElement("a", { href: to, className }, children),
   }
 })
 
-function findInHeadOrContainer(container, selector) {
+function findInHeadOrContainer(
+  container: HTMLElement,
+  selector: string
+): Element | null {
   return (
     document.head.querySelector(selector) || container.querySelector(selector)
   )
 }
 
+function getNoteAt(index: number): Note {
+  const note = NOTES_BY_DATE_DESCENDING[index]
+  if (!note) {
+    throw new Error(`Expected a note at index ${index}`)
+  }
+  return note
+}
+
 describe("NoteArticle template", () => {
   test("renders title, date, tags, body blocks, back link, and newer/older navigation", () => {
     // Middle note in newest-first order, so both neighbours exist.
-    const note = NOTES_BY_DATE_DESCENDING[1]
-    const newerNote = NOTES_BY_DATE_DESCENDING[0]
-    const olderNote = NOTES_BY_DATE_DESCENDING[2]
+    const note = getNoteAt(1)
+    const newerNote = getNoteAt(0)
+    const olderNote = getNoteAt(2)
 
     const { container } = render(
       <NoteArticle pageContext={{ slug: note.slug }} />
@@ -32,12 +50,14 @@ describe("NoteArticle template", () => {
     ).toBeInTheDocument()
 
     const article = container.querySelector("article")
-    expect(article).toBeTruthy()
+    if (!article) {
+      throw new Error("Expected the note article element")
+    }
     const timeElement = article.querySelector(`time[dateTime="${note.date}"]`)
     expect(timeElement).toBeTruthy()
-    expect(timeElement.textContent).toBeTruthy()
-
-    note.tags.forEach((tag) => {
+    expect(timeElement?.textContent).toBeTruthy()
+    const tags = note.tags ?? []
+    tags.forEach((tag) => {
       expect(screen.getAllByText(tag).length).toBeGreaterThan(0)
     })
 
@@ -68,8 +88,8 @@ describe("NoteArticle template", () => {
   })
 
   test("newest note has no newer link", () => {
-    const note = NOTES_BY_DATE_DESCENDING[0]
-    const olderNote = NOTES_BY_DATE_DESCENDING[1]
+    const note = getNoteAt(0)
+    const olderNote = getNoteAt(1)
 
     render(<NoteArticle pageContext={{ slug: note.slug }} />)
 
@@ -84,7 +104,7 @@ describe("NoteArticle template", () => {
   })
 
   test("Head renders per-note title and summary description", () => {
-    const note = NOTES_BY_DATE_DESCENDING[0]
+    const note = getNoteAt(0)
     const { container } = render(<Head pageContext={{ slug: note.slug }} />)
 
     const title = findInHeadOrContainer(container, "title")
@@ -94,12 +114,12 @@ describe("NoteArticle template", () => {
       container,
       'meta[name="description"]'
     )
-    expect(description.getAttribute("content")).toBe(note.summary)
+    expect(description?.getAttribute("content")).toBe(note.summary)
   })
 })
 
 // Link names contain regex-significant characters (%, ×, —) that must be
 // escaped before they can match an accessible name literally.
-function escapeRegExp(value) {
+function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
 }

@@ -20,8 +20,6 @@
     "esModuleInterop": true,
     "moduleDetection": "force",
     "skipLibCheck": true,
-    "allowJs": true,
-    "checkJs": false,
     "noEmit": true
   },
   "include": [
@@ -30,7 +28,7 @@
     "gatsby-browser.js",
     "gatsby-config.js",
     "gatsby-node.ts",
-    "gatsby-node.test.js",
+    "gatsby-node.test.ts",
     "eslint.config.ts",
     "jest.config.ts",
     "loadershim.ts",

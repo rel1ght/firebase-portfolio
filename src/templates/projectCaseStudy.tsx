@@ -1,4 +1,4 @@
-import { Link, type HeadFC, type PageProps } from "gatsby"
+import { Link } from "gatsby"
 import { PROJECTS } from "../config/projects"
 import { PROJECT_CONTENT_BY_SLUG } from "../components/projects/projectContent"
 import ProjectImage from "../components/projects/projectImage"
@@ -8,13 +8,23 @@ interface ProjectCaseStudyPageContext {
   slug: string
 }
 
+// Props are shaped by what the template consumes (pageContext only);
+// if a GraphQL query is added, switch to PageProps<Data, Context>.
+interface ProjectCaseStudyProps {
+  pageContext: ProjectCaseStudyPageContext
+}
+
+interface ProjectHeadProps {
+  pageContext: ProjectCaseStudyPageContext
+}
+
 function findProjectIndex(slug: string): number {
   return PROJECTS.findIndex((project) => project.slug === slug)
 }
 
 export default function ProjectCaseStudy({
   pageContext,
-}: PageProps<object, ProjectCaseStudyPageContext>) {
+}: ProjectCaseStudyProps) {
   const projectIndex = findProjectIndex(pageContext.slug)
   const project = PROJECTS[projectIndex]
   if (!project) {
@@ -110,9 +120,7 @@ export default function ProjectCaseStudy({
   )
 }
 
-export const Head: HeadFC<object, ProjectCaseStudyPageContext> = ({
-  pageContext,
-}) => {
+export function Head({ pageContext }: ProjectHeadProps) {
   const projectIndex = findProjectIndex(pageContext.slug)
   const project = PROJECTS[projectIndex]
   if (!project) {

@@ -1,7 +1,10 @@
 import { render } from "../test-utils"
 import { SiteHead } from "./siteHead"
 
-function inHeadOrBody(container, selector) {
+function inHeadOrBody(
+  container: HTMLElement,
+  selector: string
+): Element | null {
   return (
     document.head.querySelector(selector) || container.querySelector(selector)
   )
@@ -17,7 +20,7 @@ describe("SiteHead", () => {
 
     const description = inHeadOrBody(container, 'meta[name="description"]')
     expect(description).toBeTruthy()
-    expect(description.getAttribute("content")).toBe(
+    expect(description?.getAttribute("content")).toBe(
       "It's like a resume, but nerdier!"
     )
 
@@ -30,7 +33,7 @@ describe("SiteHead", () => {
     ]
     // Only the families the design tokens reference (Muli + Rambla) load.
     expect(sheets).toHaveLength(1)
-    const fontHref = sheets[0].getAttribute("href") || ""
+    const fontHref = sheets[0]?.getAttribute("href") || ""
     expect(fontHref).toContain("fonts.googleapis.com")
     expect(fontHref).toContain("Muli")
     expect(fontHref).toContain("Rambla")
@@ -82,7 +85,7 @@ describe("SiteHead", () => {
     expect(title).toHaveTextContent("Deepict | Tyler Manion")
 
     const description = inHeadOrBody(container, 'meta[name="description"]')
-    expect(description.getAttribute("content")).toBe(
+    expect(description?.getAttribute("content")).toBe(
       "Working prototype published at deepict.xyz"
     )
   })
@@ -124,16 +127,20 @@ describe("SiteHead", () => {
       'link[rel="alternate"][type="application/rss+xml"]'
     )
     expect(rssLink).toBeTruthy()
-    expect(rssLink.getAttribute("href")).toBe("/rss.xml")
+    expect(rssLink?.getAttribute("href")).toBe("/rss.xml")
   })
 
   test("renders valid Person JSON-LD structured data", () => {
     const { container } = render(<SiteHead />)
 
     const script = container.querySelector('script[type="application/ld+json"]')
-    expect(script).toBeTruthy()
+    if (!script) {
+      throw new Error("Expected the JSON-LD script element")
+    }
 
-    const structuredData = JSON.parse(script.textContent)
+    const structuredData: Record<string, string> = JSON.parse(
+      script.textContent ?? ""
+    )
     expect(structuredData["@context"]).toBe("https://schema.org")
     expect(structuredData["@type"]).toBe("Person")
     expect(structuredData.name).toBe("Tyler Manion")

@@ -9,7 +9,12 @@ import ProjectImage from "./projectImage"
 // srcsets capped at the variant widths.
 jest.mock("gatsby-plugin-image", () => {
   return {
-    StaticImage: (props) => (
+    StaticImage: (props: {
+      alt: string
+      src: string
+      loading?: "eager" | "lazy"
+      width?: number
+    }) => (
       <img
         alt={props.alt}
         src={props.src}

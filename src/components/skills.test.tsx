@@ -4,8 +4,14 @@ import Skills from "./skills"
 
 jest.mock("framer-motion", () => {
   const React = require("react")
-  const Passthrough = (tag) =>
-    function MotionStub({ children, ...props }) {
+  const Passthrough = (tag: string) =>
+    function MotionStub({
+      children,
+      ...props
+    }: {
+      children?: React.ReactNode
+      [prop: string]: unknown
+    }) {
       return React.createElement(tag, props, children)
     }
   return {
@@ -13,10 +19,10 @@ jest.mock("framer-motion", () => {
     motion: new Proxy(
       {},
       {
-        get: (_, tag) => Passthrough(tag),
+        get: (_target, property) => Passthrough(String(property)),
       }
     ),
-    AnimatePresence: ({ children }) => children,
+    AnimatePresence: ({ children }: { children?: React.ReactNode }) => children,
     useReducedMotion: () => false,
   }
 })

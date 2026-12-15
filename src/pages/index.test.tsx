@@ -21,7 +21,7 @@ jest.mock("../config/siteSections", () => {
 
 jest.mock("gatsby-plugin-image", () => {
   return {
-    StaticImage: (props) => (
+    StaticImage: (props: { alt?: string }) => (
       <img
         alt={props.alt || "avatar"}
         data-testid="static-image"
@@ -61,7 +61,9 @@ describe("Index page", () => {
     const mainLandmark = screen.getByRole("main")
     expect(mainLandmark).toHaveAttribute("id", "main")
     expect(mainLandmark).toHaveAttribute("tabindex", "-1")
-    expect(mainLandmark).toContainElement(screen.getByText("Alpha section body"))
+    expect(mainLandmark).toContainElement(
+      screen.getByText("Alpha section body")
+    )
     // The footer stays outside main so it keeps its contentinfo role.
     expect(mainLandmark).not.toContainElement(
       screen.getByText(/Built with Gatsby/)

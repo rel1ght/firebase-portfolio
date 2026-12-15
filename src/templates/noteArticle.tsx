@@ -1,4 +1,4 @@
-import { Link, type HeadFC, type PageProps } from "gatsby"
+import { Link } from "gatsby"
 import {
   NOTES_BY_DATE_DESCENDING,
   formatNoteDate,
@@ -11,6 +11,16 @@ const FOCUS_CLASS_NAME =
 
 interface NoteArticlePageContext {
   slug: string
+}
+
+// Props are shaped by what the template consumes (pageContext only);
+// if a GraphQL query is added, switch to PageProps<Data, Context>.
+interface NoteArticleProps {
+  pageContext: NoteArticlePageContext
+}
+
+interface NoteHeadProps {
+  pageContext: NoteArticlePageContext
 }
 
 function findNoteIndex(slug: string): number {
@@ -40,9 +50,7 @@ function NoteBodyBlock({ block }: { block: NoteBodyBlock }) {
   return <p className="mb-4 leading-relaxed">{block.text}</p>
 }
 
-export default function NoteArticle({
-  pageContext,
-}: PageProps<object, NoteArticlePageContext>) {
+export default function NoteArticle({ pageContext }: NoteArticleProps) {
   const noteIndex = findNoteIndex(pageContext.slug)
   const note = NOTES_BY_DATE_DESCENDING[noteIndex]
   if (!note) {
@@ -117,9 +125,7 @@ export default function NoteArticle({
   )
 }
 
-export const Head: HeadFC<object, NoteArticlePageContext> = ({
-  pageContext,
-}) => {
+export function Head({ pageContext }: NoteHeadProps) {
   const note = NOTES_BY_DATE_DESCENDING[findNoteIndex(pageContext.slug)]
   if (!note) {
     return <SiteHead />

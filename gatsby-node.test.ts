@@ -1,14 +1,48 @@
-const fs = require("fs")
-const path = require("path")
-const { createPages, onPostBuild } = require("./gatsby-node")
-const { PROJECTS } = require("./src/config/projects")
-const { NOTES } = require("./src/config/notes")
+import fs from "fs"
+import path from "path"
+import { createPages, onPostBuild } from "./gatsby-node"
+import { PROJECTS } from "./src/config/projects"
+import { NOTES } from "./src/config/notes"
+
+interface CreatedPage {
+  path: string
+  component: string
+  context: { slug: string }
+}
+
+// GatsbyNode types these APIs as optional three-argument functions;
+// the implementations here only read the first argument, so the
+// helpers supply the rest.
+function runCreatePages(createPage: jest.Mock<void, [CreatedPage]>): void {
+  if (!createPages) {
+    throw new Error("gatsby-node must export createPages")
+  }
+  createPages(
+    {
+      actions: { createPage },
+    } as unknown as Parameters<typeof createPages>[0],
+    {} as Parameters<typeof createPages>[1],
+    () => {}
+  )
+}
+
+function runOnPostBuild(): void {
+  if (!onPostBuild) {
+    throw new Error("gatsby-node must export onPostBuild")
+  }
+  onPostBuild(
+    {} as Parameters<typeof onPostBuild>[0],
+    {} as Parameters<typeof onPostBuild>[1],
+    () => {}
+  )
+}
 
 describe("gatsby-node createPages", () => {
   test("creates one page per project in the data model", () => {
-    const createPage = jest.fn()
-
-    createPages({ actions: { createPage } })
+    const createPage = jest.fn<void, [CreatedPage]>()
+    // Only actions.createPage is exercised here, so the remaining
+    // CreatePagesArgs fields are stubbed with a cast in the helper.
+    runCreatePages(createPage)
 
     const projectCalls = createPage.mock.calls.filter(([page]) =>
       page.path.startsWith("/projects/")
@@ -32,9 +66,8 @@ describe("gatsby-node createPages", () => {
   })
 
   test("creates one article page per note at /notes/<slug>/", () => {
-    const createPage = jest.fn()
-
-    createPages({ actions: { createPage } })
+    const createPage = jest.fn<void, [CreatedPage]>()
+    runCreatePages(createPage)
 
     const noteCalls = createPage.mock.calls.filter(([page]) =>
       page.path.startsWith("/notes/")
@@ -61,7 +94,7 @@ describe("gatsby-node createPages", () => {
 
 describe("gatsby-node onPostBuild", () => {
   test("writes a public/rss.xml containing every note", () => {
-    onPostBuild()
+    runOnPostBuild()
 
     const rssXmlPath = path.join(__dirname, "public", "rss.xml")
     expect(fs.existsSync(rssXmlPath)).toBe(true)

@@ -5,13 +5,21 @@ import MazeGame, {
   MAZE_COLUMN_COUNT,
   MAZE_ROWS,
   START_POSITION,
+  type MazePosition,
 } from "./mazeGame"
 
 jest.mock("gatsby", () => {
   const React = require("react")
   return {
-    Link: ({ to, children, className }) =>
-      React.createElement("a", { href: to, className }, children),
+    Link: ({
+      to,
+      children,
+      className,
+    }: {
+      to: string
+      children?: React.ReactNode
+      className?: string
+    }) => React.createElement("a", { href: to, className }, children),
   }
 })
 
@@ -24,14 +32,19 @@ const MOVE_CANDIDATES = [
 
 // BFS over the fixed grid: the same route a player can take, so replaying
 // these keys in the win test proves the exit is reachable through the UI.
-function findSolutionKeys() {
+function findSolutionKeys(): string[] | null {
   const visitedPositions = new Set([
     `${START_POSITION.row},${START_POSITION.column}`,
   ])
-  const queue = [{ ...START_POSITION, keys: [] }]
+  const queue: Array<MazePosition & { keys: string[] }> = [
+    { ...START_POSITION, keys: [] },
+  ]
 
   while (queue.length > 0) {
     const currentPosition = queue.shift()
+    if (!currentPosition) {
+      break
+    }
     if (
       currentPosition.row === EXIT_POSITION.row &&
       currentPosition.column === EXIT_POSITION.column
@@ -60,7 +73,7 @@ function findSolutionKeys() {
   return null
 }
 
-function expectPlayerAt(row, column) {
+function expectPlayerAt(row: number, column: number) {
   const playerCell = screen.getByTestId("maze-player-cell")
   expect(playerCell).toHaveAttribute("data-row", String(row))
   expect(playerCell).toHaveAttribute("data-column", String(column))
@@ -155,7 +168,11 @@ describe("MazeGame", () => {
 
     const mazeRegion = screen.getByRole("region", { name: /Maze game/i })
     mazeRegion.focus()
-    for (const solutionKey of findSolutionKeys()) {
+    const solutionKeys = findSolutionKeys()
+    if (!solutionKeys) {
+      throw new Error("Expected the fixed maze to be solvable")
+    }
+    for (const solutionKey of solutionKeys) {
       await user.keyboard(solutionKey)
     }
 
