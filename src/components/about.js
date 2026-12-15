@@ -135,7 +135,7 @@ export default function About() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={ariaLabel}
-                  className={`mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-surface-raised text-2xl text-white transition-colors hover:bg-accent-strong hover:text-white ${FOCUS_CLASS_NAME}`}
+                  className={`mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-surface-raised text-2xl text-heading transition-colors hover:bg-accent-strong hover:text-white ${FOCUS_CLASS_NAME}`}
                 >
                   <Icon aria-hidden="true" />
                 </a>

@@ -52,6 +52,25 @@ describe("SiteHead", () => {
     expect(icon?.getAttribute("href")).toBe("/favicon.ico")
   })
 
+  test("renders the blocking theme bootstrap before first paint", () => {
+    const { container } = render(<SiteHead />)
+
+    const scriptTexts = [
+      ...document.head.querySelectorAll("script"),
+      ...container.querySelectorAll("script"),
+    ].map((script) => script.textContent)
+    const bootstrapScript = scriptTexts.find((scriptText) =>
+      scriptText.includes("portfolio-theme")
+    )
+
+    expect(bootstrapScript).toBeTruthy()
+    expect(bootstrapScript).toContain('localStorage.getItem("portfolio-theme")')
+    expect(bootstrapScript).toContain(
+      'matchMedia("(prefers-color-scheme: light)")'
+    )
+    expect(bootstrapScript).toContain("dataset.theme")
+  })
+
   test("renders per-page title and description when props are provided", () => {
     const { container } = render(
       <SiteHead

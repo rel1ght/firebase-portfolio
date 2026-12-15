@@ -6,6 +6,13 @@ import {
   LINKEDIN_URL,
   SITE_URL,
 } from "../config/siteLinks"
+import { THEME_STORAGE_KEY } from "./themeToggle"
+
+// Blocking inline script: it must set data-theme before the stylesheet
+// paints, or a stored light choice flashes dark surfaces first. Storage
+// reads can throw (private browsing), so the OS preference is consulted
+// outside that guard instead of abandoning the choice with the read.
+const THEME_BOOTSTRAP_SCRIPT = `(function(){var theme="dark";try{var storedTheme=window.localStorage.getItem("${THEME_STORAGE_KEY}");if(storedTheme==="light"||storedTheme==="dark"){theme=storedTheme;}else if(window.matchMedia("(prefers-color-scheme: light)").matches){theme="light";}}catch(error){try{if(window.matchMedia("(prefers-color-scheme: light)").matches){theme="light";}}catch(ignoredError){}}document.documentElement.dataset.theme=theme;})();`
 
 const SITE_PAGE_URL = `${SITE_URL}/`
 const OG_IMAGE_URL = `${SITE_URL}/img/og-card.jpg`
@@ -58,6 +65,7 @@ export function SiteHead({ title, description } = {}) {
 
   return (
     <>
+      <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP_SCRIPT }} />
       <title>{pageTitle}</title>
       <meta name="description" content={pageDescription} />
 

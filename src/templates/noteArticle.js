@@ -64,7 +64,7 @@ export default function NoteArticle({ pageContext }) {
               {note.tags.map((tag) => (
                 <li
                   key={tag}
-                  className="rounded border border-white/10 bg-surface-raised px-2 py-0.5 text-xs font-semibold text-text"
+                  className="rounded border border-text/10 bg-surface-raised px-2 py-0.5 text-xs font-semibold text-text"
                 >
                   {tag}
                 </li>
@@ -79,7 +79,7 @@ export default function NoteArticle({ pageContext }) {
 
         <nav
           aria-label="More notes"
-          className="mt-12 flex w-full flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6"
+          className="mt-12 flex w-full flex-wrap items-center justify-between gap-4 border-t border-text/10 pt-6"
         >
           {olderNote ? (
             <Link

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react"
 import { StaticImage } from "gatsby-plugin-image"
 import { FaLinkedinIn, FaGithub, FaFileAlt } from "react-icons/fa"
 import { GITHUB_URL, LINKEDIN_URL, RESUME_HREF } from "../config/siteLinks"
+import ThemeToggle from "./themeToggle"
 const FOCUS_CLASS_NAME =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
 const NAV_LINK_CLASS_NAME =
@@ -144,7 +145,7 @@ export default function Navbar({ siteSections }) {
           <span className="block lg:hidden">Tyler Manion</span>
           <span className="hidden lg:block">
             <StaticImage
-              className="mx-auto mb-2 h-auto max-w-full rounded-full border-[0.5rem] border-white/20"
+              className="mx-auto mb-2 h-auto max-w-full rounded-full border-[0.5rem] border-text/20"
               src="../../static/img/profile.jpg"
               alt="avatar"
               placeholder="blurred"
@@ -152,31 +153,36 @@ export default function Navbar({ siteSections }) {
             />
           </span>
         </a>
-        <button
-          type="button"
-          onClick={openCommandPalette}
-          aria-label="Open command palette"
-          aria-haspopup="dialog"
-          className={`inline-flex shrink-0 items-center justify-center rounded border border-white/10 p-2 text-white lg:hidden ${FOCUS_CLASS_NAME}`}
-        >
-          <kbd aria-hidden="true">⌘K</kbd>
-        </button>
-        <button
-          ref={toggleButtonRef}
-          id="navbar-toggle-button"
-          className={`inline-flex shrink-0 items-center justify-center rounded border border-white/10 p-2 text-white lg:hidden ${FOCUS_CLASS_NAME}`}
-          type="button"
-          onClick={() => setMenuOpen((o) => !o)}
-          aria-expanded={menuOpen}
-          aria-controls="navbarSupportedContent"
-          aria-label="Toggle navigation"
-        >
-          <span className="flex h-[1.25em] w-[1.5em] flex-col justify-center gap-1.5">
-            <span className="block h-0.5 w-full bg-white" />
-            <span className="block h-0.5 w-full bg-white" />
-            <span className="block h-0.5 w-full bg-white" />
-          </span>
-        </button>
+        {/* Grouping the mobile-only controls keeps the brand pinned left
+            under justify-between instead of spreading every button out. */}
+        <div className="flex shrink-0 items-center gap-2 lg:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={openCommandPalette}
+            aria-label="Open command palette"
+            aria-haspopup="dialog"
+            className={`inline-flex shrink-0 items-center justify-center rounded border border-text/10 p-2 text-heading ${FOCUS_CLASS_NAME}`}
+          >
+            <kbd aria-hidden="true">⌘K</kbd>
+          </button>
+          <button
+            ref={toggleButtonRef}
+            id="navbar-toggle-button"
+            className={`inline-flex shrink-0 items-center justify-center rounded border border-text/10 p-2 text-heading ${FOCUS_CLASS_NAME}`}
+            type="button"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-expanded={menuOpen}
+            aria-controls="navbarSupportedContent"
+            aria-label="Toggle navigation"
+          >
+            <span className="flex h-[1.25em] w-[1.5em] flex-col justify-center gap-1.5">
+              <span className="block h-0.5 w-full bg-heading" />
+              <span className="block h-0.5 w-full bg-heading" />
+              <span className="block h-0.5 w-full bg-heading" />
+            </span>
+          </button>
+        </div>
         <div
           className={`w-full basis-full flex-col lg:flex lg:basis-auto lg:items-start lg:grow-0 ${menuOpen ? "flex" : "hidden"}`}
           id="navbarSupportedContent"
@@ -204,7 +210,7 @@ export default function Navbar({ siteSections }) {
         {/* Desktop-only conversion rail: the hero already carries these
             links on mobile, so repeating them there would only crowd the
             menu. mt-auto pins it to the sidebar foot. */}
-        <div className="mt-auto hidden w-full border-t border-white/10 pt-4 lg:block">
+        <div className="mt-auto hidden w-full border-t border-text/10 pt-4 lg:block">
           <p className="mb-3 flex items-center justify-center gap-2 text-sm">
             <span
               aria-hidden="true"
@@ -223,11 +229,15 @@ export default function Navbar({ siteSections }) {
               Command palette
               <kbd
                 aria-hidden="true"
-                className="rounded border border-white/10 px-1 text-xs"
+                className="rounded border border-text/10 px-1 text-xs"
               >
                 ⌘K
               </kbd>
             </button>
+            <ThemeToggle
+              showLabel
+              className="flex items-center gap-2 py-1 hover:text-accent-hover"
+            />
             {SOCIAL_LINKS.map(({ label, href, Icon, ariaLabel }) => (
               <a
                 key={label}

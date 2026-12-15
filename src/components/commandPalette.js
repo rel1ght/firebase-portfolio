@@ -11,6 +11,7 @@ import {
 // Shared with Contact so the clipboard fallback behaves identically in both
 // places instead of drifting apart as two hand-copied implementations.
 import { copyEmailToClipboard } from "./contact"
+import { toggleTheme } from "./themeToggle"
 
 const OPEN_COMMAND_PALETTE_EVENT = "open-command-palette"
 const LISTBOX_ID = "command-palette-listbox"
@@ -112,6 +113,13 @@ function buildCommandItems() {
       kind: "email",
       href: `mailto:${CONTACT_EMAIL}`,
       searchText: `email mail message ${CONTACT_EMAIL}`,
+    },
+    {
+      id: "command-action-theme",
+      group: "Actions",
+      title: "Toggle theme",
+      kind: "theme",
+      searchText: "toggle theme light dark mode appearance",
     },
     {
       id: "command-action-writing",
@@ -273,6 +281,10 @@ export default function CommandPalette() {
 
       closePalette()
 
+      if (item.kind === "theme") {
+        toggleTheme()
+        return
+      }
       if (item.kind === "section") {
         // Plain hash assignment lets the S5 smooth-scroll CSS carry the
         // travel on this homepage, where the section already exists.
@@ -378,9 +390,9 @@ export default function CommandPalette() {
         role="dialog"
         aria-modal="true"
         aria-label="Command palette"
-        className="w-full max-w-lg overflow-hidden rounded-theme border border-white/10 bg-surface-raised shadow-2xl"
+        className="w-full max-w-lg overflow-hidden rounded-theme border border-text/10 bg-surface-raised shadow-2xl"
       >
-        <div className="flex items-center gap-3 border-b border-white/10 px-4">
+        <div className="flex items-center gap-3 border-b border-text/10 px-4">
           <input
             ref={inputRef}
             type="text"
@@ -400,7 +412,7 @@ export default function CommandPalette() {
           />
           <kbd
             aria-hidden="true"
-            className="shrink-0 rounded border border-white/10 bg-surface px-1.5 py-0.5 text-xs text-text-muted"
+            className="shrink-0 rounded border border-text/10 bg-surface px-1.5 py-0.5 text-xs text-text-muted"
           >
             ⌘K
           </kbd>
@@ -454,7 +466,9 @@ export default function CommandPalette() {
                     // discoverable (and right-clickable); clicks route
                     // through activateItem instead of default navigation
                     // so the palette closes and focus is restored first.
-                    if (item.kind === "copy-email") {
+                    // Copy and theme have no destination, so they render
+                    // as buttons instead of links.
+                    if (item.kind === "copy-email" || item.kind === "theme") {
                       return (
                         <button
                           key={item.id}
@@ -505,7 +519,7 @@ export default function CommandPalette() {
         {copyStatus && (
           <p
             aria-live="polite"
-            className="border-t border-white/10 px-4 py-2 text-sm text-success"
+            className="border-t border-text/10 px-4 py-2 text-sm text-success"
           >
             {copyStatus}
           </p>

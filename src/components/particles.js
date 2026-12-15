@@ -10,7 +10,7 @@ async function initParticles(engine) {
 
 export default function ParticlesSection() {
   return (
-    <div className="pointer-events-none absolute -left-20 m-0 hidden h-full w-[calc(100%+5rem)] p-0 lg:block">
+    <div className="particles-layer pointer-events-none absolute -left-20 m-0 hidden h-full w-[calc(100%+5rem)] p-0 lg:block">
       <ParticlesProvider init={initParticles}>
         <Particles
           id="tsparticles"

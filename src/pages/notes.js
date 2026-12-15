@@ -32,7 +32,7 @@ export default function Notes() {
         <ul className="grid list-none grid-cols-1 gap-6 p-0">
           {NOTES_BY_DATE_DESCENDING.map((note) => (
             <li key={note.slug}>
-              <article className="rounded-theme border border-white/10 bg-surface p-6">
+              <article className="rounded-theme border border-text/10 bg-surface p-6">
                 <Link
                   to={`/notes/${note.slug}/`}
                   className={`group block rounded ${FOCUS_CLASS_NAME}`}
@@ -53,7 +53,7 @@ export default function Notes() {
                     {note.tags.map((tag) => (
                       <li
                         key={tag}
-                        className="rounded border border-white/10 bg-surface-raised px-2 py-0.5 text-xs font-semibold text-text"
+                        className="rounded border border-text/10 bg-surface-raised px-2 py-0.5 text-xs font-semibold text-text"
                       >
                         {tag}
                       </li>

@@ -8,7 +8,7 @@ export default function Footer() {
 
   return (
     <footer className="mx-auto w-full max-w-[75rem] px-3 pb-10">
-      <div className="flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-text-muted sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 border-t border-text/10 pt-6 text-sm text-text-muted sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         <p>© {currentYear} Tyler Manion. All rights reserved.</p>
         <p>Built with Gatsby, React &amp; Tailwind CSS · Hosted on Firebase</p>
         <p>Set in Rambla &amp; Muli</p>

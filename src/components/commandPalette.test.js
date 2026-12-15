@@ -36,6 +36,8 @@ describe("CommandPalette", () => {
     delete window.navigator.clipboard
     delete document.execCommand
     delete window.open
+    delete document.documentElement.dataset.theme
+    window.localStorage.clear()
     document.body.style.overflow = ""
     window.history.pushState(null, "", window.location.pathname)
   })
@@ -104,7 +106,7 @@ describe("CommandPalette", () => {
     })
 
     expect(screen.getAllByRole("option")).toHaveLength(
-      siteSections.length + PROJECTS.length + 6
+      siteSections.length + PROJECTS.length + 7
     )
 
     expect(
@@ -132,6 +134,23 @@ describe("CommandPalette", () => {
       "href",
       "/notes/"
     )
+    expect(
+      screen.getByRole("option", { name: /toggle theme/i })
+    ).toBeInTheDocument()
+  })
+
+  test("Toggle theme flips data-theme, persists it, and closes the palette", async () => {
+    const user = userEvent.setup()
+    render(<CommandPalette />)
+    openWithKeyboard()
+
+    const searchInput = screen.getByLabelText(/search commands/i)
+    await user.type(searchInput, "toggle theme")
+    fireEvent.click(screen.getByRole("option", { name: /toggle theme/i }))
+
+    expect(document.documentElement.dataset.theme).toBe("light")
+    expect(window.localStorage.getItem("portfolio-theme")).toBe("light")
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
   })
 
   test("Enter on the Writing action navigates to the notes index", async () => {

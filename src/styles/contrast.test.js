@@ -3,11 +3,36 @@ import path from "path"
 
 // Guards the token pairs that carry real text: if a token value drifts,
 // the failing pair names the exact foreground/background combination to
-// fix instead of a vague contrast regression.
-function readTokenValues() {
+// fix instead of a vague contrast regression. Dark and light blocks are
+// parsed separately so the light remap cannot silently overwrite the
+// dark values these pairs were tuned against.
+function readTokenValuesForBlock(blockSelector) {
   const css = fs.readFileSync(path.join(__dirname, "tailwind.css"), "utf8")
+  const selectorIndex = css.indexOf(blockSelector)
+  if (selectorIndex === -1) {
+    throw new Error(`Token block not found: ${blockSelector}`)
+  }
+  const openingBraceIndex = css.indexOf("{", selectorIndex)
+  let braceDepth = 0
+  let closingBraceIndex = -1
+  for (
+    let braceIndex = openingBraceIndex;
+    braceIndex < css.length;
+    braceIndex++
+  ) {
+    if (css[braceIndex] === "{") {
+      braceDepth++
+    } else if (css[braceIndex] === "}") {
+      braceDepth--
+      if (braceDepth === 0) {
+        closingBraceIndex = braceIndex
+        break
+      }
+    }
+  }
+  const blockBody = css.slice(openingBraceIndex + 1, closingBraceIndex)
   const tokenValues = {}
-  for (const match of css.matchAll(/--([\w-]+):\s*(#[0-9a-f]{6})\b/gi)) {
+  for (const match of blockBody.matchAll(/--([\w-]+):\s*(#[0-9a-f]{6})\b/gi)) {
     tokenValues[match[1]] = match[2]
   }
   return tokenValues
@@ -34,10 +59,11 @@ function getContrastRatio(firstHex, secondHex) {
   return (lighterLuminance + 0.05) / (darkerLuminance + 0.05)
 }
 
-const tokenValues = readTokenValues()
+const darkTokenValues = readTokenValuesForBlock(":root {")
+const lightTokenValues = readTokenValuesForBlock(':root[data-theme="light"] {')
 const WHITE_HEX = "#ffffff"
 
-function resolveColor(tokenName) {
+function resolveColor(tokenName, tokenValues) {
   return tokenName === "white" ? WHITE_HEX : tokenValues[tokenName]
 }
 
@@ -74,13 +100,37 @@ const LARGE_TEXT_PAIRS = [
   ["gold", "canvas"],
 ]
 
-describe("design token contrast", () => {
+// Light mirrors the dark pairs and adds the nav ground plus the pairs
+// that only arise on light surfaces (hovered links, raised cards).
+const LIGHT_NORMAL_TEXT_PAIRS = [
+  ...NORMAL_TEXT_PAIRS,
+  ["text", "nav"],
+  ["text-muted", "nav"],
+  ["heading", "surface-raised"],
+  ["heading", "nav"],
+  ["accent-hover", "surface-raised"],
+  ["accent-hover", "nav"],
+  ["info", "surface-raised"],
+  ["info", "nav"],
+  ["info-hover", "surface"],
+  ["info-hover", "surface-raised"],
+]
+
+const LIGHT_LARGE_TEXT_PAIRS = [
+  ["accent", "surface"],
+  ["accent", "surface-raised"],
+  ["accent", "nav"],
+  ["gold", "surface"],
+  ["gold", "surface-raised"],
+]
+
+describe("design token contrast (dark)", () => {
   test.each(NORMAL_TEXT_PAIRS)(
     "%s on %s is at least 4.5:1 for normal text",
     (foregroundToken, backgroundToken) => {
       const ratio = getContrastRatio(
-        resolveColor(foregroundToken),
-        resolveColor(backgroundToken)
+        resolveColor(foregroundToken, darkTokenValues),
+        resolveColor(backgroundToken, darkTokenValues)
       )
       expect(ratio).toBeGreaterThanOrEqual(4.5)
     }
@@ -90,8 +140,40 @@ describe("design token contrast", () => {
     "%s on %s is at least 3:1 for large text",
     (foregroundToken, backgroundToken) => {
       const ratio = getContrastRatio(
-        resolveColor(foregroundToken),
-        resolveColor(backgroundToken)
+        resolveColor(foregroundToken, darkTokenValues),
+        resolveColor(backgroundToken, darkTokenValues)
+      )
+      expect(ratio).toBeGreaterThanOrEqual(3)
+    }
+  )
+})
+
+describe("design token contrast (light)", () => {
+  // A role missing from the light block would silently fall back to its
+  // dark value on a light ground, so parity is asserted explicitly.
+  test("light block redefines every dark role", () => {
+    expect(Object.keys(lightTokenValues).sort()).toEqual(
+      Object.keys(darkTokenValues).sort()
+    )
+  })
+
+  test.each(LIGHT_NORMAL_TEXT_PAIRS)(
+    "%s on %s is at least 4.5:1 for normal text",
+    (foregroundToken, backgroundToken) => {
+      const ratio = getContrastRatio(
+        resolveColor(foregroundToken, lightTokenValues),
+        resolveColor(backgroundToken, lightTokenValues)
+      )
+      expect(ratio).toBeGreaterThanOrEqual(4.5)
+    }
+  )
+
+  test.each(LIGHT_LARGE_TEXT_PAIRS)(
+    "%s on %s is at least 3:1 for large text",
+    (foregroundToken, backgroundToken) => {
+      const ratio = getContrastRatio(
+        resolveColor(foregroundToken, lightTokenValues),
+        resolveColor(backgroundToken, lightTokenValues)
       )
       expect(ratio).toBeGreaterThanOrEqual(3)
     }

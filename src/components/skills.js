@@ -40,6 +40,7 @@ const TAG_TEXT_CLASS = {
 // Inline style because react-tooltip owns the element the styles land on.
 const TOOLTIP_STYLE = {
   backgroundColor: "var(--surface)",
+  color: "var(--text)",
   fontSize: "0.7rem",
   maxWidth: "20rem",
   lineHeight: "1rem",
@@ -286,7 +287,7 @@ function FilterBar({
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
               onKeyDown={handleSearchKeyDown}
-              className="w-full rounded-full border border-white/10 bg-surface py-2 pl-3 pr-8 text-sm text-text placeholder:text-text-muted [&::-webkit-search-cancel-button]:hidden"
+              className="w-full rounded-full border border-text/10 bg-surface py-2 pl-3 pr-8 text-sm text-text placeholder:text-text-muted [&::-webkit-search-cancel-button]:hidden"
             />
             {searchQuery ? (
               <button

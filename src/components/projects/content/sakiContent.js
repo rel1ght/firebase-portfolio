@@ -6,6 +6,7 @@ import ImageCarousel from "../../imageCarousel"
 // Inline style because react-tooltip owns the element the styles land on.
 const TOOLTIP_STYLE = {
   backgroundColor: "var(--surface)",
+  color: "var(--text)",
   fontSize: "0.7rem",
   maxWidth: "20rem",
   lineHeight: "1rem",

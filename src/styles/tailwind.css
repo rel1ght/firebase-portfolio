@@ -4,9 +4,9 @@
 @source "../**/*.{js,jsx}";
 
 /*
- * Role values live outside @theme so a later light/dark toggle (Stage 16)
- * can remap every role by redefining these variables on <html>, without
- * hunting hex values through components. Components only use the
+ * Role values live outside @theme so the light/dark toggle can remap
+ * every role by redefining these variables on <html>, without hunting
+ * hex values through components. Components only use the
  * --color-* utilities mapped below.
  *
  * success/info are lifted from their legacy values (#58682d / #41769b,
@@ -20,6 +20,9 @@
  * display text, borders, and decorative fills where 3:1 is enough.
  */
 :root {
+  /* Native scrollbars and form controls follow the default dark palette
+     until the bootstrap script opts the document into light. */
+  color-scheme: dark;
   --canvas: #181823;
   --surface: #282a36;
   --surface-raised: #303242;
@@ -34,6 +37,38 @@
   --info: #639cc4;
   --info-hover: #8fc0e8;
   --gold: #f7db3c;
+}
+
+/* Light remaps the same roles only, so utilities keep working unchanged.
+   Text roles darken until they clear 4.5:1 on canvas, surface, and
+   surface-raised (compare contrast.test.js light pairs); accent and
+   accent-strong keep their dark values because both already clear their
+   bars on light grounds (accent 4.09:1 on canvas for large/graphical use,
+   white-on-accent-strong 5.53:1 filled). Gold darkens to a mustard that
+   still reads as gold yet clears 3:1 as a decorative icon on light. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --canvas: #f7f7f5;
+  --surface: #ffffff;
+  --surface-raised: #ececf1;
+  --nav: #ececf1;
+  --text: #23262e;
+  --text-muted: #565d6a;
+  --heading: #14161c;
+  --accent: #bd5d38;
+  --accent-hover: #9a3f1c;
+  --accent-strong: #a84e2e;
+  --success: #4a621f;
+  --info: #256a99;
+  --info-hover: #1d5c85;
+  --gold: #8a6d00;
+}
+
+/* Particle blobs are filled with dark-surface hexes in particles.js, so
+   on a light canvas they would read as dark smudges behind the hero text;
+   the hero layout is built to stand without them. */
+:root[data-theme="light"] .particles-layer {
+  display: none;
 }
 
 @theme {

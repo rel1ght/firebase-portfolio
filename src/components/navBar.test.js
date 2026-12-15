@@ -144,6 +144,29 @@ describe("Navbar", () => {
     }
   })
 
+  test("renders theme toggles in the mobile bar and desktop rail that flip data-theme", async () => {
+    const user = userEvent.setup()
+    delete document.documentElement.dataset.theme
+    window.localStorage.clear()
+    render(<Navbar siteSections={siteSections} />)
+
+    const themeToggles = screen.getAllByRole("button", {
+      name: "Switch to light theme",
+    })
+    // One toggle for the mobile top bar and one for the desktop rail.
+    expect(themeToggles).toHaveLength(2)
+
+    await user.click(themeToggles[0])
+    expect(document.documentElement.dataset.theme).toBe("light")
+    expect(window.localStorage.getItem("portfolio-theme")).toBe("light")
+    expect(
+      screen.getAllByRole("button", { name: "Switch to dark theme" })
+    ).toHaveLength(2)
+
+    delete document.documentElement.dataset.theme
+    window.localStorage.clear()
+  })
+
   test("spies the section past the viewport third and advances the progress bar on scroll", () => {
     const originalScrollHeight = document.documentElement.scrollHeight
     const originalScrollY = window.scrollY
