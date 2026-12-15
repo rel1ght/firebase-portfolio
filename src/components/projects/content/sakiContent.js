@@ -31,12 +31,12 @@ export default function SakiContent() {
         <div className="flex w-full flex-wrap">
           <div className="slider-contain mx-auto mb-2 w-full max-w-4xl px-4">
             <AwesomeSlider className="mb-5">
-              <div data-src="./img/saki-funnel.gif" />
-              <div data-src="./img/saki-donut.gif" />
-              <div data-src="./img/saki-bar.gif" />
-              <div data-src="./img/saki-questions.gif" />
-              <div data-src="./img/saki-numbers.png" />
-              <div data-src="./img/saki-top.png" />
+              <div data-src="/img/saki-funnel.gif" />
+              <div data-src="/img/saki-donut.gif" />
+              <div data-src="/img/saki-bar.gif" />
+              <div data-src="/img/saki-questions.gif" />
+              <div data-src="/img/saki-numbers.png" />
+              <div data-src="/img/saki-top.png" />
             </AwesomeSlider>
           </div>
         </div>
@@ -82,7 +82,7 @@ export default function SakiContent() {
                   <div className="w-1/2 md:w-1/3">
                     <img
                       className="max-h-full w-auto max-w-full rounded"
-                      src="./img/saki-resources.jpg"
+                      src="/img/saki-resources.jpg"
                       alt=""
                     />
                     <p className="lead text-primary text-center">
@@ -94,7 +94,7 @@ export default function SakiContent() {
                       <div className="flex w-full justify-center">
                         <img
                           className="max-h-full w-auto max-w-full rounded"
-                          src="./img/saki-quick-exit.jpg"
+                          src="/img/saki-quick-exit.jpg"
                           alt=""
                         />
                       </div>
@@ -150,7 +150,7 @@ export default function SakiContent() {
                   <div className="flex w-full justify-center md:w-[42%]">
                     <img
                       className="max-h-full w-auto max-w-full rounded"
-                      src="./img/saki-auth.jpg"
+                      src="/img/saki-auth.jpg"
                       alt=""
                     />
                   </div>
@@ -176,14 +176,14 @@ export default function SakiContent() {
                   <div className="w-full md:w-5/12">
                     <img
                       className="max-h-full w-auto max-w-full rounded"
-                      src="./img/saki-funnel.jpg"
+                      src="/img/saki-funnel.jpg"
                       alt=""
                     />
                   </div>
                   <div className="w-full md:w-5/12">
                     <img
                       className="max-h-full w-auto max-w-full rounded"
-                      src="./img/saki-donut.jpg"
+                      src="/img/saki-donut.jpg"
                       alt=""
                     />
                   </div>

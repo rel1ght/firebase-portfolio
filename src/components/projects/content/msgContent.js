@@ -28,13 +28,13 @@ function msgContent() {
           </div>
           <div className="slider-contain mx-auto mb-2 w-full max-w-4xl px-4">
             <AwesomeSlider className="mb-5">
-              <div data-src="./img/msghomepage.jpg" />
-              <div data-src="./img/msg-gallery.gif" />
-              <div data-src="./img/msg-quotes.jpg" />
-              <div data-src="./img/msginstagram.jpg" />
-              <div data-src="./img/msgadopt.jpg" />
-              <div data-src="./img/msgpayment.jpg" />
-              <div data-src="./img/msgcolorlogo.jpg" />
+              <div data-src="/img/msghomepage.jpg" />
+              <div data-src="/img/msg-gallery.gif" />
+              <div data-src="/img/msg-quotes.jpg" />
+              <div data-src="/img/msginstagram.jpg" />
+              <div data-src="/img/msgadopt.jpg" />
+              <div data-src="/img/msgpayment.jpg" />
+              <div data-src="/img/msgcolorlogo.jpg" />
             </AwesomeSlider>
           </div>
         </div>
@@ -73,7 +73,7 @@ function msgContent() {
                 <p className="lead text-primary text-center">Contentful</p>
                 <img
                   className="-mt-2 max-h-full w-auto max-w-full rounded"
-                  src="./img/msg-contentful-website-contentful.png"
+                  src="/img/msg-contentful-website-contentful.png"
                   alt=""
                 />
               </div>
@@ -81,7 +81,7 @@ function msgContent() {
                 <p className="lead text-primary text-center">Website</p>
                 <img
                   className="-mt-2 max-h-full w-auto max-w-full rounded"
-                  src="./img/msg-contentful-website-site.png"
+                  src="/img/msg-contentful-website-site.png"
                   alt=""
                 />
               </div>

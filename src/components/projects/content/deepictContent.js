@@ -19,13 +19,13 @@ function DeepictContent() {
         <div className="flex w-full flex-wrap">
           <div className="slider-contain mx-auto mb-2 w-full max-w-4xl px-4">
             <AwesomeSlider className="mb-5">
-              <div data-src="./img/deepicttech.jpg" />
-              <div data-src="./img/deepictpup1.jpg" />
-              <div data-src="./img/deepictpup2.jpg" />
-              <div data-src="./img/deepictpup3.jpg" />
-              <div data-src="./img/deepictmockup.jpg" />
-              <div data-src="./img/monet style pack.png" />
-              <div data-src="./img/deepictlogo.jpg" />
+              <div data-src="/img/deepicttech.jpg" />
+              <div data-src="/img/deepictpup1.jpg" />
+              <div data-src="/img/deepictpup2.jpg" />
+              <div data-src="/img/deepictpup3.jpg" />
+              <div data-src="/img/deepictmockup.jpg" />
+              <div data-src="/img/monet style pack.png" />
+              <div data-src="/img/deepictlogo.jpg" />
             </AwesomeSlider>
           </div>
         </div>
@@ -42,6 +42,7 @@ function DeepictContent() {
             </div>
             <div className="mb-5 mt-2 w-full px-5 lg:px-2">
               <iframe
+                loading="lazy"
                 height="700px"
                 width="100%"
                 src="https://deepict.xyz/"
@@ -113,7 +114,7 @@ function DeepictContent() {
                 <div className="w-full md:w-1/2">
                   <img
                     className="max-h-full w-auto max-w-full rounded"
-                    src="./img/stexample.png"
+                    src="/img/stexample.png"
                     alt=""
                   />
                 </div>
@@ -199,7 +200,7 @@ function DeepictContent() {
                 <div className="w-full px-5 md:w-1/2">
                   <img
                     className="max-h-full w-auto max-w-full rounded"
-                    src="./img/goatgetter.jpg"
+                    src="/img/goatgetter.jpg"
                     alt=""
                   />
                   <p className="text-subtitle mt-1 text-center text-sm">
@@ -226,7 +227,7 @@ function DeepictContent() {
                 <div className="w-full px-5 md:w-1/2">
                   <img
                     className="max-h-full w-auto max-w-full rounded"
-                    src="./img/monalisanuke.png"
+                    src="/img/monalisanuke.png"
                     alt=""
                   />
                   <p className="text-subtitle mt-1 text-center text-sm">
@@ -295,7 +296,7 @@ function DeepictContent() {
             <div className="w-full px-5 md:w-1/2 lg:w-1/3">
               <img
                 className="mx-auto block max-h-full w-auto max-w-full rounded"
-                src="./img/monalisastyletransfermed.png"
+                src="/img/monalisastyletransfermed.png"
                 alt=""
               />
               <p className="text-subtitle mt-1 text-center text-sm">
@@ -341,7 +342,7 @@ function DeepictContent() {
             <div className="w-full px-5 md:w-1/2 lg:w-1/3">
               <img
                 className="mx-auto block max-h-full w-auto max-w-full rounded"
-                src="./img/flowers.jpg"
+                src="/img/flowers.jpg"
                 alt=""
               />
               <p className="text-subtitle mt-1 text-center text-sm">
@@ -353,7 +354,7 @@ function DeepictContent() {
             <div className="w-full md:w-1/3">
               <img
                 className="mx-auto block max-h-full w-auto max-w-full rounded"
-                src="./img/flowersnuked.jpg"
+                src="/img/flowersnuked.jpg"
                 alt=""
               />
               <p className="text-subtitle mt-1 text-center text-sm">
@@ -363,7 +364,7 @@ function DeepictContent() {
             <div className="w-full md:w-1/3">
               <img
                 className="mx-auto block max-h-full w-auto max-w-full rounded"
-                src="./img/flowersstyletransfer.jpeg"
+                src="/img/flowersstyletransfer.jpeg"
                 alt=""
               />
               <p className="text-subtitle mt-1 text-center text-sm">

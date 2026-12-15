@@ -38,4 +38,18 @@ describe("SiteHead", () => {
     const icon = inHeadOrBody(container, 'link[rel="icon"]')
     expect(icon?.getAttribute("href")).toBe("/favicon.ico")
   })
+
+  test("renders per-page title and description when props are provided", () => {
+    const { container } = render(
+      <SiteHead title="Deepict" description="Working prototype published at deepict.xyz" />
+    )
+
+    const title = inHeadOrBody(container, "title")
+    expect(title).toHaveTextContent("Deepict | Tyler Manion")
+
+    const description = inHeadOrBody(container, 'meta[name="description"]')
+    expect(description.getAttribute("content")).toBe(
+      "Working prototype published at deepict.xyz"
+    )
+  })
 })

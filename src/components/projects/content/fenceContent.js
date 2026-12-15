@@ -18,12 +18,12 @@ function FenceContent() {
         <div className="flex w-full flex-wrap">
           <div className="slider-contain mx-auto mb-2 w-full max-w-4xl px-4">
             <AwesomeSlider className="mb-5">
-              <div data-src="./img/fencemockup2.jpg" />
-              <div data-src="./img/fencemockup1.jpg" />
-              <div data-src="./img/fenceportfolio.jpg" />
-              <div data-src="./img/fencedashboard.jpg" />
-              <div data-src="./img/fencebrand.jpg" />
-              <div data-src="./img/fencefulllogo.jpg" />
+              <div data-src="/img/fencemockup2.jpg" />
+              <div data-src="/img/fencemockup1.jpg" />
+              <div data-src="/img/fenceportfolio.jpg" />
+              <div data-src="/img/fencedashboard.jpg" />
+              <div data-src="/img/fencebrand.jpg" />
+              <div data-src="/img/fencefulllogo.jpg" />
             </AwesomeSlider>
           </div>
         </div>
@@ -80,7 +80,7 @@ function FenceContent() {
                 <div className="w-full md:w-1/2">
                   <img
                     className="max-h-full w-auto max-w-full rounded"
-                    src="./img/fencecopyrightviolation.jpg"
+                    src="/img/fencecopyrightviolation.jpg"
                     alt=""
                   />
                   <p className="text-subtitle mt-1 text-center text-sm">

@@ -18,12 +18,12 @@ function YourOmahaContent() {
         <div className="flex w-full flex-wrap">
           <div className="slider-contain mx-auto mb-2 w-full max-w-4xl px-4">
             <AwesomeSlider className="mb-5">
-              <div data-src="./img/youromaha1.jpg" />
-              <div data-src="./img/youromaha2.jpg" />
-              <div data-src="./img/youromaha3.jpg" />
-              <div data-src="./img/youromaha4.jpg" />
-              <div data-src="./img/youromaha5.jpg" />
-              <div data-src="./img/youromaha6.jpg" />
+              <div data-src="/img/youromaha1.jpg" />
+              <div data-src="/img/youromaha2.jpg" />
+              <div data-src="/img/youromaha3.jpg" />
+              <div data-src="/img/youromaha4.jpg" />
+              <div data-src="/img/youromaha5.jpg" />
+              <div data-src="/img/youromaha6.jpg" />
             </AwesomeSlider>
           </div>
         </div>
@@ -117,7 +117,7 @@ function YourOmahaContent() {
             <div className="w-full md:w-1/2">
               <img
                 className="max-h-full w-auto max-w-full rounded"
-                src="./img/youromaha1.png"
+                src="/img/youromaha1.png"
                 alt=""
               />
               <p className="text-subtitle mt-1 text-center text-sm">
@@ -147,7 +147,7 @@ function YourOmahaContent() {
             <div className="w-full md:w-1/2">
               <img
                 className="max-h-full w-auto max-w-full rounded"
-                src="./img/youromaha2.png"
+                src="/img/youromaha2.png"
                 alt=""
               />
               <p className="text-subtitle mt-1 text-center text-sm">
