@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react"
+import { useEffect, useState } from "react"
 import { useReducedMotion } from "framer-motion"
 import Reveal from "./reveal"
 import {

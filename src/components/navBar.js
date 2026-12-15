@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { StaticImage } from "gatsby-plugin-image"
 import { FaLinkedinIn, FaGithub, FaFileAlt } from "react-icons/fa"
 import { GITHUB_URL, LINKEDIN_URL, RESUME_HREF } from "../config/siteLinks"

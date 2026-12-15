@@ -1,11 +1,9 @@
-import React from "react"
 import { fireEvent, render, screen } from "../test-utils"
 import userEvent from "@testing-library/user-event"
 import Navbar from "./navBar"
 import { siteSections } from "../config/siteSections"
 
 jest.mock("gatsby-plugin-image", () => {
-  const React = require("react")
   return {
     StaticImage: (props) => (
       <img

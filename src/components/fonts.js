@@ -1,4 +1,3 @@
-import React from "react"
 
 // Only Muli (body) and Rambla (headings) are referenced by the design
 // tokens in src/styles/tailwind.css; loading unused families and the

@@ -1,4 +1,3 @@
-import React from "react"
 import { render, screen } from "../../test-utils"
 import { PROJECTS } from "../../config/projects"
 import ProjectImage from "./projectImage"
@@ -9,7 +8,6 @@ import ProjectImage from "./projectImage"
 // real check is a clean build log with zero plugin ERRORs and
 // srcsets capped at the variant widths.
 jest.mock("gatsby-plugin-image", () => {
-  const React = require("react")
   return {
     StaticImage: (props) => (
       <img

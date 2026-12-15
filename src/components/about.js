@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useState } from "react"
+import { Suspense, lazy, useEffect, useState } from "react"
 import { FaLinkedinIn, FaGithub, FaFileAlt } from "react-icons/fa"
 import {
   CONTACT_EMAIL,

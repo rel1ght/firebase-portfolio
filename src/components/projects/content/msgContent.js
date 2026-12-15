@@ -1,4 +1,3 @@
-import React from "react"
 import ImageCarousel from "../../imageCarousel"
 import { FaExternalLinkAlt } from "react-icons/fa"
 

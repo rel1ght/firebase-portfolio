@@ -1,4 +1,3 @@
-import React from "react"
 import { render, screen } from "../test-utils"
 import Index from "./index"
 
@@ -21,7 +20,6 @@ jest.mock("../config/siteSections", () => {
 })
 
 jest.mock("gatsby-plugin-image", () => {
-  const React = require("react")
   return {
     StaticImage: (props) => (
       <img

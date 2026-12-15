@@ -1,10 +1,11 @@
-import React from "react"
 import { render, screen } from "../test-utils"
 import About from "./about"
 
 jest.mock("./particles", () => {
   const React = require("react")
-  return () => React.createElement("div", { "data-testid": "particles-mock" })
+  return function ParticlesMock() {
+    return React.createElement("div", { "data-testid": "particles-mock" })
+  }
 })
 
 function mockMatchMedia({ isWideViewport, prefersReducedMotion }) {

@@ -1,4 +1,3 @@
-import React from "react"
 import Fonts from "./fonts"
 import {
   CONTACT_EMAIL,

@@ -1,4 +1,3 @@
-import React from "react"
 import { Tooltip } from "react-tooltip"
 import { FaExternalLinkAlt, FaQuestionCircle } from "react-icons/fa"
 import ImageCarousel from "../../imageCarousel"

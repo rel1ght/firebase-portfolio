@@ -1,4 +1,4 @@
-import React, { useState } from "react"
+import { useState } from "react"
 
 const CONTROL_BUTTON_CLASS_NAME =
   "rounded border border-text px-3 py-1 text-sm hover:border-accent hover:text-accent-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"

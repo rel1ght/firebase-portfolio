@@ -1,4 +1,3 @@
-import React from "react"
 import { Link } from "gatsby"
 import { PROJECTS } from "../config/projects"
 import { PROJECT_CONTENT_BY_SLUG } from "../components/projects/projectContent"

@@ -1,4 +1,3 @@
-import React from "react"
 import { FaTrophy } from "react-icons/fa"
 import SectionHeading from "./sectionHeading"
 import Reveal from "./reveal"

@@ -1,4 +1,3 @@
-import React from "react"
 import { render, screen } from "../test-utils"
 import ProjectCaseStudy, { Head } from "./projectCaseStudy"
 
@@ -11,7 +10,6 @@ jest.mock("gatsby", () => {
 })
 
 jest.mock("gatsby-plugin-image", () => {
-  const React = require("react")
   return {
     StaticImage: (props) => (
       <img alt={props.alt} src={props.src} loading={props.loading} />

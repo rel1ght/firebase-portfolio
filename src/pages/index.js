@@ -1,4 +1,3 @@
-import React from "react"
 // Styling (global: gatsby-browser.js loads tailwind.css)
 import "react-tooltip/dist/react-tooltip.css"
 // Components

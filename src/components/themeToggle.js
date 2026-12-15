@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react"
+import { useEffect, useState } from "react"
 import { FaMoon, FaSun } from "react-icons/fa"
 
 export const THEME_STORAGE_KEY = "portfolio-theme"

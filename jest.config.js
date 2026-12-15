@@ -4,10 +4,10 @@ module.exports = {
   },
   moduleNameMapper: {
     ".+\\.(css|sass|scss)$": `identity-obj-proxy`,
-    ".+\\.(jpg|jpeg|png|gif|ico|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$": `<rootDir>/__mocks__/file-mock.js`,
+    ".+\\.(jpg|jpeg|png|gif|ico|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$": `<rootDir>/__mocks__/file-mock.ts`,
     // Canvas particle engine is decorative and ESM-only; mock it in tests
-    "^@tsparticles/react$": `<rootDir>/__mocks__/tsparticles-react.js`,
-    "^@tsparticles/slim$": `<rootDir>/__mocks__/tsparticles-slim.js`,
+    "^@tsparticles/react$": `<rootDir>/__mocks__/tsparticles-react.ts`,
+    "^@tsparticles/slim$": `<rootDir>/__mocks__/tsparticles-slim.ts`,
   },
   testPathIgnorePatterns: [`node_modules`, `\\.cache`, `<rootDir>.*/public`],
   transformIgnorePatterns: [

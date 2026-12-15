@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useRef } from "react"
+import { useState, useMemo, useRef } from "react"
 import { Tooltip } from "react-tooltip"
 import { FaQuestionCircle } from "react-icons/fa"
 import { skillDict, tags, categories, tagColors } from "../config/skillsList"

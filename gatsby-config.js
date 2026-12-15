@@ -5,6 +5,9 @@
  */
 
 module.exports = {
+  // Automatic JSX runtime: components are authored without importing
+  // React solely for JSX (the default classic runtime needs it).
+  jsxRuntime: `automatic`,
   plugins: [
     `gatsby-plugin-postcss`,
     `gatsby-plugin-image`,

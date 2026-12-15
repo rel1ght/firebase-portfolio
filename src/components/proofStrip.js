@@ -1,4 +1,3 @@
-import React from "react"
 import Reveal from "./reveal"
 import { PROOF_STATS } from "../config/metrics"
 

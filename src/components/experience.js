@@ -1,4 +1,3 @@
-import React from "react"
 import SectionHeading from "./sectionHeading"
 import Reveal from "./reveal"
 import CareerTimeline from "./careerTimeline"

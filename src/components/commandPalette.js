@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { navigate } from "gatsby"
 import { siteSections } from "../config/siteSections"
 import { PROJECTS } from "../config/projects"
@@ -376,6 +376,7 @@ export default function CommandPalette() {
     return null
   }
 
+  /* eslint-disable jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- Escape is the keyboard way to close; the backdrop click is a pointer-only enhancement. */
   return (
     <div
       data-testid="command-palette-backdrop"
@@ -418,6 +419,7 @@ export default function CommandPalette() {
           </kbd>
         </div>
 
+        {/* eslint-disable jsx-a11y/mouse-events-have-key-events -- Focus stays in the combobox input (aria-activedescendant pattern), so hover only moves the active descendant; there is no per-option focus for onFocus to mirror. */}
         <div
           id={LISTBOX_ID}
           role="listbox"
@@ -515,6 +517,7 @@ export default function CommandPalette() {
             })
           )}
         </div>
+        {/* eslint-enable jsx-a11y/mouse-events-have-key-events */}
 
         {copyStatus && (
           <p
@@ -527,4 +530,5 @@ export default function CommandPalette() {
       </div>
     </div>
   )
+  /* eslint-enable jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */
 }

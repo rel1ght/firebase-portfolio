@@ -1,4 +1,3 @@
-import React from "react"
 import { Link } from "gatsby"
 import { PROJECTS } from "../../config/projects"
 import SectionHeading from "../sectionHeading"

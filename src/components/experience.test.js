@@ -1,4 +1,3 @@
-import React from "react"
 import { render, screen, within } from "../test-utils"
 import Experience from "./experience"
 import {

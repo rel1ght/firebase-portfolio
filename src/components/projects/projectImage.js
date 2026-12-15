@@ -1,4 +1,3 @@
-import React from "react"
 import { StaticImage } from "gatsby-plugin-image"
 
 // The slug -> file mapping lives here as explicit branches instead of

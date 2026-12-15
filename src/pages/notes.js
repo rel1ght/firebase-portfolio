@@ -1,4 +1,3 @@
-import React from "react"
 import { Link } from "gatsby"
 import { NOTES_BY_DATE_DESCENDING, formatNoteDate } from "../config/notes"
 import { SiteHead } from "../components/siteHead"

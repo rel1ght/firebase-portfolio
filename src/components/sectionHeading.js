@@ -1,4 +1,3 @@
-import React from "react"
 import Reveal from "./reveal"
 
 /** Shared eyebrow + title treatment so every section opens the same way. */

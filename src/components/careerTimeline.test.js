@@ -1,4 +1,3 @@
-import React from "react"
 import { renderToString } from "react-dom/server"
 import { act } from "@testing-library/react"
 import { render, screen, within, fireEvent } from "../test-utils"
@@ -13,16 +12,18 @@ import {
 jest.mock("framer-motion", () => {
   const React = require("react")
   const Passthrough = (tag) =>
-    function MotionStub({
-      children,
-      initial,
-      animate,
-      exit,
-      transition,
-      whileInView,
-      viewport,
-      ...props
-    }) {
+    function MotionStub({ children, ...props }) {
+      // Framer-only props must not reach the DOM element below.
+      for (const framerProp of [
+        "initial",
+        "animate",
+        "exit",
+        "transition",
+        "whileInView",
+        "viewport",
+      ]) {
+        delete props[framerProp]
+      }
       return React.createElement(tag, props, children)
     }
   return {

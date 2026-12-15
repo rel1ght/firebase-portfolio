@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Link } from "gatsby"
 
 const FOCUS_CLASS_NAME =
@@ -149,6 +149,7 @@ export default function MazeGame() {
         Use arrow keys, WASD, or the buttons to reach the star exit.
       </p>
 
+      {/* eslint-disable jsx-a11y/no-noninteractive-element-interactions, jsx-a11y/no-noninteractive-tabindex -- The maze is a labeled region that takes arrow/WASD keys; the direction buttons below are the native-control alternative. */}
       <div
         ref={mazeRegionRef}
         role="region"
@@ -205,6 +206,7 @@ export default function MazeGame() {
           )}
         </div>
       </div>
+      {/* eslint-enable jsx-a11y/no-noninteractive-element-interactions, jsx-a11y/no-noninteractive-tabindex */}
 
       {isComplete ? (
         <div className="mt-4 rounded-theme border border-success/40 bg-canvas p-4 text-center">

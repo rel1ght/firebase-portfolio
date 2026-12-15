@@ -1,4 +1,3 @@
-import React from "react"
 import {
   MdAutoFixHigh,
   MdConstruction,
@@ -7,14 +6,12 @@ import {
 } from "react-icons/md"
 import {
   FaGitAlt,
-  FaGulp,
   FaSketch,
   FaHtml5,
   FaCss3Alt,
   FaJsSquare,
   FaNodeJs,
   FaNpm,
-  FaJava,
   FaBootstrap,
   FaReact,
   FaInvision,
@@ -61,7 +58,6 @@ import {
   DiIllustrator,
   DiGoogleCloudPlatform,
   DiTravis,
-  DiFirebase,
   DiMongodb,
   DiScrum,
   DiJava,

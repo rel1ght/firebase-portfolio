@@ -1,4 +1,3 @@
-import React from "react"
 import { render, screen } from "../test-utils"
 import Notes, { Head } from "./notes"
 import { NOTES, NOTES_BY_DATE_DESCENDING } from "../config/notes"
