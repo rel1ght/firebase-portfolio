@@ -3,6 +3,7 @@ import React from "react"
 import "react-tooltip/dist/react-tooltip.css"
 // Components
 import Navbar from "../components/navBar"
+import CommandPalette from "../components/commandPalette"
 import Footer from "../components/footer"
 import ProofStrip from "../components/proofStrip"
 import { SiteHead } from "../components/siteHead"
@@ -15,6 +16,7 @@ export default function Index() {
   return (
     <>
       <Navbar siteSections={siteSections} />
+      <CommandPalette />
       <div className="relative w-full max-w-full p-0 bg-canvas">
         {siteSections.map((section, index) => (
           <div key={section.anchor}>

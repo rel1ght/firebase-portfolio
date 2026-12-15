@@ -45,7 +45,7 @@ const SOCIAL_LINKS = [
 // The Clipboard API needs a secure context and user activation, so fall
 // back to a temporary textarea copy where the async API is unavailable or
 // rejected rather than leaving the button silently broken.
-async function copyEmailToClipboard() {
+export async function copyEmailToClipboard() {
   let didCopyWithClipboardApi = false
   if (
     typeof navigator !== "undefined" &&

@@ -93,6 +93,30 @@ describe("Navbar", () => {
     expect(progressBar).toHaveAttribute("aria-hidden", "true")
   })
 
+  test("renders command palette triggers that request the palette open", async () => {
+    const user = userEvent.setup()
+    const handleOpenRequest = jest.fn()
+    window.addEventListener("open-command-palette", handleOpenRequest)
+
+    try {
+      render(<Navbar siteSections={siteSections} />)
+
+      const paletteTriggers = screen.getAllByRole("button", {
+        name: /open command palette/i,
+      })
+      // One trigger for the mobile top bar and one for the desktop rail.
+      expect(paletteTriggers.length).toBeGreaterThan(0)
+      paletteTriggers.forEach((trigger) => {
+        expect(trigger).toHaveTextContent("⌘K")
+      })
+
+      await user.click(paletteTriggers[0])
+      expect(handleOpenRequest).toHaveBeenCalled()
+    } finally {
+      window.removeEventListener("open-command-palette", handleOpenRequest)
+    }
+  })
+
   test("spies the section past the viewport third and advances the progress bar on scroll", () => {
     const originalScrollHeight = document.documentElement.scrollHeight
     const originalScrollY = window.scrollY

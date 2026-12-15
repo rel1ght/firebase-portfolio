@@ -28,6 +28,14 @@ const SOCIAL_LINKS = [
   },
 ]
 
+// Why: the palette is a sibling subtree on the homepage, so the nav asks
+// it to open by event instead of the page lifting palette state to both.
+function openCommandPalette() {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new window.CustomEvent("open-command-palette"))
+  }
+}
+
 export default function Navbar({ siteSections }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeAnchor, setActiveAnchor] = useState(siteSections[0]?.anchor)
@@ -127,6 +135,14 @@ export default function Navbar({ siteSections }) {
           </span>
         </a>
         <button
+          type="button"
+          onClick={openCommandPalette}
+          aria-label="Open command palette"
+          className="inline-flex shrink-0 items-center justify-center rounded border border-white/10 p-2 text-white focus:outline-accent-hover lg:hidden"
+        >
+          <kbd aria-hidden="true">⌘K</kbd>
+        </button>
+        <button
           id="navbar-toggle-button"
           className="inline-flex shrink-0 items-center justify-center rounded border border-white/10 p-2 text-white focus:outline-accent-hover lg:hidden"
           type="button"
@@ -177,6 +193,20 @@ export default function Navbar({ siteSections }) {
             Available for new opportunities
           </p>
           <div className="flex flex-col items-start gap-1">
+            <button
+              type="button"
+              onClick={openCommandPalette}
+              aria-label="Open command palette"
+              className={`flex items-center gap-2 py-1 hover:text-accent ${FOCUS_CLASS_NAME}`}
+            >
+              Command palette
+              <kbd
+                aria-hidden="true"
+                className="rounded border border-white/10 px-1 text-xs"
+              >
+                ⌘K
+              </kbd>
+            </button>
             {SOCIAL_LINKS.map(({ label, href, Icon, ariaLabel }) => (
               <a
                 key={label}
