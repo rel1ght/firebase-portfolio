@@ -32,10 +32,9 @@
     "gatsby-node.ts",
     "gatsby-node.test.js",
     "eslint.config.ts",
-    "jest-preprocess.js",
-    "jest.config.js",
-    "loadershim.js",
-    "setupTests.js",
+    "jest.config.ts",
+    "loadershim.ts",
+    "setupTests.ts",
     "wipe-dependencies.js"
   ],
   "exclude": ["node_modules", ".cache", "public"]

@@ -2,14 +2,6 @@ import { render, screen, waitFor } from "../test-utils"
 import userEvent from "@testing-library/user-event"
 import Skills from "./skills"
 
-// Opening a skill tooltip runs floating-ui positioning, which needs
-// ResizeObserver; jsdom does not provide one, so stub the no-op surface.
-global.ResizeObserver = class {
-  observe() {}
-  unobserve() {}
-  disconnect() {}
-}
-
 jest.mock("framer-motion", () => {
   const React = require("react")
   const Passthrough = (tag) =>

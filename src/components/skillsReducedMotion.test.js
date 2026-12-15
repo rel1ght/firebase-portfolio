@@ -1,14 +1,6 @@
 import { render, screen } from "../test-utils"
 import Skills from "./skills"
 
-// Same ResizeObserver stub as skills.test.js: tooltip positioning in
-// jsdom needs the surface to exist.
-global.ResizeObserver = class {
-  observe() {}
-  unobserve() {}
-  disconnect() {}
-}
-
 jest.mock("framer-motion", () => {
   const React = require("react")
   const Passthrough = (tag) =>

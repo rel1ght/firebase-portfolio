@@ -1,6 +1,16 @@
-module.exports = {
+import type { Config } from "jest"
+
+const config: Config = {
   transform: {
-    "^.+\\.[tj]sx?$": `<rootDir>/jest-preprocess.js`,
+    "^.+\\.[tj]sx?$": [
+      "babel-jest",
+      {
+        presets: [
+          ["babel-preset-gatsby", { reactRuntime: "automatic" }],
+          ["@babel/preset-typescript", { isTSX: true, allExtensions: true }],
+        ],
+      },
+    ],
   },
   moduleNameMapper: {
     ".+\\.(css|sass|scss)$": `identity-obj-proxy`,
@@ -21,6 +31,8 @@ module.exports = {
   testEnvironmentOptions: {
     url: `http://localhost`,
   },
-  setupFiles: [`<rootDir>/loadershim.js`],
-  setupFilesAfterEnv: [`<rootDir>/setupTests.js`],
+  setupFiles: [`<rootDir>/loadershim.ts`],
+  setupFilesAfterEnv: [`<rootDir>/setupTests.ts`],
 }
+
+export default config

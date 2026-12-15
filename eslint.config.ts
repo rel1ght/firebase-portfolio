@@ -60,9 +60,9 @@ export default defineConfig([
     },
   },
   {
-    // CommonJS entry points loaded directly by Node/Gatsby tooling
-    // that have not moved to TypeScript yet.
-    files: ["jest-preprocess.js", "wipe-dependencies.js"],
+    // CommonJS entry point loaded directly by Node tooling that has
+    // not moved to TypeScript yet.
+    files: ["wipe-dependencies.js"],
     rules: {
       "@typescript-eslint/no-require-imports": "off",
     },
