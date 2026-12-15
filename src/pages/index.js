@@ -3,6 +3,7 @@ import React from "react"
 import "react-tooltip/dist/react-tooltip.css"
 // Components
 import Navbar from "../components/navBar"
+import ProofStrip from "../components/proofStrip"
 import { SiteHead } from "../components/siteHead"
 
 import { siteSections } from "../config/siteSections"
@@ -17,6 +18,9 @@ export default function Index() {
         {siteSections.map((section, index) => (
           <div key={section.anchor}>
             {section.component}
+            {/* Proof strip sits between the hero and the rest of the page
+                without becoming a nav section of its own. */}
+            {index === 0 && <ProofStrip />}
             {/* don't show the hr on the last section */}
             {index !== siteSections.length - 1 && (
               <hr

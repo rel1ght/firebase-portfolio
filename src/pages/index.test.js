@@ -51,4 +51,18 @@ describe("Index page", () => {
       "#beta"
     )
   })
+
+  test("renders the proof strip after the first section only", () => {
+    const { container } = render(<Index />)
+
+    expect(screen.getByText("100+")).toBeInTheDocument()
+
+    const pageText = container.textContent
+    expect(pageText.indexOf("Alpha section body")).toBeLessThan(
+      pageText.indexOf("100+")
+    )
+    expect(pageText.indexOf("100+")).toBeLessThan(
+      pageText.indexOf("Beta section body")
+    )
+  })
 })

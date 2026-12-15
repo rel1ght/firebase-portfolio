@@ -1,6 +1,15 @@
 import React from "react"
 import SectionHeading from "./sectionHeading"
 import Reveal from "./reveal"
+import {
+  DESIGN_SYSTEM_COMPONENT_COUNT,
+  ENTERPRISE_WEB_APP_COUNT,
+  DESIGN_SYSTEM_ENGINEER_COUNT,
+  DESIGN_TO_DEVELOPMENT_TURNAROUND_REDUCTION,
+  FRONTEND_BUNDLE_SIZE_REDUCTION,
+  BUILD_PIPELINE_SPEEDUP,
+  BILLING_TOOLS_MONTHLY_USER_COUNT,
+} from "../config/metrics"
 
 const collegeOfEdExperience = {
   startDate: "June 2018",
@@ -40,18 +49,13 @@ const biberkExperience = {
   positionName: "UX Designer",
   employerName: "biBerk",
   bulletPoints: [
-    "Designed and implemented user flows, wireframes, and proof of concepts that have a business impact",
-    "Created the visual design definition, direction, and consistency of applications for multiple display devices",
+    `Led the development of a cross-framework design system spanning ${DESIGN_SYSTEM_COMPONENT_COUNT} components used in ${ENTERPRISE_WEB_APP_COUNT} enterprise web apps, improving consistency and reducing duplicated UI logic across ${DESIGN_SYSTEM_ENGINEER_COUNT} engineers`,
+    `Reduced design-to-development turnaround by ${DESIGN_TO_DEVELOPMENT_TURNAROUND_REDUCTION} through a Figma-to-code token system and streamlined handoff workflows`,
+    `Cut frontend bundle size by ${FRONTEND_BUNDLE_SIZE_REDUCTION} through tree-shaking, code-splitting, and custom build tooling`,
+    `Improved build pipeline speed ${BUILD_PIPELINE_SPEEDUP} by implementing custom CI/CD pipelines and caching strategies`,
+    `Conducted user interviews, created journey maps, and prototyped new billing tools, reducing task time for ${BILLING_TOOLS_MONTHLY_USER_COUNT} monthly users and increasing satisfaction scores`,
     "Collaborated with stakeholders, product, and vendors to create visual presentations for product roadmap initiatives",
     "Worked closely with frontend developers and architects to help implement designs as needed",
-    "Maintained a pulse on user experience through site analytics, session replays, A/B testing, and user testing",
-    "Purposed solutions for user pain points to increase user engagement throughout the application and company websites",
-    "Led the development of a cross-framework design system spanning 100+ components used in 6 enterprise web apps, improving consistency and reducing duplicated UI logic across 90+ engineers",
-    "Reduced design-to-development turnaround by 40% through a Figma-to-code token system and streamlined handoff workflows",
-    "Cut frontend bundle size by 85% through tree-shaking, code-splitting, and custom build tooling",
-    "Improved build pipeline speed 15× by implementing custom CI/CD pipelines and caching strategies",
-    "Conducted user interviews, created journey maps, and prototyped new billing tools, reducing task time for 600+ monthly users and increasing satisfaction scores",
-    "Designed the company’s new logomark as well as other designs during a brand refresh",
   ],
 }
 
@@ -64,6 +68,9 @@ export default function Experience() {
       >
         <div className="w-full">
           <SectionHeading eyebrow="Work history" title="Experience" />
+          <p className="mb-8 text-sm font-semibold tracking-wide text-text">
+            biBerk · HTI Labs · University of Nebraska Omaha
+          </p>
           <ExperienceItem {...biberkExperience} />
           <ExperienceItem {...htiLabsExperience} />
           <ExperienceItem {...collegeOfEdExperience} />
