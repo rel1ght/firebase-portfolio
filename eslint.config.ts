@@ -8,9 +8,8 @@ import reactHooks from "eslint-plugin-react-hooks"
 import tseslint from "typescript-eslint"
 
 export default defineConfig([
-  // functions/ is a separate package with its own lint setup; static/js
-  // is vendored legacy served as-is, not source to lint.
-  globalIgnores([".cache/**", "public/**", "functions/**", "static/js/**"]),
+  // static/js is vendored legacy served as-is, not source to lint.
+  globalIgnores([".cache/**", "public/**", "static/js/**"]),
   js.configs.recommended,
   ...tseslint.configs.recommended,
   // The react and jsx-a11y plugin types index their flat configs, so
