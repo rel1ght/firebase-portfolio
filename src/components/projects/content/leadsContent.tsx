@@ -3,7 +3,9 @@ export default function LeadsContent() {
   return (
     <div className="flex flex-col items-center">
       <div className="flex w-full flex-col items-center">
-        <p className="mb-1 w-full max-w-4xl px-4 text-center font-display text-[3.5rem] font-bold text-heading">LEADS</p>
+        <p className="mb-1 w-full max-w-4xl px-4 text-center font-display text-[3.5rem] font-bold text-heading">
+          LEADS
+        </p>
         <div className="mb-4 w-full max-w-4xl px-4 text-center">
           <p className="font-display font-bold text-success uppercase">
             A platform to identify, investigate, and dismantle online human
@@ -19,7 +21,8 @@ export default function LeadsContent() {
               about LEADS in person! In the meantime, you can read more about
               LEADS and HTI Labs at{" "}
               <a href="https://htilabs.org/leads/">
-                htilabs.org <FaExternalLinkAlt aria-hidden="true" className="pl-1" />
+                htilabs.org{" "}
+                <FaExternalLinkAlt aria-hidden="true" className="pl-1" />
               </a>
             </h2>
           </div>

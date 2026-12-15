@@ -6,7 +6,9 @@ function DeepictContent() {
     <>
       <div className="flex flex-col items-center">
         <div className="flex w-full flex-col items-center">
-          <p className="mb-1 w-full max-w-4xl px-4 text-center font-display text-[3.5rem] font-bold text-heading">Deepict</p>
+          <p className="mb-1 w-full max-w-4xl px-4 text-center font-display text-[3.5rem] font-bold text-heading">
+            Deepict
+          </p>
           <div className="mb-4 w-full max-w-4xl px-4 text-center">
             <p className="font-display font-bold text-success uppercase">
               A way to find new meaning in familiar photos
@@ -37,7 +39,8 @@ function DeepictContent() {
                 Working Prototype from <a href="#part2">Part 2</a> - see the
                 full site at{" "}
                 <a href="https://deepict.xyz">
-                  deepict.xyz <FaExternalLinkAlt aria-hidden="true" className="pl-1" />
+                  deepict.xyz{" "}
+                  <FaExternalLinkAlt aria-hidden="true" className="pl-1" />
                 </a>
               </h2>
             </div>

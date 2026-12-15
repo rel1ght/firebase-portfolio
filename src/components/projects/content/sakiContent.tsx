@@ -1,9 +1,10 @@
+import type { CSSProperties } from "react"
 import { Tooltip } from "react-tooltip"
 import { FaExternalLinkAlt, FaQuestionCircle } from "react-icons/fa"
 import ImageCarousel from "../../imageCarousel"
 
 // Inline style because react-tooltip owns the element the styles land on.
-const TOOLTIP_STYLE = {
+const TOOLTIP_STYLE: CSSProperties = {
   backgroundColor: "var(--surface)",
   color: "var(--text)",
   fontSize: "0.7rem",
@@ -31,7 +32,8 @@ export default function SakiContent() {
             <h2 className="text-accent-hover text-center text-base">
               See the full SAKI Dashboard at{" "}
               <a href="https://omaha-saki.htilabs.org">
-                omaha-saki.htilabs.org <FaExternalLinkAlt aria-hidden="true" className="pl-1" />
+                omaha-saki.htilabs.org{" "}
+                <FaExternalLinkAlt aria-hidden="true" className="pl-1" />
               </a>
             </h2>
           </div>
@@ -131,7 +133,10 @@ export default function SakiContent() {
                               assault
                             </Tooltip>
                             <div className="relative mr-4 inline-block cursor-pointer">
-                              <FaQuestionCircle aria-hidden="true" className="absolute -top-[10px] right-[calc(-1rem-10px)] h-full box-content border-[10px] border-transparent" />
+                              <FaQuestionCircle
+                                aria-hidden="true"
+                                className="absolute -top-[10px] right-[calc(-1rem-10px)] h-full box-content border-[10px] border-transparent"
+                              />
                             </div>
                           </div>
                         </p>

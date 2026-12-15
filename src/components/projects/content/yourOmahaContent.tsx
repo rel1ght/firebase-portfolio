@@ -5,7 +5,9 @@ function YourOmahaContent() {
     <>
       <div className="flex flex-col items-center">
         <div className="flex w-full flex-col items-center">
-          <p className="mb-1 w-full max-w-4xl px-4 text-center font-display text-[3.5rem] font-bold text-heading">Your Omaha</p>
+          <p className="mb-1 w-full max-w-4xl px-4 text-center font-display text-[3.5rem] font-bold text-heading">
+            Your Omaha
+          </p>
           <div className="mb-4 w-full max-w-4xl px-4 text-center">
             <p className="font-display font-bold text-success uppercase">
               A medium for citizen engagement and ownership of local communities
@@ -63,7 +65,9 @@ function YourOmahaContent() {
                 representation in their local government the most.
               </p>
 
-              <h2 className="text-accent-hover mt-3 text-base">The Solution:</h2>
+              <h2 className="text-accent-hover mt-3 text-base">
+                The Solution:
+              </h2>
               <p className="text-text m-4">
                 <span className="text-lg">Create an app that:</span>
                 <ol className="mt-2">

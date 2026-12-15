@@ -1,8 +1,9 @@
 import { StaticImage } from "gatsby-plugin-image"
 
 // The slug -> file mapping lives here as explicit branches instead of
-// a dynamic path built from the data model in src/config/projects.js
-// (which gatsby-node.js loads in Node, where image imports would fail).
+// a dynamic path built from the data model in src/config/projects.ts
+// (which gatsby-node.ts loads outside the webpack bundle, where image
+// imports would fail).
 // The matching files under static/img/ stay for case-study bodies and
 // social previews; these copies feed the sharp pipeline.
 //
@@ -16,7 +17,30 @@ import { StaticImage } from "gatsby-plugin-image"
 // displayed sizes (224px card in max-w-56, 256px hero in w-64); the
 // plugin's srcset extends to 2x, i.e. 448/512, never the intrinsic
 // size beyond that.
-function CardProjectImage({ slug, alt, className, imgClassName }) {
+export interface ProjectImageProps {
+  slug: string
+  alt: string
+  variant?: "card" | "hero"
+  className?: string
+  imgClassName?: string
+}
+
+// className/imgClassName are required here: ProjectImage applies the
+// "" defaults before delegating, so branches always receive strings.
+type ProjectImageBranchProps = Omit<
+  ProjectImageProps,
+  "variant" | "className" | "imgClassName"
+> & {
+  className: string
+  imgClassName: string
+}
+
+function CardProjectImage({
+  slug,
+  alt,
+  className,
+  imgClassName,
+}: ProjectImageBranchProps) {
   switch (slug) {
     case "leads":
       return (
@@ -89,7 +113,12 @@ function CardProjectImage({ slug, alt, className, imgClassName }) {
   }
 }
 
-function HeroProjectImage({ slug, alt, className, imgClassName }) {
+function HeroProjectImage({
+  slug,
+  alt,
+  className,
+  imgClassName,
+}: ProjectImageBranchProps) {
   switch (slug) {
     case "leads":
       return (
@@ -170,7 +199,7 @@ export default function ProjectImage({
   variant = "card",
   className = "",
   imgClassName = "",
-}) {
+}: ProjectImageProps) {
   if (variant === "hero") {
     return (
       <HeroProjectImage

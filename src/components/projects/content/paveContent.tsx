@@ -1,4 +1,3 @@
-
 export default function PaveContent() {
   return (
     <div className="flex flex-col items-center">

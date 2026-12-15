@@ -5,7 +5,9 @@ function FenceContent() {
     <>
       <div className="flex flex-col items-center">
         <div className="flex w-full flex-col items-center">
-          <p className="mb-1 w-full max-w-4xl px-4 text-center font-display text-[3.5rem] font-bold text-heading">Fence</p>
+          <p className="mb-1 w-full max-w-4xl px-4 text-center font-display text-[3.5rem] font-bold text-heading">
+            Fence
+          </p>
           <div className="mb-4 w-full max-w-4xl px-4 text-center">
             <p className="font-display font-bold text-success uppercase">
               A tool to enhance the online artist experience
@@ -90,7 +92,9 @@ function FenceContent() {
                   </p>
                 </div>
               </div>
-              <h2 className="text-accent-hover mt-3 text-base">The Solution:</h2>
+              <h2 className="text-accent-hover mt-3 text-base">
+                The Solution:
+              </h2>
               <p className="text-lg text-text">
                 Give the online artist one place where they can manage all of
                 their accounts at once.

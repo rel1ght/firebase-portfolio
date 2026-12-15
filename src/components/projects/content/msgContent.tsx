@@ -1,7 +1,7 @@
 import ImageCarousel from "../../imageCarousel"
 import { FaExternalLinkAlt } from "react-icons/fa"
 
-function msgContent() {
+function MsgContent() {
   return (
     <>
       <div className="flex flex-col items-center">
@@ -20,7 +20,8 @@ function msgContent() {
             <h2 className="text-accent-hover text-center text-base">
               See the finished site at{" "}
               <a href="https://mountainskygoldens.com">
-                mountainskygoldens.com <FaExternalLinkAlt aria-hidden="true" className="pl-1" />
+                mountainskygoldens.com{" "}
+                <FaExternalLinkAlt aria-hidden="true" className="pl-1" />
               </a>
             </h2>
           </div>
@@ -106,4 +107,4 @@ function msgContent() {
     </>
   )
 }
-export default msgContent
+export default MsgContent

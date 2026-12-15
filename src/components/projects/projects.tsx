@@ -11,7 +11,10 @@ export default function Projects() {
         <SectionHeading eyebrow="Selected work" title="Projects" />
         <ul className="grid w-full list-none grid-cols-1 gap-x-6 gap-y-10 p-0 sm:grid-cols-2 lg:grid-cols-3">
           {PROJECTS.map((project, index) => (
-            <li key={project.slug} className="flex w-full flex-col items-center">
+            <li
+              key={project.slug}
+              className="flex w-full flex-col items-center"
+            >
               <Reveal delay={index * 0.05} className="w-full">
                 <Link
                   to={`/projects/${project.slug}/`}
