@@ -16,11 +16,11 @@ export default function ProjectCaseStudy({ pageContext }) {
   const nextProject = PROJECTS[projectIndex + 1]
 
   return (
-    <main className="flex-bg-primary min-h-screen w-full px-4 py-10 lg:px-10">
+    <main className="bg-canvas min-h-screen w-full px-4 py-10 lg:px-10">
       <div className="mx-auto w-full max-w-5xl">
         <Link
           to="/#projects"
-          className="mb-8 inline-block rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-warning"
+          className="mb-8 inline-block rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
           {"\u2190"} Back to projects
         </Link>
@@ -29,31 +29,33 @@ export default function ProjectCaseStudy({ pageContext }) {
           <img
             src={project.imageSrc}
             alt={project.imageAlt}
-            className="workThumbnail mb-6 max-h-64 w-auto max-w-full"
+            className="mb-6 box-content max-h-64 w-auto max-w-full cursor-pointer rounded border-2 border-transparent brightness-[80%] grayscale-[50%] shadow-[0_5px_5px_1px_black]"
           />
-          <h1 className="mb-1 w-full max-w-4xl px-4 text-center">{project.title}</h1>
+          <h1 className="mb-1 w-full max-w-4xl px-4 text-center">
+            {project.title}
+          </h1>
           <div className="mb-4 w-full max-w-4xl px-4 text-center">
-            <h6 className="green uppercase">{project.tagline}</h6>
+            <h6 className="text-success uppercase">{project.tagline}</h6>
           </div>
         </div>
 
         {(project.role || project.stack || project.outcome) && (
-          <dl className="interiorExpandedContent mb-8 flex w-full flex-wrap gap-x-10 gap-y-4">
+          <dl className="mb-8 flex w-full flex-wrap gap-x-10 gap-y-4 rounded-lg bg-surface p-8">
             {project.role && (
               <div>
-                <dt className="orange">Role</dt>
+                <dt className="text-accent">Role</dt>
                 <dd className="mb-0">{project.role}</dd>
               </div>
             )}
             {project.stack && (
               <div>
-                <dt className="orange">Stack</dt>
+                <dt className="text-accent">Stack</dt>
                 <dd className="mb-0">{project.stack.join(", ")}</dd>
               </div>
             )}
             {project.outcome && (
               <div>
-                <dt className="orange">Outcome</dt>
+                <dt className="text-accent">Outcome</dt>
                 <dd className="mb-0">{project.outcome}</dd>
               </div>
             )}
@@ -69,7 +71,7 @@ export default function ProjectCaseStudy({ pageContext }) {
           {previousProject ? (
             <Link
               to={`/projects/${previousProject.slug}/`}
-              className="rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-warning"
+              className="rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
             >
               {"\u2190"} Previous: {previousProject.title}
             </Link>
@@ -79,7 +81,7 @@ export default function ProjectCaseStudy({ pageContext }) {
           {nextProject && (
             <Link
               to={`/projects/${nextProject.slug}/`}
-              className="ml-auto rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-warning"
+              className="ml-auto rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
             >
               Next: {nextProject.title} {"\u2192"}
             </Link>

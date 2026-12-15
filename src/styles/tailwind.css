@@ -3,17 +3,125 @@
 /* Ensure Gatsby / React sources are scanned for class names */
 @source "../**/*.{js,jsx}";
 
-/* Portfolio design tokens (formerly Bootstrap $theme-colors) + radius */
+/*
+ * Role values live outside @theme so a later light/dark toggle (Stage 16)
+ * can remap every role by redefining these variables on <html>, without
+ * hunting hex values through components. Components only use the
+ * --color-* utilities mapped below.
+ *
+ * success/info are lifted from their legacy values (#58682d / #41769b,
+ * ~2.9:1 and ~3.6:1 on the canvas) so text in those roles stays legible
+ * on dark surfaces; accent keeps the legacy warning hue.
+ */
+:root {
+  --canvas: #181823;
+  --surface: #282a36;
+  --surface-raised: #303242;
+  --nav: #282a36;
+  --text: #acb0b9;
+  --text-muted: #9ea3ae;
+  --heading: #c9ced8;
+  --accent: #bd5d38;
+  --accent-hover: #d97b52;
+  --success: #8ca653;
+  --info: #639cc4;
+  --info-hover: #8fc0e8;
+  --gold: #f7db3c;
+}
+
 @theme {
-  --color-success: #58682d;
-  --color-info: #41769b;
-  --color-warning: #bd5d38;
-  --color-light: #7d8491;
-  --color-yellow: #f7db3c;
-  --color-dark: #282a36;
-  --color-portfolio-text: #acb0b9;
-  --color-portfolio-canvas: #181823;
-  --color-portfolio-nav: #282a36;
-  --color-secondary: #868e96;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-nav: var(--nav);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-heading: var(--heading);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-success: var(--success);
+  --color-info: var(--info);
+  --color-info-hover: var(--info-hover);
+  --color-gold: var(--gold);
+  --font-sans: "Muli", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Rambla", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
   --radius-theme: 1.5rem;
+}
+
+@layer base {
+  /* Body/heading/link defaults cannot be expressed as utilities, so they
+     stay here; everything component-specific uses utilities instead. */
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--canvas);
+    color: var(--text-muted);
+    padding-top: 54px;
+  }
+
+  @media (min-width: 1024px) {
+    body {
+      padding-top: 0;
+      padding-left: 17rem;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--heading);
+  }
+
+  h1 {
+    font-size: 6rem;
+    line-height: 5.5rem;
+  }
+
+  h2 {
+    font-size: 3.5rem;
+  }
+
+  h3 {
+    font-size: 2rem;
+  }
+
+  a {
+    color: var(--info);
+  }
+
+  a:hover,
+  a:focus,
+  a:active {
+    color: var(--info-hover);
+    text-decoration: none;
+  }
+}
+
+@layer components {
+  /* Shared section rhythm previously carried by section.resume-section;
+     kept as one class because the media-query padding/min-height rules
+     would otherwise be repeated verbatim in six section components. */
+  .section-shell {
+    padding: 5rem 0.75rem;
+    max-width: 75rem;
+  }
+
+  @media (min-width: 768px) {
+    .section-shell {
+      min-height: 100vh;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .section-shell {
+      padding-top: 3rem;
+      padding-bottom: 3rem;
+    }
+  }
 }

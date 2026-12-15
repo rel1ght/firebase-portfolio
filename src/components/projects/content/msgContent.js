@@ -6,27 +6,27 @@ import { FaExternalLinkAlt } from "react-icons/fa"
 function msgContent() {
   return (
     <>
-      <div className="workContentWrapper flex flex-col items-center">
+      <div className="flex flex-col items-center">
         <div className="flex w-full flex-col items-center">
-          <h2 className="text-primary mb-1 mx-auto w-full max-w-4xl px-4 text-center">
+          <h2 className="text-text mb-1 mx-auto w-full max-w-4xl px-4 text-center">
             Mountain Sky Goldens
           </h2>
           <div className="mb-4 w-full max-w-4xl px-4 text-center">
-            <h6 className="green uppercase">
+            <h6 className="text-success uppercase">
               A custom-built website for the cutest puppies around
             </h6>
           </div>
         </div>
         <div className="flex w-full flex-wrap">
           <div className="my-2 w-full">
-            <h4 className="orange text-center">
+            <h4 className="text-accent text-center">
               See the finished site at{" "}
               <a href="https://mountainskygoldens.com">
-                mountainskygoldens.com <FaExternalLinkAlt className=" pl-1" />
+                mountainskygoldens.com <FaExternalLinkAlt className="pl-1" />
               </a>
             </h4>
           </div>
-          <div className="slider-contain mx-auto mb-2 w-full max-w-4xl px-4">
+          <div className="[&_.awssld__content>img]:object-contain [&_.awssld__content]:bg-transparent mx-auto mb-2 w-full max-w-4xl px-4">
             <AwesomeSlider className="mb-5">
               <div data-src="/img/msghomepage.jpg" />
               <div data-src="/img/msg-gallery.gif" />
@@ -38,7 +38,7 @@ function msgContent() {
             </AwesomeSlider>
           </div>
         </div>
-        <div className="workContentBody container mx-auto mt-2 max-w-7xl px-4">
+        <div className="mx-auto mt-2 max-w-7xl px-4">
           <div className="flex w-full flex-wrap">
             <div className="w-full">
               <p>
@@ -70,7 +70,7 @@ function msgContent() {
             </div>
             <div className="flex w-full flex-wrap justify-around">
               <div className="mb-3 w-full md:w-1/2 lg:w-1/3">
-                <p className="lead text-primary text-center">Contentful</p>
+                <p className="text-lg text-text text-center">Contentful</p>
                 <img
                   className="-mt-2 max-h-full w-auto max-w-full rounded"
                   src="/img/msg-contentful-website-contentful.png"
@@ -78,7 +78,7 @@ function msgContent() {
                 />
               </div>
               <div className="mb-2 w-full md:w-1/2 lg:w-2/3">
-                <p className="lead text-primary text-center">Website</p>
+                <p className="text-lg text-text text-center">Website</p>
                 <img
                   className="-mt-2 max-h-full w-auto max-w-full rounded"
                   src="/img/msg-contentful-website-site.png"

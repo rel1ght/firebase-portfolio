@@ -11,7 +11,7 @@ export default function Navbar({ siteSections }) {
 
   return (
     <nav
-      className="navbar-dark bg-primary fixed top-0 left-0 right-0 z-50 flex w-full flex-wrap items-center justify-between gap-y-2 px-3 py-2 lg:h-screen lg:w-[17rem] lg:flex-col lg:justify-start lg:gap-0 lg:px-2 lg:py-8"
+      className="fixed top-0 right-0 left-0 z-50 flex w-full flex-wrap items-center justify-between gap-y-2 bg-nav px-3 py-2 lg:h-screen lg:w-[17rem] lg:flex-col lg:justify-start lg:gap-0 lg:px-2 lg:py-8 lg:text-center"
       id="sideNav"
     >
       <ScrollLink
@@ -19,13 +19,13 @@ export default function Navbar({ siteSections }) {
         duration={1000}
         to="about"
         isDynamic
-        className="navbar-brand js-scroll-trigger flex-shrink-0"
+        className="shrink-0 lg:mt-auto lg:p-2"
         onClick={closeMenu}
       >
         <span className="block lg:hidden">Tyler Manion</span>
         <span className="hidden lg:block">
           <StaticImage
-            className="img-profile mx-auto mb-2 h-auto max-w-full rounded-full"
+            className="mx-auto mb-2 h-auto max-w-full rounded-full border-[0.5rem] border-white/20"
             src="../../static/img/profile.jpg"
             alt="avatar"
             placeholder="blurred"
@@ -34,7 +34,7 @@ export default function Navbar({ siteSections }) {
       </ScrollLink>
       <button
         id="navbar-toggle-button"
-        className="navbar-toggler inline-flex flex-shrink-0 items-center justify-center rounded border border-white/10 p-2 text-white lg:hidden"
+        className="inline-flex shrink-0 items-center justify-center rounded border border-white/10 p-2 text-white focus:outline-accent-hover lg:hidden"
         type="button"
         onClick={() => setMenuOpen((o) => !o)}
         aria-expanded={menuOpen}
@@ -48,16 +48,16 @@ export default function Navbar({ siteSections }) {
         </span>
       </button>
       <div
-        className={`navbar-collapse w-full basis-full flex-col lg:flex lg:basis-auto ${menuOpen ? "flex" : "hidden"}`}
+        className={`w-full basis-full flex-col lg:mb-auto lg:flex lg:basis-auto lg:items-start lg:grow-0 ${menuOpen ? "flex" : "hidden"}`}
         id="navbarSupportedContent"
       >
-        <ul className="navbar-nav m-0 flex w-full list-none flex-col p-0">
+        <ul className="m-0 flex w-full list-none flex-col p-0">
           {siteSections.map((section) => (
-            <li key={section.anchor} className="nav-item block">
+            <li key={section.anchor} className="block cursor-pointer">
               <ScrollLink
                 isDynamic
-                currentClassName="is-current"
-                className="nav-link hoverShadow clickPressDown block w-full"
+                currentClassName="text-white"
+                className="block w-full py-1 font-extrabold tracking-wider uppercase transition hover:-translate-y-px hover:drop-shadow-[0_0.2rem_0.2rem_rgba(0,0,0,0.2)] active:translate-y-px"
                 to={section.anchor}
                 spy={true}
                 smooth="easeInOutQuint"

@@ -6,17 +6,17 @@ import Ripples from "react-ripples"
 function FenceContent() {
   return (
     <>
-      <div className="workContentWrapper flex flex-col items-center">
+      <div className="flex flex-col items-center">
         <div className="flex w-full flex-col items-center">
           <h2 className="mb-1 w-full max-w-4xl px-4 text-center">Fence</h2>
           <div className="mb-4 w-full max-w-4xl px-4 text-center">
-            <h6 className="green uppercase">
+            <h6 className="text-success uppercase">
               A tool to enhance the online artist experience
             </h6>
           </div>
         </div>
         <div className="flex w-full flex-wrap">
-          <div className="slider-contain mx-auto mb-2 w-full max-w-4xl px-4">
+          <div className="[&_.awssld__content>img]:object-contain [&_.awssld__content]:bg-transparent mx-auto mb-2 w-full max-w-4xl px-4">
             <AwesomeSlider className="mb-5">
               <div data-src="/img/fencemockup2.jpg" />
               <div data-src="/img/fencemockup1.jpg" />
@@ -27,7 +27,7 @@ function FenceContent() {
             </AwesomeSlider>
           </div>
         </div>
-        <div className="workContentBody container mx-auto mt-2 max-w-7xl px-4">
+        <div className="mx-auto mt-2 max-w-7xl px-4">
           <div className="flex w-full flex-wrap">
             <div className="w-full">
               <p>
@@ -35,7 +35,7 @@ function FenceContent() {
                 set out to address the issues artists face when trying to sell
                 their work online.
               </p>
-              <h5 className="orange mt-3">The Premise:</h5>
+              <h5 className="text-accent mt-3">The Premise:</h5>
               <p>
                 Online shops such as Redbubble and Society6 offer digital
                 artists a fantastic opportunity to reach a wide audience and put
@@ -48,7 +48,7 @@ function FenceContent() {
                 anything. In return, the marketplace takes a percentage of the
                 sale.
               </p>
-              <h5 className="orange mt-3">The Problem:</h5>
+              <h5 className="text-accent mt-3">The Problem:</h5>
               <div className="flex w-full flex-wrap">
                 <div className="w-full md:w-1/2">
                   <p>
@@ -83,13 +83,13 @@ function FenceContent() {
                     src="/img/fencecopyrightviolation.jpg"
                     alt=""
                   />
-                  <p className="text-subtitle mt-1 text-center text-sm">
+                  <p className="mt-1 text-center text-sm">
                     Art from Katie Holmes. Image from boredpanda.com
                   </p>
                 </div>
               </div>
-              <h5 className="orange mt-3">The Solution:</h5>
-              <p className="lead text-primary">
+              <h5 className="text-accent mt-3">The Solution:</h5>
+              <p className="text-lg text-text">
                 Give the online artist one place where they can manage all of
                 their accounts at once.
               </p>
@@ -112,10 +112,14 @@ function FenceContent() {
           </div>
           <div className="mb-4 mt-3 flex w-full flex-wrap justify-center">
             <Ripples className="rounded">
-              <a target="_blank" href="/img/Fence Case Study.pdf" rel="noreferrer">
+              <a
+                target="_blank"
+                href="/img/Fence Case Study.pdf"
+                rel="noreferrer"
+              >
                 <button
                   type="button"
-                  className="blue mx-auto inline-flex cursor-pointer items-center rounded-lg border-2 border-dark bg-transparent px-4 py-2 text-lg hover:bg-dark/10"
+                  className="text-info mx-auto inline-flex cursor-pointer items-center rounded-lg border-2 border-info bg-transparent px-4 py-2 text-lg hover:bg-info/10"
                 >
                   Fence Case Study
                   <FaDownload className="ml-1 pl-1" />

@@ -4,27 +4,50 @@ import { FaQuestionCircle } from "react-icons/fa"
 import { skillDict, tags, categories, tagColors } from "../config/skillsList"
 import ClickAwayListener from "react-click-away-listener"
 import { motion, AnimatePresence } from "framer-motion"
+import SectionHeading from "./sectionHeading"
 
-/** Tailwind-friendly button styles (replaces Bootstrap btn / btn-outline) */
+// Dark canvas text keeps lifted success/info pill backgrounds legible;
+// the accent hue is dark enough to keep white text instead.
 const FILTER_BTN_ON = {
-  info: "border border-info bg-info text-white",
-  success: "border border-success bg-success text-white",
-  warning: "border border-warning bg-warning text-white",
-  light: "border border-light bg-light text-white",
+  info: "border border-info bg-info text-canvas",
+  success: "border border-success bg-success text-canvas",
+  warning: "border border-accent bg-accent text-white",
+  light: "border border-text-muted bg-text-muted text-canvas",
 }
 const FILTER_BTN_OFF = {
   info: "border border-info bg-transparent text-info",
   success: "border border-success bg-transparent text-success",
-  warning: "border border-warning bg-transparent text-warning",
-  light: "border border-light bg-transparent text-light",
+  warning: "border border-accent bg-transparent text-accent",
+  light: "border border-text-muted bg-transparent text-text-muted",
 }
 
 const TAG_BG_CLASS = {
   info: "bg-info",
   success: "bg-success",
-  warning: "bg-warning",
-  light: "bg-light",
+  warning: "bg-accent",
+  light: "bg-text-muted",
 }
+
+const TAG_TEXT_CLASS = {
+  info: "text-canvas",
+  success: "text-canvas",
+  warning: "text-white",
+  light: "text-canvas",
+}
+
+// Inline style because react-tooltip owns the element the styles land on.
+const TOOLTIP_STYLE = {
+  backgroundColor: "var(--surface)",
+  fontSize: "0.7rem",
+  maxWidth: "20rem",
+  lineHeight: "1rem",
+  filter: "drop-shadow(0px 0.2rem 0.8rem rgba(0,0,0,0.4))",
+}
+
+const STRIPED_CLASS_NAME =
+  "before:pointer-events-none before:absolute before:inset-[2px] before:rounded-full before:bg-[repeating-linear-gradient(135deg,rgba(0,0,0,0.3)_0_4px,transparent_4px_6px)] before:content-['']"
+const HOVER_SHADOW_CLASS_NAME =
+  "transition hover:-translate-y-0.5 hover:[box-shadow:0_0.2rem_0.8rem_rgba(0,0,0,0.4),inset_0.5rem_0.5rem_0.8rem_-0.4rem_rgba(255,239,169,0.2)] active:translate-y-0.5"
 
 export default function Skills() {
   const [enabledCategories, setEnabledCategories] = useState(
@@ -52,9 +75,9 @@ export default function Skills() {
 
   return (
     <>
-      <section className="resume-section flex p-3 p-lg-5">
+      <section className="section-shell flex">
         <div className="w-full" id="skills">
-          <h2 className="mb-5 text-primary">Skills</h2>
+          <SectionHeading eyebrow="Capabilities" title="Skills" />
           <FilterBar
             enabledTags={enabledTags}
             setEnabledTags={setEnabledTags}
@@ -97,7 +120,7 @@ function FilterBar({
   setEnabledCategories,
 }) {
   return (
-    <div className="mt-n5 w-full">
+    <div className="w-full">
       <div className="flex flex-wrap">
         <div className="w-full pt-1 lg:w-auto">
           <h5>Categories</h5>
@@ -134,13 +157,6 @@ function FilterBar({
           </div>
         </div>
       </div>
-      {/* <div className="row">
-        <div className="col">
-          <small className="text-muted">
-            Hover or tap on a skill to see details
-          </small>
-        </div>
-      </div> */}
     </div>
   )
 }
@@ -158,12 +174,16 @@ function FilterButton({ itemKey, setItem, text, items, color = "light" }) {
     <button
       type="button"
       onClick={handleClick}
-      className={`btn-xs hoverLift hoverExtraShadow clickPressDown relative mb-2 ml-0 mr-2 rounded-full px-2 py-2 uppercase ${variantClass} ${
-        isAquaintedButton ? "striped-background" : ""
+      className={`relative mb-2 ml-0 mr-2 rounded-full px-2 py-2 text-xs uppercase ${HOVER_SHADOW_CLASS_NAME} ${variantClass} ${
+        isAquaintedButton ? STRIPED_CLASS_NAME : ""
       }`}
     >
-      <div className={`flex items-center`}>
-        <span className={`${isAquaintedButton ? "text-shadow" : ""}`}>
+      <div className="relative flex items-center">
+        <span
+          style={
+            isAquaintedButton ? { textShadow: "1px 1px 2px black" } : undefined
+          }
+        >
           {text}
         </span>
         {isAquaintedButton && (
@@ -173,12 +193,15 @@ function FilterButton({ itemKey, setItem, text, items, color = "light" }) {
               anchorSelect="#aquaintedTooltip"
               place="right"
               offset={30}
-              className="tooltip"
+              style={TOOLTIP_STYLE}
             >
               Skills I'm familiar with but haven't used as much or as recently
             </Tooltip>
-            <div className="aquainted-button" id="aquaintedTooltip">
-              <FaQuestionCircle />
+            <div
+              className="relative mr-4 inline-block cursor-pointer"
+              id="aquaintedTooltip"
+            >
+              <FaQuestionCircle className="absolute -top-[10px] right-[calc(-1rem-10px)] h-full box-content border-[10px] border-transparent" />
             </div>
           </div>
         )}
@@ -265,6 +288,7 @@ function Skill({ skillKey }) {
   const skill = skillDict[skillKey]
   const firstTag = skill.tags[0]
   const bgColor = TAG_BG_CLASS[tagColors[firstTag]]
+  const textColor = TAG_TEXT_CLASS[tagColors[firstTag]]
   const striped = skill.tags.includes(tags.aquainted)
   const [tooltipIsOpen, setTooltipIsOpen] = useState(false)
   const [isClickFocused, setIsClickFocused] = useState(false)
@@ -300,7 +324,7 @@ function Skill({ skillKey }) {
         positionStrategy="fixed"
         anchorSelect={`#${skillKey}`}
         isOpen={tooltipIsOpen}
-        className="tooltip"
+        style={TOOLTIP_STYLE}
       >
         {skill.description}
       </Tooltip>
@@ -310,13 +334,13 @@ function Skill({ skillKey }) {
           onMouseEnter={handleHoverIn}
           onMouseLeave={handleHoverOut}
           id={skillKey}
-          className={`rounded-full hoverExtraShadow ${bgColor} ${
-            striped ? "striped-background" : ""
-          } mb-4 mr-2  cursor-regular`}
+          className={`relative mb-4 mr-2 cursor-default rounded-full ${HOVER_SHADOW_CLASS_NAME} ${bgColor} ${
+            striped ? STRIPED_CLASS_NAME : ""
+          }`}
         >
-          <div className="inline-flex flex-col">
+          <div className="relative inline-flex flex-col">
             <div
-              className={`flex items-center rounded-full px-3 py-1 text-white`}
+              className={`flex items-center rounded-full px-3 py-1 ${textColor}`}
             >
               <div className="mr-2 inline-block pb-1">{skill.icon}</div>
               {skill.title}

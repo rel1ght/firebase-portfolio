@@ -2,25 +2,25 @@ import React from "react"
 import { FaExternalLinkAlt } from "react-icons/fa"
 export default function LeadsContent() {
   return (
-    <div className="workContentWrapper flex flex-col items-center">
+    <div className="flex flex-col items-center">
       <div className="flex w-full flex-col items-center">
         <h2 className="mb-1 w-full max-w-4xl px-4 text-center">LEADS</h2>
         <div className="mb-4 w-full max-w-4xl px-4 text-center">
-          <h6 className="green uppercase">
+          <h6 className="text-success uppercase">
             A platform to identify, investigate, and dismantle online human
             trafficking rings
           </h6>
         </div>
       </div>
-      <div className="workContentBody container mx-auto mt-2 max-w-7xl px-4">
+      <div className="mx-auto mt-2 max-w-7xl px-4">
         <div className="flex w-full flex-wrap">
           <div className="mb-4 mt-2 w-full">
-            <h4 className="orange text-center">
+            <h4 className="text-accent text-center">
               I can't include pictures or specifics online, but I'd love to talk
               about LEADS in person! In the meantime, you can read more about
               LEADS and HTI Labs at{" "}
               <a href="https://htilabs.org/leads/">
-                htilabs.org <FaExternalLinkAlt className=" pl-1" />
+                htilabs.org <FaExternalLinkAlt className="pl-1" />
               </a>
             </h4>
           </div>

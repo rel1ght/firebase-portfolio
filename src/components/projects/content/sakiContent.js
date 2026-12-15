@@ -4,32 +4,41 @@ import { FaExternalLinkAlt, FaQuestionCircle } from "react-icons/fa"
 import AwesomeSlider from "react-awesome-slider"
 import "react-awesome-slider/dist/styles.css"
 
+// Inline style because react-tooltip owns the element the styles land on.
+const TOOLTIP_STYLE = {
+  backgroundColor: "var(--surface)",
+  fontSize: "0.7rem",
+  maxWidth: "20rem",
+  lineHeight: "1rem",
+  filter: "drop-shadow(0px 0.2rem 0.8rem rgba(0,0,0,0.4))",
+}
+
 export default function SakiContent() {
   return (
-    <div className="workContentWrapper flex flex-col items-center">
+    <div className="flex flex-col items-center">
       <div className="flex w-full flex-col items-center">
         <h2 className="mb-1 w-full max-w-4xl px-4 text-center">
           Omaha SAKI Dashboard
         </h2>
         <div className="mb-4 w-full max-w-4xl px-4 text-center">
-          <h6 className="green uppercase">
+          <h6 className="text-success uppercase">
             A public information page to increase awareness and accountability
           </h6>
         </div>
       </div>
-      <div className="workContentBody container mx-auto mt-2 max-w-7xl px-4">
+      <div className="mx-auto mt-2 max-w-7xl px-4">
         <div className="flex w-full flex-wrap">
           <div className="my-2 w-full">
-            <h4 className="orange text-center">
+            <h4 className="text-accent text-center">
               See the full SAKI Dashboard at{" "}
               <a href="https://omaha-saki.htilabs.org">
-                omaha-saki.htilabs.org <FaExternalLinkAlt className=" pl-1" />
+                omaha-saki.htilabs.org <FaExternalLinkAlt className="pl-1" />
               </a>
             </h4>
           </div>
         </div>
         <div className="flex w-full flex-wrap">
-          <div className="slider-contain mx-auto mb-2 w-full max-w-4xl px-4">
+          <div className="[&_.awssld__content>img]:object-contain [&_.awssld__content]:bg-transparent mx-auto mb-2 w-full max-w-4xl px-4">
             <AwesomeSlider className="mb-5">
               <div data-src="/img/saki-funnel.gif" />
               <div data-src="/img/saki-donut.gif" />
@@ -65,7 +74,7 @@ export default function SakiContent() {
             </p>
             <div className="p-3 md:p-5">
               <div className="mb-4">
-                <h5 className="orange">
+                <h5 className="text-accent">
                   Goal 1: Present the provided information in a
                   quickly-scannable way.
                 </h5>
@@ -85,7 +94,7 @@ export default function SakiContent() {
                       src="/img/saki-resources.jpg"
                       alt=""
                     />
-                    <p className="lead text-primary text-center">
+                    <p className="text-lg text-text text-center">
                       Resources for Survivors
                     </p>
                   </div>
@@ -101,7 +110,7 @@ export default function SakiContent() {
                       <div className="w-full">
                         <p
                           id="quickExitTooltip"
-                          className="lead text-primary text-center"
+                          className="text-lg text-text text-center"
                         >
                           Quick Exit
                           <div className="ml-2 hidden lg:inline-block">
@@ -110,18 +119,18 @@ export default function SakiContent() {
                               anchorSelect="#quickExitTooltip"
                               place="top"
                               offset={30}
-                              className="tooltip"
+                              style={TOOLTIP_STYLE}
                             >
                               I wasn't the one to think of this! It's a common
                               feature on sites dealing with domestic or sexual
                               assault
                             </Tooltip>
-                            <div className="aquainted-button">
-                              <FaQuestionCircle />
+                            <div className="relative mr-4 inline-block cursor-pointer">
+                              <FaQuestionCircle className="absolute -top-[10px] right-[calc(-1rem-10px)] h-full box-content border-[10px] border-transparent" />
                             </div>
                           </div>
                         </p>
-                        <p className="text-secondary mt-n4 text-center">
+                        <p className="text-text-muted -mt-4 text-center">
                           <small>(opens weather search)</small>
                         </p>
                       </div>
@@ -130,7 +139,7 @@ export default function SakiContent() {
                 </div>
               </div>
               <div className="mb-4">
-                <h5 className="orange">
+                <h5 className="text-accent">
                   Goal 2: Include password-protected content for commitee
                   members (a grant requirement)
                 </h5>
@@ -158,11 +167,11 @@ export default function SakiContent() {
                 <div className="flex w-full justify-center" />
               </div>
               <div className="mb-4">
-                <h5 className="orange">
+                <h5 className="text-accent">
                   Goal 3: Turn the spreadsheets representing the project's
                   progress into intuitive, quickly-updatable graphs
                 </h5>
-                <p className="mt-n2">
+                <p className="-mt-2">
                   This was by far the most enjoyable part to make. Using an
                   interactive data-vis library, I created graphs to illustrate
                   the project's progress. I spent a large chunk of the overall

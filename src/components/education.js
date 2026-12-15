@@ -1,32 +1,29 @@
 import React from "react"
-import { Link } from "gatsby"
+import SectionHeading from "./sectionHeading"
 
 export default function Education() {
   return (
     <>
-      <section className="resume-section flex items-center p-3 p-lg-5">
+      <section className="section-shell flex items-center">
         <div className="w-full" id="education">
-          <h2 className="mb-5 text-primary">Education</h2>
+          <SectionHeading eyebrow="Background" title="Education" />
           <div className="mb-5">
-            <div className="resume-item flex flex-col justify-between md:flex-row">
+            <div className="flex flex-col justify-between md:flex-row">
               <div className="w-full">
-                <div className="mb-2 flex flex-col-reverse justify-between xl:flex-row xl:items-center">
-                  <h3
-                    className="orange mt-1 mt-xl-0"
-                    style={{ flex: "1 0 auto" }}
-                  >
+                <div className="mb-2 flex flex-col-reverse justify-between gap-2 xl:flex-row xl:items-center">
+                  <h3 className="text-accent">
                     University of Nebraska at Omaha
                   </h3>
-                  <div className="resume-date" style={{ flexShrink: 1 }}>
-                    <span className="blue">August 2017 - May 2020</span>
-                  </div>
+                  <p className="shrink-0 text-info">August 2017 - May 2020</p>
                 </div>
                 <div>
-                  <div className="subheading green mb-n1">
+                  <div className="-mb-1 font-display text-2xl font-medium text-success uppercase">
                     Bachelor of Science in IT Innovation
                   </div>
                   <div>
-                    <p className="green">Emphasis Graphic and UX Design</p>
+                    <p className="text-success">
+                      Emphasis Graphic and UX Design
+                    </p>
                   </div>
                 </div>
               </div>
@@ -42,25 +39,20 @@ export default function Education() {
             </div>
           </div>
 
-          <div className="resume-item flex flex-col justify-between md:flex-row">
+          <div className="flex flex-col justify-between md:flex-row">
             <div className="w-full">
-              <div className="mb-2 flex flex-col-reverse justify-between xl:flex-row xl:items-center">
-                <h3
-                  className="mb-2 orange  mt-1 mt-xl-0"
-                  style={{ flex: "1 0 auto" }}
-                >
-                  Utah Valley University
-                </h3>
-                <div className="resume-date" style={{ flexShrink: 1 }}>
-                  <span className="blue">August 2014 - December 2015</span>
-                </div>
+              <div className="mb-2 flex flex-col-reverse justify-between gap-2 xl:flex-row xl:items-center">
+                <h3 className="text-accent">Utah Valley University</h3>
+                <p className="shrink-0 text-info">
+                  August 2014 - December 2015
+                </p>
               </div>
               <div className="mb-3">
-                <div className="subheading green mb-n1">
+                <div className="-mb-1 font-display text-2xl font-medium text-success uppercase">
                   Bachelor of Fine Arts
                 </div>
                 <div>
-                  <p className="green">Emphasis Graphic Design</p>
+                  <p className="text-success">Emphasis Graphic Design</p>
                 </div>
               </div>
             </div>

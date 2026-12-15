@@ -1,5 +1,5 @@
 import React from "react"
-import { Link } from "gatsby"
+import SectionHeading from "./sectionHeading"
 
 const collegeOfEdExperience = {
   startDate: "June 2018",
@@ -57,9 +57,9 @@ const biberkExperience = {
 export default function Experience() {
   return (
     <>
-      <section className="resume-section flex justify-center p-3 p-lg-5 flex-bg-primary">
+      <section className="section-shell flex justify-center bg-canvas">
         <div id="experience" className="w-full">
-          <h2 className="mb-5 text-primary">Experience</h2>
+          <SectionHeading eyebrow="Work history" title="Experience" />
           <ExperienceItem {...biberkExperience} />
           <ExperienceItem {...htiLabsExperience} />
           <ExperienceItem {...collegeOfEdExperience} />
@@ -77,27 +77,23 @@ function ExperienceItem({
   bulletPoints = [],
 }) {
   return (
-    <div className="resume-item mb-5 flex flex-col justify-between md:flex-row">
-      <div className="w-full">
-        <div className="flex flex-col-reverse justify-between xl:flex-row xl:items-center">
-          <h3 className="mb-0 mt-1 orange" style={{ flex: "1 0 auto" }}>
-            {positionName}
-          </h3>
-          <div className="resume-date " style={{ flexShrink: 1 }}>
-            <span className="blue">
-              {startDate} - {endDate}
-            </span>
-          </div>
-        </div>
-        <div className="subheading mb-3 green">{employerName}</div>
-        <ul>
-          {bulletPoints.map((bulletPoint) => (
-            <li className="pb-3" key={JSON.stringify(bulletPoint)}>
-              {bulletPoint}
-            </li>
-          ))}
-        </ul>
+    <article className="mb-5 rounded-theme border border-white/10 bg-surface p-6">
+      <div className="flex flex-col-reverse justify-between gap-2 xl:flex-row xl:items-center">
+        <h3 className="text-accent">{positionName}</h3>
+        <p className="shrink-0 text-info">
+          {startDate} - {endDate}
+        </p>
       </div>
-    </div>
+      <div className="mb-3 font-display text-2xl font-medium text-success uppercase">
+        {employerName}
+      </div>
+      <ul>
+        {bulletPoints.map((bulletPoint) => (
+          <li className="pb-3" key={JSON.stringify(bulletPoint)}>
+            {bulletPoint}
+          </li>
+        ))}
+      </ul>
+    </article>
   )
 }

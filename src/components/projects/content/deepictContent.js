@@ -7,17 +7,17 @@ import Ripples from "react-ripples"
 function DeepictContent() {
   return (
     <>
-      <div className="workContentWrapper flex flex-col items-center">
+      <div className="flex flex-col items-center">
         <div className="flex w-full flex-col items-center">
           <h2 className="mb-1 w-full max-w-4xl px-4 text-center">Deepict</h2>
           <div className="mb-4 w-full max-w-4xl px-4 text-center">
-            <h6 className="green uppercase">
+            <h6 className="text-success uppercase">
               A way to find new meaning in familiar photos
             </h6>
           </div>
         </div>
         <div className="flex w-full flex-wrap">
-          <div className="slider-contain mx-auto mb-2 w-full max-w-4xl px-4">
+          <div className="[&_.awssld__content>img]:object-contain [&_.awssld__content]:bg-transparent mx-auto mb-2 w-full max-w-4xl px-4">
             <AwesomeSlider className="mb-5">
               <div data-src="/img/deepicttech.jpg" />
               <div data-src="/img/deepictpup1.jpg" />
@@ -29,14 +29,14 @@ function DeepictContent() {
             </AwesomeSlider>
           </div>
         </div>
-        <div className="workContentBody container mx-auto mt-5 max-w-7xl px-4">
+        <div className="mx-auto mt-5 max-w-7xl px-4">
           <div className="flex w-full flex-wrap">
             <div className="w-full">
-              <h4 className="orange text-center">
+              <h4 className="text-accent text-center">
                 Working Prototype from <a href="#part2">Part 2</a> - see the
                 full site at{" "}
                 <a href="https://deepict.xyz">
-                  deepict.xyz <FaExternalLinkAlt className=" pl-1" />
+                  deepict.xyz <FaExternalLinkAlt className="pl-1" />
                 </a>
               </h4>
             </div>
@@ -63,13 +63,13 @@ function DeepictContent() {
                 development in the second. Before covering each half, here's the
                 basic pitch:
               </p>
-              <p className="lead text-primary p-3 md:p-5">
+              <p className="text-lg text-text p-3 md:p-5">
                 We put up pictures that mean something to us. They're captured
                 memories, and we treat them like windows to the past. But as the
                 pictures grow familiar the windows glaze over. Deepict is a way
                 to keep pictures fresh and preserve meaning.
               </p>
-              <h5 className="orange mt-3">Part 1</h5>
+              <h5 className="text-accent mt-3">Part 1</h5>
               <p>
                 Although many in the I.T. Innovation program intend to use their
                 capstone as the basis for starting their own company, I didn't
@@ -134,7 +134,7 @@ function DeepictContent() {
                   >
                     <button
                       type="button"
-                      className="blue mx-auto inline-flex cursor-pointer items-center rounded-lg border-2 border-dark bg-transparent px-4 py-2 text-lg hover:bg-dark/10"
+                      className="text-info mx-auto inline-flex cursor-pointer items-center rounded-lg border-2 border-info bg-transparent px-4 py-2 text-lg hover:bg-info/10"
                     >
                       Deepict Part 1 Report
                       <FaDownload className="ml-1 pl-1" />
@@ -142,7 +142,7 @@ function DeepictContent() {
                   </a>
                 </Ripples>
               </div>
-              <h5 id="part2" className="orange mt-3">
+              <h5 id="part2" className="text-accent mt-3">
                 Part 2
               </h5>
               <p className="inline">
@@ -150,7 +150,7 @@ function DeepictContent() {
                 With the business portion out of the way, it was time to move on
                 to what I was most excited about...{" "}
               </p>
-              <p className="text-primary inline"> making.</p>
+              <p className="text-text inline"> making.</p>
               <p>
                 I started by choosing my tech stack. I knew that I wanted to
                 work with a JavaScript framework, because it was something that
@@ -182,7 +182,8 @@ function DeepictContent() {
                     then created my first "feature":
                   </p>
                   <p className="text-center">
-                    the <span className="lead green">Goat Getter.</span>
+                    the{" "}
+                    <span className="text-lg text-success">Goat Getter.</span>
                   </p>
                   <p>
                     The goat getter does one thing. It gets goats. You click a
@@ -203,14 +204,12 @@ function DeepictContent() {
                     src="/img/goatgetter.jpg"
                     alt=""
                   />
-                  <p className="text-subtitle mt-1 text-center text-sm">
-                    🐐 Getter
-                  </p>
+                  <p className="mt-1 text-center text-sm">🐐 Getter</p>
                 </div>
               </div>
               <p className="mt-4">
                 With the basics brushed up on, next was the{" "}
-                <span className="green lead">Nuker.</span>
+                <span className="text-success text-lg">Nuker.</span>
               </p>
               <div className="mt-4 flex w-full flex-wrap">
                 <div className="w-full md:w-1/2">
@@ -230,9 +229,7 @@ function DeepictContent() {
                     src="/img/monalisanuke.png"
                     alt=""
                   />
-                  <p className="text-subtitle mt-1 text-center text-sm">
-                    Mona Lisa Nuked
-                  </p>
+                  <p className="mt-1 text-center text-sm">Mona Lisa Nuked</p>
                 </div>
               </div>
               <p>
@@ -261,7 +258,7 @@ function DeepictContent() {
           <div className="mt-4 flex w-full flex-wrap">
             <div className="w-full md:w-1/2 lg:w-2/3">
               <p className="text-center">
-                <span className="green lead">Style Transfer.</span>
+                <span className="text-success text-lg">Style Transfer.</span>
               </p>
               <p>
                 Luckily for me, I wouldn't have to start from scratch. There are
@@ -299,7 +296,7 @@ function DeepictContent() {
                 src="/img/monalisastyletransfermed.png"
                 alt=""
               />
-              <p className="text-subtitle mt-1 text-center text-sm">
+              <p className="mt-1 text-center text-sm">
                 Style Transfer of <i>Weeping Woman</i> <br /> to{" "}
                 <i>Mona Lisa</i>
               </p>
@@ -321,7 +318,7 @@ function DeepictContent() {
             bouquet. Enter:
           </p>
           <p className="text-center">
-            the <span className="green lead">Flower Grower.</span>
+            the <span className="text-success text-lg">Flower Grower.</span>
           </p>
           <div className="mt-4 flex w-full flex-wrap">
             <div className="w-full md:w-1/2 lg:w-2/3">
@@ -345,9 +342,7 @@ function DeepictContent() {
                 src="/img/flowers.jpg"
                 alt=""
               />
-              <p className="text-subtitle mt-1 text-center text-sm">
-                a field of flowers
-              </p>
+              <p className="mt-1 text-center text-sm">a field of flowers</p>
             </div>
           </div>
           <div className="mt-4 flex w-full flex-wrap justify-center">
@@ -357,9 +352,7 @@ function DeepictContent() {
                 src="/img/flowersnuked.jpg"
                 alt=""
               />
-              <p className="text-subtitle mt-1 text-center text-sm">
-                Nuked Flowers
-              </p>
+              <p className="mt-1 text-center text-sm">Nuked Flowers</p>
             </div>
             <div className="w-full md:w-1/3">
               <img
@@ -367,7 +360,7 @@ function DeepictContent() {
                 src="/img/flowersstyletransfer.jpeg"
                 alt=""
               />
-              <p className="text-subtitle mt-1 text-center text-sm">
+              <p className="mt-1 text-center text-sm">
                 Style Transferred Flowers
               </p>
             </div>
@@ -381,7 +374,7 @@ function DeepictContent() {
               <a target="_blank" href="https://deepict.xyz" rel="noreferrer">
                 <button
                   type="button"
-                  className="blue mx-auto inline-flex cursor-pointer items-center rounded-lg border-2 border-dark bg-transparent px-4 py-2 text-lg hover:bg-dark/10"
+                  className="text-info mx-auto inline-flex cursor-pointer items-center rounded-lg border-2 border-info bg-transparent px-4 py-2 text-lg hover:bg-info/10"
                 >
                   deepict.yxz
                   <FaExternalLinkAlt className="ml-1 pl-1" />

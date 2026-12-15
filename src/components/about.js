@@ -4,10 +4,10 @@ import Particles from "./particles"
 
 const RESUME_HREF = "/img/Tyler Manion Resume.pdf"
 const FOCUS_CLASS_NAME =
-  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-warning"
-const PRIMARY_CTA_CLASS_NAME = `inline-flex items-center justify-center rounded-full bg-warning px-6 py-3 font-semibold text-white hover:opacity-90 ${FOCUS_CLASS_NAME}`
-const SECONDARY_CTA_CLASS_NAME = `inline-flex items-center justify-center rounded-full border border-portfolio-text px-6 py-3 font-semibold text-portfolio-text hover:border-warning hover:text-warning ${FOCUS_CLASS_NAME}`
-const TEXT_LINK_CLASS_NAME = `text-info hover:text-warning ${FOCUS_CLASS_NAME}`
+  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+const PRIMARY_CTA_CLASS_NAME = `inline-flex items-center justify-center rounded-full bg-accent px-6 py-3 font-semibold text-white hover:opacity-90 ${FOCUS_CLASS_NAME}`
+const SECONDARY_CTA_CLASS_NAME = `inline-flex items-center justify-center rounded-full border border-text px-6 py-3 font-semibold text-text hover:border-accent hover:text-accent ${FOCUS_CLASS_NAME}`
+const TEXT_LINK_CLASS_NAME = `text-info hover:text-accent ${FOCUS_CLASS_NAME}`
 
 const SOCIAL_LINKS = [
   {
@@ -34,22 +34,22 @@ export default function About() {
   return (
     <div className="relative">
       <Particles />
-      <section id="about" className="resume-section flex items-center">
+      <section id="about" className="section-shell flex items-center">
         <div className="relative z-10 w-full">
-          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-success px-3 py-1 text-sm font-medium text-portfolio-text">
+          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-success px-3 py-1 text-sm font-medium text-text">
             <span
               aria-hidden="true"
               className="h-2 w-2 shrink-0 rounded-full bg-success"
             />
             Available for new opportunities
           </p>
-          <h1 className="mb-3 text-5xl leading-none text-portfolio-text sm:text-6xl lg:text-7xl">
+          <h1 className="mb-3 text-5xl leading-none text-heading sm:text-6xl lg:text-7xl">
             Tyler Manion
           </h1>
-          <p className="mb-4 text-2xl font-semibold text-warning sm:text-3xl">
+          <p className="mb-4 text-2xl font-semibold text-accent sm:text-3xl">
             UX Designer &amp; Frontend Developer
           </p>
-          <p className="lead mb-8 max-w-2xl">
+          <p className="text-lg mb-8 max-w-2xl">
             Led a cross-framework design system spanning{" "}
             <strong>100+ components</strong> across{" "}
             <strong>6 enterprise web apps</strong> used by{" "}
@@ -84,7 +84,7 @@ export default function About() {
               (402) 612-3862
             </a>
           </p>
-          <div className="social-icons flex gap-4">
+          <div className="flex gap-4">
             {SOCIAL_LINKS.map(({ label, href, Icon, ariaLabel }) => (
               <div key={label} className="inline-flex flex-col">
                 <a
@@ -92,7 +92,7 @@ export default function About() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={ariaLabel}
-                  className={`mx-auto ${FOCUS_CLASS_NAME}`}
+                  className={`mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-surface-raised text-2xl text-white transition-colors hover:bg-accent hover:text-white ${FOCUS_CLASS_NAME}`}
                 >
                   <Icon aria-hidden="true" />
                 </a>

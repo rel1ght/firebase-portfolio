@@ -1,12 +1,12 @@
 import React from "react"
-import { Link } from "gatsby"
+import SectionHeading from "./sectionHeading"
 
 export default function Interests() {
   return (
     <>
-      <section className="resume-section flex items-center p-3 p-lg-5">
+      <section className="section-shell flex items-center">
         <div className="w-full" id="interests">
-          <h2 className="mb-5 text-primary">Interests</h2>
+          <SectionHeading eyebrow="Beyond work" title="Interests" />
           <ArtInterest />
           <br />
           <GenArtInterest />

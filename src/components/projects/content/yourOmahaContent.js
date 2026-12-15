@@ -6,17 +6,17 @@ import Ripples from "react-ripples"
 function YourOmahaContent() {
   return (
     <>
-      <div className="workContentWrapper flex flex-col items-center">
+      <div className="flex flex-col items-center">
         <div className="flex w-full flex-col items-center">
           <h2 className="mb-1 w-full max-w-4xl px-4 text-center">Your Omaha</h2>
           <div className="mb-4 w-full max-w-4xl px-4 text-center">
-            <h6 className="green uppercase">
+            <h6 className="text-success uppercase">
               A medium for citizen engagement and ownership of local communities
             </h6>
           </div>
         </div>
         <div className="flex w-full flex-wrap">
-          <div className="slider-contain mx-auto mb-2 w-full max-w-4xl px-4">
+          <div className="[&_.awssld__content>img]:object-contain [&_.awssld__content]:bg-transparent mx-auto mb-2 w-full max-w-4xl px-4">
             <AwesomeSlider className="mb-5">
               <div data-src="/img/youromaha1.jpg" />
               <div data-src="/img/youromaha2.jpg" />
@@ -27,7 +27,7 @@ function YourOmahaContent() {
             </AwesomeSlider>
           </div>
         </div>
-        <div className="workContentBody container mx-auto mt-2 max-w-7xl px-4">
+        <div className="mx-auto mt-2 max-w-7xl px-4">
           <div className="flex w-full flex-wrap">
             <div className="w-full">
               <p className="inline">
@@ -35,7 +35,7 @@ function YourOmahaContent() {
                 design. It was created by me and 3 other individuals as we
                 worked to address issues in our local community.
               </p>
-              <h5 className="orange mt-3">The Premise:</h5>
+              <h5 className="text-accent mt-3">The Premise:</h5>
               <p>
                 Our team, along with six others, were tasked with designing a
                 way to improve Omaha through the use of technology, as part of a
@@ -49,7 +49,7 @@ function YourOmahaContent() {
               <p>
                 We decided that a smart city started with a connected community.
               </p>
-              <h5 className="orange mt-3">The Problem:</h5>
+              <h5 className="text-accent mt-3">The Problem:</h5>
 
               <p>
                 There’s a disconnect that is long-standing and widely felt. Some
@@ -62,9 +62,9 @@ function YourOmahaContent() {
                 representation in their local government the most.
               </p>
 
-              <h5 className="orange mt-3">The Solution:</h5>
-              <p className="text-primary m-4">
-                <span className="lead">Create an app that:</span>
+              <h5 className="text-accent mt-3">The Solution:</h5>
+              <p className="text-text m-4">
+                <span className="text-lg">Create an app that:</span>
                 <ol className="mt-2">
                   <li>
                     Makes it easy to get in contact with representatives to
@@ -120,9 +120,7 @@ function YourOmahaContent() {
                 src="/img/youromaha1.png"
                 alt=""
               />
-              <p className="text-subtitle mt-1 text-center text-sm">
-                Home screen / Chatbot
-              </p>
+              <p className="mt-1 text-center text-sm">Home screen / Chatbot</p>
             </div>
           </div>
           <div className="flex w-full flex-wrap">
@@ -150,7 +148,7 @@ function YourOmahaContent() {
                 src="/img/youromaha2.png"
                 alt=""
               />
-              <p className="text-subtitle mt-1 text-center text-sm">
+              <p className="mt-1 text-center text-sm">
                 Events Page/ Home Screen Continued
               </p>
             </div>
@@ -160,7 +158,7 @@ function YourOmahaContent() {
               <a target="_blank" href="/img/Your Omaha.pdf" rel="noreferrer">
                 <button
                   type="button"
-                  className="blue mx-auto inline-flex cursor-pointer items-center rounded-lg border-2 border-dark bg-transparent px-4 py-2 text-lg hover:bg-dark/10"
+                  className="text-info mx-auto inline-flex cursor-pointer items-center rounded-lg border-2 border-info bg-transparent px-4 py-2 text-lg hover:bg-info/10"
                 >
                   Your Omaha Poster
                   <FaDownload className="ml-1 pl-1" />
