@@ -25,15 +25,16 @@
   "include": [
     "src",
     "__mocks__",
-    "gatsby-browser.js",
-    "gatsby-config.js",
+    "gatsby-browser.ts",
+    "gatsby-config.ts",
     "gatsby-node.ts",
     "gatsby-node.test.ts",
     "eslint.config.ts",
     "jest.config.ts",
     "loadershim.ts",
     "setupTests.ts",
-    "wipe-dependencies.js"
+    "wipe-dependencies.ts",
+    "postcss.config.ts"
   ],
   "exclude": ["node_modules", ".cache", "public"]
 }

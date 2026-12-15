@@ -106,7 +106,7 @@ describe("legacy stylesheet classes", () => {
     ).toBe(false)
 
     const browserEntry = fs.readFileSync(
-      path.join(process.cwd(), "gatsby-browser.js"),
+      path.join(process.cwd(), "gatsby-browser.ts"),
       "utf8"
     )
     expect(browserEntry).not.toContain("resume.css")

@@ -1,41 +1,39 @@
-/**
- * Configure your Gatsby site with this file.
- *
- * See: https://www.gatsbyjs.org/docs/gatsby-config/
- */
+import type { GatsbyConfig } from "gatsby"
 
-module.exports = {
+const config: GatsbyConfig = {
   // Automatic JSX runtime: components are authored without importing
   // React solely for JSX (the default classic runtime needs it).
-  jsxRuntime: `automatic`,
+  jsxRuntime: "automatic",
   plugins: [
-    `gatsby-plugin-postcss`,
-    `gatsby-plugin-image`,
+    "gatsby-plugin-postcss",
+    "gatsby-plugin-image",
     {
-      resolve: `gatsby-plugin-sharp`,
+      resolve: "gatsby-plugin-sharp",
       // "auto" lets the browser pick modern formats (webp/avif)
       // instead of always serving the original jpg/png bytes.
       options: { defaults: { formats: ["auto", "webp", "jpg"] } },
     },
-    `gatsby-transformer-sharp`,
+    "gatsby-transformer-sharp",
     {
-      resolve: `gatsby-source-filesystem`,
+      resolve: "gatsby-source-filesystem",
       options: {
         // The unique name for each instance
-        name: `static`,
+        name: "static",
         // Path to the directory
         path: `${__dirname}/static/`,
       },
     },
     {
-      resolve: `gatsby-source-filesystem`,
+      resolve: "gatsby-source-filesystem",
       options: {
         // Images imported by components (e.g. StaticImage in
-        // src/components/projects/projectImage.js) must live under a
+        // src/components/projects/projectImage.tsx) must live under a
         // sourced directory for the sharp pipeline to process them.
-        name: `assets`,
+        name: "assets",
         path: `${__dirname}/src/assets/`,
       },
     },
   ],
 }
+
+export default config

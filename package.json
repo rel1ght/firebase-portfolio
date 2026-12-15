@@ -8,14 +8,14 @@
   "scripts": {
     "build": "gatsby build",
     "develop": "gatsby develop",
-    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,css,json,md}\"",
+    "format": "prettier --write \"**/*.{ts,tsx,css,json,md}\"",
     "typecheck": "tsc --noEmit",
     "start": "npm run develop",
     "serve": "gatsby serve",
     "clean": "gatsby clean",
     "lint": "eslint .",
     "test": "jest",
-    "update:packages": "node wipe-dependencies.js && rm -rf node_modules && npm update --save-dev && npm update --save"
+    "update:packages": "node wipe-dependencies.ts && rm -rf node_modules && npm update --save-dev && npm update --save"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.3.5",

@@ -59,12 +59,4 @@ export default defineConfig([
       "@typescript-eslint/no-require-imports": "off",
     },
   },
-  {
-    // CommonJS entry point loaded directly by Node tooling that has
-    // not moved to TypeScript yet.
-    files: ["wipe-dependencies.js"],
-    rules: {
-      "@typescript-eslint/no-require-imports": "off",
-    },
-  },
 ])
