@@ -1,6 +1,7 @@
 import React from "react"
 import SectionHeading from "./sectionHeading"
 import Reveal from "./reveal"
+import CareerTimeline from "./careerTimeline"
 import {
   DESIGN_SYSTEM_COMPONENT_COUNT,
   ENTERPRISE_WEB_APP_COUNT,
@@ -71,6 +72,7 @@ export default function Experience() {
           <p className="mb-8 text-sm font-semibold tracking-wide text-text">
             biBerk · HTI Labs · University of Nebraska Omaha
           </p>
+          <CareerTimeline />
           <ExperienceItem {...biberkExperience} />
           <ExperienceItem {...htiLabsExperience} />
           <ExperienceItem {...collegeOfEdExperience} />
