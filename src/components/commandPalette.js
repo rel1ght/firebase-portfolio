@@ -113,6 +113,14 @@ function buildCommandItems() {
       href: `mailto:${CONTACT_EMAIL}`,
       searchText: `email mail message ${CONTACT_EMAIL}`,
     },
+    {
+      id: "command-action-writing",
+      group: "Actions",
+      title: "Writing",
+      kind: "writing",
+      href: "/notes/",
+      searchText: "writing notes articles blog rss",
+    },
   ]
 
   return [...sectionItems, ...projectItems, ...actionItems]
@@ -271,7 +279,7 @@ export default function CommandPalette() {
         window.location.hash = item.anchor
         return
       }
-      if (item.kind === "project") {
+      if (item.kind === "project" || item.kind === "writing") {
         navigate(item.href)
         return
       }

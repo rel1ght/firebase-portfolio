@@ -1,9 +1,14 @@
 import React from "react"
 import Fonts from "./fonts"
-import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL } from "../config/siteLinks"
+import {
+  CONTACT_EMAIL,
+  GITHUB_URL,
+  LINKEDIN_URL,
+  SITE_URL,
+} from "../config/siteLinks"
 
-const SITE_URL = "https://tylermanion.xyz/"
-const OG_IMAGE_URL = "https://tylermanion.xyz/img/og-card.jpg"
+const SITE_PAGE_URL = `${SITE_URL}/`
+const OG_IMAGE_URL = `${SITE_URL}/img/og-card.jpg`
 const OG_IMAGE_WIDTH = "1200"
 const OG_IMAGE_HEIGHT = "630"
 const OG_IMAGE_ALT = "Tyler Manion — UX Designer & Frontend Developer"
@@ -16,7 +21,7 @@ const PERSON_STRUCTURED_DATA = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Tyler Manion",
-  url: SITE_URL,
+  url: SITE_PAGE_URL,
   image: OG_IMAGE_URL,
   email: CONTACT_EMAIL,
   jobTitle: "UX Designer & Frontend Developer",
@@ -57,7 +62,7 @@ export function SiteHead({ title, description } = {}) {
       <meta name="description" content={pageDescription} />
 
       <meta property="og:type" content="website" />
-      <meta property="og:url" content={SITE_URL} />
+      <meta property="og:url" content={SITE_PAGE_URL} />
       <meta property="og:title" content={socialTitle} />
       <meta property="og:description" content={pageDescription} />
       <meta property="og:image" content={OG_IMAGE_URL} />
@@ -72,6 +77,12 @@ export function SiteHead({ title, description } = {}) {
       <meta name="twitter:image" content={OG_IMAGE_URL} />
       <meta name="author" content="Tyler Manion" />
       <link rel="icon" href="/favicon.ico" />
+      <link
+        rel="alternate"
+        type="application/rss+xml"
+        title="Tyler Manion — Writing"
+        href="/rss.xml"
+      />
 
       <script type="application/ld+json">
         {JSON.stringify(PERSON_STRUCTURED_DATA)}

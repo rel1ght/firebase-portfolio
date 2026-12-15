@@ -98,6 +98,17 @@ describe("SiteHead", () => {
     )
   })
 
+  test("advertises the RSS feed on every page", () => {
+    const { container } = render(<SiteHead />)
+
+    const rssLink = inHeadOrBody(
+      container,
+      'link[rel="alternate"][type="application/rss+xml"]'
+    )
+    expect(rssLink).toBeTruthy()
+    expect(rssLink.getAttribute("href")).toBe("/rss.xml")
+  })
+
   test("renders valid Person JSON-LD structured data", () => {
     const { container } = render(<SiteHead />)
 

@@ -104,7 +104,7 @@ describe("CommandPalette", () => {
     })
 
     expect(screen.getAllByRole("option")).toHaveLength(
-      siteSections.length + PROJECTS.length + 5
+      siteSections.length + PROJECTS.length + 6
     )
 
     expect(
@@ -128,6 +128,23 @@ describe("CommandPalette", () => {
     expect(
       screen.getByRole("option", { name: /copy email/i })
     ).toBeInTheDocument()
+    expect(screen.getByRole("option", { name: /writing/i })).toHaveAttribute(
+      "href",
+      "/notes/"
+    )
+  })
+
+  test("Enter on the Writing action navigates to the notes index", async () => {
+    const user = userEvent.setup()
+    render(<CommandPalette />)
+    openWithKeyboard()
+
+    const searchInput = screen.getByLabelText(/search commands/i)
+    await user.type(searchInput, "writing")
+    fireEvent.keyDown(searchInput, { key: "Enter" })
+
+    expect(navigate).toHaveBeenCalledWith("/notes/")
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
   })
 
   test("filters case-insensitively by title and keywords and shows a no-match state", async () => {
@@ -181,7 +198,7 @@ describe("CommandPalette", () => {
     fireEvent.keyDown(searchInput, { key: "ArrowUp" })
     expect(searchInput).toHaveAttribute(
       "aria-activedescendant",
-      "command-action-email"
+      "command-action-writing"
     )
 
     fireEvent.keyDown(searchInput, { key: "ArrowDown" })
