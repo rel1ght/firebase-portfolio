@@ -19,16 +19,16 @@ function WorkContent({ content }) {
   return (
     <>
       <div
-        className={`interiorExpandedContent p-1 p-lg-4 mt-3 pb-5 pb-lg-4 w-100`}
+        className={`interiorExpandedContent mt-3 w-full p-1 pb-5 pb-lg-4 lg:p-4`}
       >
-        <div className="row negativeMargin">
-          <div className="col-auto ml-auto">
+        <div className="negativeMargin flex w-full flex-wrap">
+          <div className="ml-auto w-auto shrink-0">
             <Ripples className="rounded">
               <button
                 onClick={(e) => {
                   closeClick(e)
                 }}
-                className="btn btn-outline-secondary closeWorkContent align-items-center"
+                className="closeWorkContent inline-flex items-center justify-center rounded border border-secondary bg-transparent px-3 py-2 text-secondary hover:bg-secondary/10"
               >
                 <IconContext.Provider
                   value={{ size: "1.5em", style: { verticalAlign: "middle" } }}
@@ -40,11 +40,11 @@ function WorkContent({ content }) {
           </div>
         </div>
         {content}
-        <div className="mt-2 w-100 d-flex d-lg-none">
+        <div className="mt-2 flex w-full lg:hidden">
           <ScrollLink
             isDynamic
             currentClassName="is-current"
-            className="btn m-3 ml-auto blue-bg hoverShadow hoverLift"
+            className="blue-bg hoverShadow hoverLift m-3 ml-auto inline-block cursor-pointer rounded px-4 py-2 text-white"
             to={"projects"}
             spy={true}
             smooth="easeInOutQuint"
@@ -52,7 +52,7 @@ function WorkContent({ content }) {
             duration={1500}
           >
             Back to Projects{" "}
-            <div className="d-inline ml-1">
+            <div className="ml-1 inline">
               <SlArrowUp className="pb-1" />
             </div>
           </ScrollLink>

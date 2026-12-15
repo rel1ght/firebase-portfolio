@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
-/* Theme migrated from custom-bootstrap.scss ($theme-colors) + layout tokens */
+/* Ensure Gatsby / React sources are scanned for class names */
+@source "../**/*.{js,jsx}";
+
+/* Portfolio design tokens (formerly Bootstrap $theme-colors) + radius */
 @theme {
   --color-success: #58682d;
   --color-info: #41769b;

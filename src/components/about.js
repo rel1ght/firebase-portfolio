@@ -25,24 +25,24 @@ const typingStatements = [
 
 export default function About() {
   return (
-    <div className="position-relative">
+    <div className="relative">
       <Particles />
       <section
         id="about"
-        className="pnone resume-section p-3 p-lg-5 align-items-center"
+        className="pnone resume-section items-center p-3 p-lg-5"
       >
         <div
-          className="w-100 position-relative"
+          className="relative w-full"
           style={{ zIndex: 1 }}
           id="aboutbody"
         >
-          <div className="d-none d-lg-block " id="emptydiv"></div>
+          <div className="hidden lg:block" id="emptydiv"></div>
           <h2 className="pauto mb-2 mb-lg-0 pb-0 green display-4" id="hi">
             Hi,
           </h2>
           <div id="extraspace">
-            <h2 className="pauto mb-2 d-block d-lg-inline">My name is&nbsp;</h2>
-            <h2 className="pauto mb-2 d-block d-lg-inline text-primary display-3">
+            <h2 className="pauto mb-2 block lg:inline">My name is&nbsp;</h2>
+            <h2 className="pauto mb-2 block text-primary display-3 lg:inline">
               Tyler Manion
             </h2>
             <div className="typeStatement">
@@ -52,13 +52,13 @@ export default function About() {
               <Typist
                 loop
                 typingDelay={() => Math.max(Math.random() * 150, 40)}
-                className="d-inline"
+                className="inline"
                 startDelay={2000}
                 backspaceDelay={40}
               >
                 {typingStatements.map((statement) => (
                   <span key={statement}>
-                    <h2 className="pauto d-inline orange typeStatement">
+                    <h2 className="pauto inline orange typeStatement">
                       {statement}.
                     </h2>
                     <Typist.Delay ms={4000} />
@@ -71,14 +71,14 @@ export default function About() {
               </Typist>
             </div>
           </div>
-          <div className="d-block d-md-none" id="mobileonlyextraspace"></div>
+          <div className="block md:hidden" id="mobileonlyextraspace"></div>
           <br />
           <div className="pauto subheading mb-5 ml-1">
             <a href="tel:402-612-3862">(402) 612-3862</a>
-            <span className="d-md-none">
+            <span className="md:hidden">
               <br />
             </span>
-            <span className="d-none d-md-inline">&nbsp;·&nbsp;</span>
+            <span className="hidden md:inline">&nbsp;·&nbsp;</span>
             <a
               className="pauto text-lowercase"
               href="mailto:contact@tylermanion.xyz"
@@ -91,7 +91,7 @@ export default function About() {
             message if you have a question, comment, or just want to chat.
           </p>
           <div className="social-icons">
-            <div className="d-inline-flex flex-column mr-4">
+            <div className="mr-4 inline-flex flex-col">
               <a
                 className="pauto mx-auto"
                 target="_blank"
@@ -102,7 +102,7 @@ export default function About() {
               </a>
               <p className="text-subtitle small text-center mt-1">LinkedIn</p>
             </div>
-            <div className="d-inline-flex flex-column mr-4">
+            <div className="mr-4 inline-flex flex-col">
               <a
                 className="pauto mx-auto"
                 target="_blank"
@@ -113,7 +113,7 @@ export default function About() {
               </a>
               <p className="text-subtitle small text-center mt-1">GitHub</p>
             </div>
-            <div className="d-inline-flex flex-column mr-0">
+            <div className="mr-0 inline-flex flex-col">
               <a
                 className="pauto mx-auto"
                 target="_blank"

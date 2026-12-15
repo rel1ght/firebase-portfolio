@@ -61,6 +61,17 @@ h3 {
   font-size: 2rem;
 }
 
+/* Former Bootstrap display heading helpers (about hero) */
+.display-4 {
+  font-size: 3.5rem;
+  line-height: 1.2;
+}
+
+.display-3 {
+  font-size: 4.5rem;
+  line-height: 1.1;
+}
+
 p.lead {
   font-size: 1.15rem;
   font-weight: 400;

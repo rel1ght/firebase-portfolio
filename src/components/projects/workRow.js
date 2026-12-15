@@ -48,43 +48,43 @@ function WorkRow() {
   return (
     <>
       <WorkContext.Provider value={{ contextValues }}>
-        <div className="row justify-content-around">
-          <div className="col-4 col-xl-2">
+        <div className="grid w-full grid-cols-3 justify-items-center gap-x-2 gap-y-8 xl:grid-cols-6">
+          <div className="flex w-full flex-col items-center">
             <WorkThumb
               src="./img/leadsthumbnail.jpg"
               title="LEADS"
               content={<LeadsContent />}
             />
           </div>
-          <div className="col-4 col-xl-2">
+          <div className="flex w-full flex-col items-center">
             <WorkThumb
               src="./img/sakithumbnail.jpg"
               title="SAKI Dashboard"
               content={<SakiContent />}
             />
           </div>
-          {/* <div className="col-3 ">
+          {/* <div className="flex w-full flex-col items-center">
             <WorkThumb
               src="./img/pavethumbnail.jpg"
               title="PAVE"
               content={<PaveContent />}
             />
           </div> */}
-          <div className="col-4 col-xl-2">
+          <div className="flex w-full flex-col items-center">
             <WorkThumb
               src="./img/deepictthumbnail.png"
               title="Deepict"
               content={<DeepictContent />}
             />
           </div>
-          <div className="col-4 col-xl-2">
+          <div className="flex w-full flex-col items-center">
             <WorkThumb
               src="./img/mountainskygoldensthumbnail.png"
               title="Mountain Sky Goldens"
               content={<MsgContent />}
             />
           </div>
-          <div className="col-4 col-xl-2">
+          <div className="flex w-full flex-col items-center">
             <WorkThumb
               src="./img/fencethumbnail.png"
               title="Fence"
@@ -92,7 +92,7 @@ function WorkRow() {
             />
           </div>
 
-          <div className="col-4 col-xl-2">
+          <div className="flex w-full flex-col items-center">
             <WorkThumb
               src="./img/youromahathumbnail.jpg"
               title="Your Omaha"
@@ -108,7 +108,7 @@ function WorkRow() {
               animate={{ height: "auto" }}
               exit={{ height: 0, opacity: 0 }}
             >
-              <div className={`workContentRow row`}>
+              <div className={`workContentRow flex w-full flex-wrap`}>
                 <AnimatePresence>
                   <motion.div
                     key={`${activeThumbnail?.src}`}

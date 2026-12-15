@@ -1,4 +1,4 @@
-import React, { useState } from "react"
+import React from "react"
 import AwesomeSlider from "react-awesome-slider"
 import "react-awesome-slider/dist/styles.css"
 import { FaExternalLinkAlt } from "react-icons/fa"
@@ -6,19 +6,19 @@ import { FaExternalLinkAlt } from "react-icons/fa"
 function msgContent() {
   return (
     <>
-      <div className="workContentWrapper justify-content-center">
-        <div className="row">
-          <h2 className="mb-1 text-primary mx-auto col-12 col-md-10">
+      <div className="workContentWrapper flex flex-col items-center">
+        <div className="flex w-full flex-col items-center">
+          <h2 className="text-primary mb-1 mx-auto w-full max-w-4xl px-4 text-center">
             Mountain Sky Goldens
           </h2>
-          <div className="mb-4 mx-auto col-12 col-md-10">
-            <h6 className="green text-uppercase">
+          <div className="mb-4 w-full max-w-4xl px-4 text-center">
+            <h6 className="green uppercase">
               A custom-built website for the cutest puppies around
             </h6>
           </div>
         </div>
-        <div className="row">
-          <div className="col-12 my-2">
+        <div className="flex w-full flex-wrap">
+          <div className="my-2 w-full">
             <h4 className="orange text-center">
               See the finished site at{" "}
               <a href="https://mountainskygoldens.com">
@@ -26,7 +26,7 @@ function msgContent() {
               </a>
             </h4>
           </div>
-          <div className="mx-auto mb-2 col-12 col-md-10 slider-contain">
+          <div className="slider-contain mx-auto mb-2 w-full max-w-4xl px-4">
             <AwesomeSlider className="mb-5">
               <div data-src="./img/msghomepage.jpg" />
               <div data-src="./img/msg-gallery.gif" />
@@ -38,9 +38,9 @@ function msgContent() {
             </AwesomeSlider>
           </div>
         </div>
-        <div className="workContentBody mt-2 container">
-          <div className="row">
-            <div className="col">
+        <div className="workContentBody container mx-auto mt-2 max-w-7xl px-4">
+          <div className="flex w-full flex-wrap">
+            <div className="w-full">
               <p>
                 In 2020 I created a website for a hobby breeder located in
                 southern Idaho. I was hired to build and maintain the site, logo
@@ -53,8 +53,8 @@ function msgContent() {
               </p>
             </div>
           </div>
-          <div className="row mt-2">
-            <div className="col-12">
+          <div className="mt-2 flex w-full flex-wrap">
+            <div className="w-full">
               <p>
                 To do so, I used Gatsby JS for the frontend, Contentful CMS for
                 the database, and GraphQL to connect the two. Through Contentful
@@ -68,25 +68,27 @@ function msgContent() {
                 enough to make changes whenever they wanted.
               </p>
             </div>
-            <div className="col-12 row justify-content-around">
-              <div className="col-12 col-md-6 col-lg-4 mb-3">
+            <div className="flex w-full flex-wrap justify-around">
+              <div className="mb-3 w-full md:w-1/2 lg:w-1/3">
                 <p className="lead text-primary text-center">Contentful</p>
                 <img
-                  className="img-fluid rounded mt-n2"
+                  className="-mt-2 max-h-full w-auto max-w-full rounded"
                   src="./img/msg-contentful-website-contentful.png"
+                  alt=""
                 />
               </div>
-              <div className="col-12 col-md-6 cold-lg-8 mb-2">
+              <div className="mb-2 w-full md:w-1/2 lg:w-2/3">
                 <p className="lead text-primary text-center">Website</p>
                 <img
-                  className="img-fluid rounded mt-n2"
+                  className="-mt-2 max-h-full w-auto max-w-full rounded"
                   src="./img/msg-contentful-website-site.png"
+                  alt=""
                 />
               </div>
             </div>
           </div>
-          <div className="row mt-2">
-            <div className="col">
+          <div className="mt-2 flex w-full flex-wrap">
+            <div className="w-full">
               <p>
                 The owners have since successfully sold multiple litters, and
                 are incredibly happy with their website. They also mentioned

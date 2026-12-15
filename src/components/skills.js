@@ -5,6 +5,28 @@ import { FaQuestionCircle } from "react-icons/fa"
 import { skillDict, tags, categories, tagColors } from "../config/skillsList"
 import ClickAwayListener from "react-click-away-listener"
 import { motion, AnimatePresence } from "framer-motion"
+
+/** Tailwind-friendly button styles (replaces Bootstrap btn / btn-outline) */
+const FILTER_BTN_ON = {
+  info: "border border-info bg-info text-white",
+  success: "border border-success bg-success text-white",
+  warning: "border border-warning bg-warning text-white",
+  light: "border border-light bg-light text-white",
+}
+const FILTER_BTN_OFF = {
+  info: "border border-info bg-transparent text-info",
+  success: "border border-success bg-transparent text-success",
+  warning: "border border-warning bg-transparent text-warning",
+  light: "border border-light bg-transparent text-light",
+}
+
+const TAG_BG_CLASS = {
+  info: "bg-info",
+  success: "bg-success",
+  warning: "bg-warning",
+  light: "bg-light",
+}
+
 export default function Skills() {
   const [enabledCategories, setEnabledCategories] = useState(
     Object.keys(categories).reduce((prevObj, categoryKey) => {
@@ -31,8 +53,8 @@ export default function Skills() {
 
   return (
     <>
-      <section className="resume-section p-3 p-lg-5 d-flex">
-        <div className="w-100" id="skills">
+      <section className="resume-section flex p-3 p-lg-5">
+        <div className="w-full" id="skills">
           <h2 className="mb-5 text-primary">Skills</h2>
           <FilterBar
             enabledTags={enabledTags}
@@ -76,11 +98,11 @@ function FilterBar({
   setEnabledCategories,
 }) {
   return (
-    <div className="w-100 mt-n5">
-      <div className="row">
-        <div className="col-12 col-lg-auto pt-1">
+    <div className="mt-n5 w-full">
+      <div className="flex flex-wrap">
+        <div className="w-full pt-1 lg:w-auto">
           <h5>Categories</h5>
-          <div className="ml-n1">
+          <div className="-ml-1">
             {Object.keys(enabledCategories).map((categoryKey) => {
               return (
                 <FilterButton
@@ -94,9 +116,9 @@ function FilterBar({
             })}
           </div>
         </div>
-        <div className="col-12 col-lg-auto pt-1">
+        <div className="w-full pt-1 lg:w-auto">
           <h5>Type</h5>
-          <div className="ml-n1">
+          <div className="-ml-1">
             {Object.keys(enabledTags).map((tagKey) => {
               return (
                 <FilterButton
@@ -130,21 +152,23 @@ function FilterButton({ itemKey, setItem, text, items, color = "light" }) {
   function handleClick() {
     setItem({ ...items, [itemKey]: !items[itemKey] })
   }
-  const buttonVariant = items[itemKey] ? `btn-${color}` : `btn-outline-${color}`
+  const variantClass = items[itemKey]
+    ? FILTER_BTN_ON[color]
+    : FILTER_BTN_OFF[color]
   return (
     <button
       type="button"
       onClick={handleClick}
-      className={`btn  btn-xs hoverLift hoverExtraShadow clickPressDown ${buttonVariant} ${
+      className={`btn-xs hoverLift hoverExtraShadow clickPressDown relative mb-2 ml-0 mr-2 rounded-full px-2 py-2 uppercase ${variantClass} ${
         isAquaintedButton ? "striped-background" : ""
-      } text-uppercase px-2 py-2 ml-0 mr-2 mb-2 rounded-pill position-relative`}
+      }`}
     >
-      <div className={`d-flex align-items-center`}>
+      <div className={`flex items-center`}>
         <span className={`${isAquaintedButton ? "text-shadow" : ""}`}>
           {text}
         </span>
         {isAquaintedButton && (
-          <div className="d-none d-lg-inline-block">
+          <div className="hidden lg:inline-block">
             <Tooltip
               positionStrategy="fixed"
               anchorId="aquaintedTooltip"
@@ -200,9 +224,9 @@ function CategorySection({ category, enabledTags }) {
   }, [category, filteredTags])
 
   return (
-    <div className="w-100 pt-5">
-      <h3 className="text-uppercase">{category}</h3>
-      <div className="d-flex flex-wrap ml-n2">
+    <div className="w-full pt-5">
+      <h3 className="uppercase">{category}</h3>
+      <div className="-ml-2 flex flex-wrap">
         <AnimatePresence initial={false}>
           {filteredCategorySkillKeys.map((skillKey, index) => {
             return (
@@ -238,8 +262,8 @@ function CategorySection({ category, enabledTags }) {
 
 function Skill({ skillKey }) {
   const skill = skillDict[skillKey]
-  const bgColors = skill.tags.map((tag) => `bg-${tagColors[tag]}`)
-  const bgColor = bgColors[0]
+  const firstTag = skill.tags[0]
+  const bgColor = TAG_BG_CLASS[tagColors[firstTag]]
   const striped = skill.tags.includes(tags.aquainted)
   const [tooltipIsOpen, setTooltipIsOpen] = useState(false)
   const [isClickFocused, setIsClickFocused] = useState(false)
@@ -285,15 +309,15 @@ function Skill({ skillKey }) {
           onMouseEnter={handleHoverIn}
           onMouseLeave={handleHoverOut}
           id={skillKey}
-          className={`rounded-pill hoverExtraShadow ${bgColor} ${
+          className={`rounded-full hoverExtraShadow ${bgColor} ${
             striped ? "striped-background" : ""
           } mb-4 mr-2  cursor-regular`}
         >
-          <div className="d-inline-flex flex-column">
+          <div className="inline-flex flex-col">
             <div
-              className={`rounded-pill px-3 py-1 d-flex align-items-center text-white`}
+              className={`flex items-center rounded-full px-3 py-1 text-white`}
             >
-              <div className="d-inline-block mr-2 pb-1">{skill.icon}</div>
+              <div className="mr-2 inline-block pb-1">{skill.icon}</div>
               {skill.title}
             </div>
           </div>

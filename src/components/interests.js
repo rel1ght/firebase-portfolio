@@ -4,8 +4,8 @@ import { Link } from "gatsby"
 export default function Interests() {
   return (
     <>
-      <section className="resume-section p-3 p-lg-5 d-flex align-items-center">
-        <div className="w-100" id="interests">
+      <section className="resume-section flex items-center p-3 p-lg-5">
+        <div className="w-full" id="interests">
           <h2 className="mb-5 text-primary">Interests</h2>
           <ArtInterest />
           <br />
@@ -21,7 +21,7 @@ function ArtInterest() {
     <>
       <img
         src="img/9.JPG"
-        className="img-fluid rounded mb-4 w-75 mx-auto d-block"
+        className="mx-auto mb-4 block w-3/4 max-w-full rounded"
         alt="Responsive image"
       />
       <p>
@@ -43,7 +43,7 @@ function GenArtInterest() {
     <>
       <img
         src="img/pearlearring.jpg"
-        className="img-fluid rounded mb-4 w-75 mx-auto d-block"
+        className="mx-auto mb-4 block w-3/4 max-w-full rounded"
         alt="Responsive image"
       />
       <p className="mb-0">
@@ -66,7 +66,7 @@ function TechInterest() {
     <>
       <img
         src="img/raspberrypi.jpg"
-        className="img-fluid rounded mb-4 w-75 mx-auto d-block"
+        className="mx-auto mb-4 block w-3/4 max-w-full rounded"
         alt="Responsive image"
       />
       <p>
@@ -88,7 +88,7 @@ function OutdoorsInterest() {
       <br />
       <img
         src="img/Mountainlake.jpg"
-        className="img-fluid rounded mb-4 w-75 mx-auto d-block"
+        className="mx-auto mb-4 block w-3/4 max-w-full rounded"
         alt="Responsive image"
       />
       <p>

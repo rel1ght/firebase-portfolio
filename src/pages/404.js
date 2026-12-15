@@ -1,6 +1,5 @@
 import React, { useEffect } from "react"
-// Styling
-import "../styles/custom-bootstrap.scss"
+// Styling (global: gatsby-browser.js loads tailwind.css + resume.css)
 import "react-tooltip/dist/react-tooltip.css"
 import "animate.css"
 // Components
@@ -17,12 +16,12 @@ export default function FourOhFour() {
   return (
     <>
       <Navbar siteSections={siteSections} />
-      <div className="container-fluid d-flex align-items-center p-0 flex-bg-primary position-relative min-height-100">
-        <div className="w-100 h-100 d-flex flex-column justify-content-center align-items-center">
-          <h1 classname="text-center d-block">
+      <div className="relative flex min-h-screen w-full max-w-full items-center p-0 flex-bg-primary">
+        <div className="flex h-full w-full flex-col items-center justify-center">
+          <h1 className="block text-center">
             <span className="orange">404</span>
           </h1>
-          <h4 className="mt-2 text-center d-block">
+          <h4 className="mt-2 block text-center">
             Sorry, couldn't find what you were looking for
           </h4>
         </div>

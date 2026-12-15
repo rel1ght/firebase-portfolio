@@ -1,6 +1,5 @@
 import React, { useEffect } from "react"
-// Styling
-import "../styles/custom-bootstrap.scss"
+// Styling (global: gatsby-browser.js loads tailwind.css + resume.css)
 import "react-tooltip/dist/react-tooltip.css"
 import "animate.css"
 // Components
@@ -21,7 +20,7 @@ export default function Index() {
   return (
     <>
       <Navbar siteSections={siteSections} />
-      <div className="container-fluid p-0 flex-bg-primary position-relative">
+      <div className="relative w-full max-w-full p-0 flex-bg-primary">
         {siteSections.map((section, index) => (
           <div key={section.anchor}>
             {section.component}

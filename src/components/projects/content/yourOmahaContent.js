@@ -1,4 +1,4 @@
-import React, { useState } from "react"
+import React from "react"
 import AwesomeSlider from "react-awesome-slider"
 import "react-awesome-slider/dist/styles.css"
 import { FaDownload } from "react-icons/fa"
@@ -6,17 +6,17 @@ import Ripples from "react-ripples"
 function YourOmahaContent() {
   return (
     <>
-      <div className="workContentWrapper justify-content-center">
-        <div className="row">
-          <h2 className="mb-1 mx-auto col-12 col-md-10">Your Omaha</h2>
-          <div className="mb-4 mx-auto col-12 col-md-10">
-            <h6 className="green text-uppercase">
+      <div className="workContentWrapper flex flex-col items-center">
+        <div className="flex w-full flex-col items-center">
+          <h2 className="mb-1 w-full max-w-4xl px-4 text-center">Your Omaha</h2>
+          <div className="mb-4 w-full max-w-4xl px-4 text-center">
+            <h6 className="green uppercase">
               A medium for citizen engagement and ownership of local communities
             </h6>
           </div>
         </div>
-        <div className="row">
-          <div className="mx-auto mb-2 col-12 col-md-10 slider-contain">
+        <div className="flex w-full flex-wrap">
+          <div className="slider-contain mx-auto mb-2 w-full max-w-4xl px-4">
             <AwesomeSlider className="mb-5">
               <div data-src="./img/youromaha1.jpg" />
               <div data-src="./img/youromaha2.jpg" />
@@ -27,10 +27,10 @@ function YourOmahaContent() {
             </AwesomeSlider>
           </div>
         </div>
-        <div className="workContentBody mt-2 container">
-          <div className="row">
-            <div className="col">
-              <p className="d-inline">
+        <div className="workContentBody container mx-auto mt-2 max-w-7xl px-4">
+          <div className="flex w-full flex-wrap">
+            <div className="w-full">
+              <p className="inline">
                 The Your Omaha App was designed in 2019 as a case study in UX
                 design. It was created by me and 3 other individuals as we
                 worked to address issues in our local community.
@@ -82,8 +82,8 @@ function YourOmahaContent() {
               </p>
             </div>
           </div>
-          <div className="row">
-            <div className="col-12 col-md-6">
+          <div className="flex w-full flex-wrap">
+            <div className="w-full md:w-1/2">
               <p>
                 We set to work by first testing whether our base assumptions
                 were accurate. We asked interviewees questions on their
@@ -114,18 +114,19 @@ function YourOmahaContent() {
                 events (not pictured), and a survey section.
               </p>
             </div>
-            <div className="col-12 col-md-6">
+            <div className="w-full md:w-1/2">
               <img
-                className="img-fluid rounded"
+                className="max-h-full w-auto max-w-full rounded"
                 src="./img/youromaha1.png"
-              ></img>
-              <p className="text-subtitle small text-center mt-1">
+                alt=""
+              />
+              <p className="text-subtitle mt-1 text-center text-sm">
                 Home screen / Chatbot
               </p>
             </div>
           </div>
-          <div className="row">
-            <div className="col-12 col-md-6">
+          <div className="flex w-full flex-wrap">
+            <div className="w-full md:w-1/2">
               <p>
                 Each section on the homepage is linked to a dedicated page. The
                 events page is the expanded version of the upcoming events
@@ -143,20 +144,24 @@ function YourOmahaContent() {
                 the link below!
               </p>
             </div>
-            <div className="col-12 col-md-6">
+            <div className="w-full md:w-1/2">
               <img
-                className="img-fluid rounded"
+                className="max-h-full w-auto max-w-full rounded"
                 src="./img/youromaha2.png"
-              ></img>
-              <p className="text-subtitle small text-center mt-1">
+                alt=""
+              />
+              <p className="text-subtitle mt-1 text-center text-sm">
                 Events Page/ Home Screen Continued
               </p>
             </div>
           </div>
-          <div className="row mt-3 justify-content-center mb-4">
+          <div className="mb-4 mt-3 flex w-full flex-wrap justify-center">
             <Ripples className="rounded">
-              <a target="_blank" href="/img/Your Omaha.pdf">
-                <button className="btn btn-lg mx-auto btn-outline-dark blue">
+              <a target="_blank" href="/img/Your Omaha.pdf" rel="noreferrer">
+                <button
+                  type="button"
+                  className="blue mx-auto inline-flex cursor-pointer items-center rounded-lg border-2 border-dark bg-transparent px-4 py-2 text-lg hover:bg-dark/10"
+                >
                   Your Omaha Poster
                   <FaDownload className="ml-1 pl-1" />
                 </button>

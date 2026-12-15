@@ -15,7 +15,7 @@ export default function Particles() {
   }, [])
 
   return (
-    <div className="pauto p-0 m-0 d-none d-lg-block position-absolute container-fluid h-100 particles-container">
+    <div className="pauto particles-container absolute m-0 hidden h-full w-full max-w-full p-0 lg:block">
       <ReactParticles
         loaded={particlesLoaded}
         init={particlesInit}

@@ -2,19 +2,19 @@ import React from "react"
 
 export default function PaveContent() {
   return (
-    <div className="workContentWrapper justify-content-center">
-      <div className="row">
-        <h2 className="mb-1 mx-auto col-12 col-md-10">PAVE</h2>
-        <div className="mb-4 mx-auto col-12 col-md-10">
-          <h6 className="green text-uppercase">
+    <div className="workContentWrapper flex flex-col items-center">
+      <div className="flex w-full flex-col items-center">
+        <h2 className="mb-1 w-full max-w-4xl px-4 text-center">PAVE</h2>
+        <div className="mb-4 w-full max-w-4xl px-4 text-center">
+          <h6 className="green uppercase">
             A platform to stop survivors from falling through the cracks of
             service organizations
           </h6>
         </div>
       </div>
-      <div className="workContentBody mt-2 container">
-        <div className="row">
-          <div className="col">
+      <div className="workContentBody container mx-auto mt-2 max-w-7xl px-4">
+        <div className="flex w-full flex-wrap">
+          <div className="w-full">
             <p>
               Some of them, a lot of them, aren't posted by the people they
               advertise. They're posted by a human trafficker, who makes the

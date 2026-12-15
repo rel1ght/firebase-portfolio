@@ -1,5 +1,4 @@
-import { Link } from "gatsby"
-import React, { useState } from "react"
+import React from "react"
 import AwesomeSlider from "react-awesome-slider"
 import "react-awesome-slider/dist/styles.css"
 import { FaDownload } from "react-icons/fa"
@@ -7,17 +6,17 @@ import Ripples from "react-ripples"
 function FenceContent() {
   return (
     <>
-      <div className="workContentWrapper justify-content-center">
-        <div className="row">
-          <h2 className="mb-1 mx-auto col-12 col-md-10">Fence</h2>
-          <div className="mb-4 mx-auto col-12 col-md-10">
-            <h6 className="green text-uppercase">
+      <div className="workContentWrapper flex flex-col items-center">
+        <div className="flex w-full flex-col items-center">
+          <h2 className="mb-1 w-full max-w-4xl px-4 text-center">Fence</h2>
+          <div className="mb-4 w-full max-w-4xl px-4 text-center">
+            <h6 className="green uppercase">
               A tool to enhance the online artist experience
             </h6>
           </div>
         </div>
-        <div className="row">
-          <div className="mx-auto mb-2 col-12 col-md-10 slider-contain">
+        <div className="flex w-full flex-wrap">
+          <div className="slider-contain mx-auto mb-2 w-full max-w-4xl px-4">
             <AwesomeSlider className="mb-5">
               <div data-src="./img/fencemockup2.jpg" />
               <div data-src="./img/fencemockup1.jpg" />
@@ -28,9 +27,9 @@ function FenceContent() {
             </AwesomeSlider>
           </div>
         </div>
-        <div className="workContentBody mt-2 container">
-          <div className="row">
-            <div className="col">
+        <div className="workContentBody container mx-auto mt-2 max-w-7xl px-4">
+          <div className="flex w-full flex-wrap">
+            <div className="w-full">
               <p>
                 Fence was created in late 2018 as a case study in web design. It
                 set out to address the issues artists face when trying to sell
@@ -50,8 +49,8 @@ function FenceContent() {
                 sale.
               </p>
               <h5 className="orange mt-3">The Problem:</h5>
-              <div className="row">
-                <div className="col-12 col-md-6">
+              <div className="flex w-full flex-wrap">
+                <div className="w-full md:w-1/2">
                   <p>
                     The process for the artist isn't as easy as it first seems.
                     Creating a successful business often means setting up
@@ -78,12 +77,13 @@ function FenceContent() {
                     actually do what the artist loves: create.
                   </p>
                 </div>
-                <div className="col-12 col-md-6">
+                <div className="w-full md:w-1/2">
                   <img
-                    className="img-fluid rounded"
+                    className="max-h-full w-auto max-w-full rounded"
                     src="./img/fencecopyrightviolation.jpg"
-                  ></img>
-                  <p className="text-subtitle small text-center mt-1">
+                    alt=""
+                  />
+                  <p className="text-subtitle mt-1 text-center text-sm">
                     Art from Katie Holmes. Image from boredpanda.com
                   </p>
                 </div>
@@ -110,10 +110,13 @@ function FenceContent() {
               </p>
             </div>
           </div>
-          <div className="row mt-3 justify-content-center mb-4">
+          <div className="mb-4 mt-3 flex w-full flex-wrap justify-center">
             <Ripples className="rounded">
-              <a target="_blank" href="/img/Fence Case Study.pdf">
-                <button className="btn btn-lg mx-auto btn-outline-dark blue">
+              <a target="_blank" href="/img/Fence Case Study.pdf" rel="noreferrer">
+                <button
+                  type="button"
+                  className="blue mx-auto inline-flex cursor-pointer items-center rounded-lg border-2 border-dark bg-transparent px-4 py-2 text-lg hover:bg-dark/10"
+                >
                   Fence Case Study
                   <FaDownload className="ml-1 pl-1" />
                 </button>

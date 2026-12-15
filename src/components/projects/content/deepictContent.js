@@ -1,4 +1,4 @@
-import React, { useState } from "react"
+import React from "react"
 import AwesomeSlider from "react-awesome-slider"
 import "react-awesome-slider/dist/styles.css"
 import { FaDownload, FaExternalLinkAlt } from "react-icons/fa"
@@ -7,17 +7,17 @@ import Ripples from "react-ripples"
 function DeepictContent() {
   return (
     <>
-      <div className="workContentWrapper justify-content-center">
-        <div className="row">
-          <h2 className="mb-1 mx-auto col-12 col-md-10">Deepict</h2>
-          <div className="mb-4 mx-auto col-12 col-md-10">
-            <h6 className="green text-uppercase">
+      <div className="workContentWrapper flex flex-col items-center">
+        <div className="flex w-full flex-col items-center">
+          <h2 className="mb-1 w-full max-w-4xl px-4 text-center">Deepict</h2>
+          <div className="mb-4 w-full max-w-4xl px-4 text-center">
+            <h6 className="green uppercase">
               A way to find new meaning in familiar photos
             </h6>
           </div>
         </div>
-        <div className="row">
-          <div className="mx-auto mb-2 col-12 col-md-10 slider-contain">
+        <div className="flex w-full flex-wrap">
+          <div className="slider-contain mx-auto mb-2 w-full max-w-4xl px-4">
             <AwesomeSlider className="mb-5">
               <div data-src="./img/deepicttech.jpg" />
               <div data-src="./img/deepictpup1.jpg" />
@@ -29,9 +29,9 @@ function DeepictContent() {
             </AwesomeSlider>
           </div>
         </div>
-        <div className="workContentBody mt-5 container">
-          <div className="row">
-            <div className="col-12">
+        <div className="workContentBody container mx-auto mt-5 max-w-7xl px-4">
+          <div className="flex w-full flex-wrap">
+            <div className="w-full">
               <h4 className="orange text-center">
                 Working Prototype from <a href="#part2">Part 2</a> - see the
                 full site at{" "}
@@ -40,16 +40,17 @@ function DeepictContent() {
                 </a>
               </h4>
             </div>
-            <div className="col-12 px-5 px-lg-2 mb-5 mt-2">
+            <div className="mb-5 mt-2 w-full px-5 lg:px-2">
               <iframe
                 height="700px"
                 width="100%"
                 src="https://deepict.xyz/"
+                title="Deepict prototype"
                 name="iframe_a"
                 className="rounded"
               ></iframe>
             </div>
-            <div className="col">
+            <div className="w-full">
               <p>
                 Deepict was envisioned in 2019 as the capstone for my I.T.
                 Innovation degree. I was tasked with first identifying an
@@ -61,7 +62,7 @@ function DeepictContent() {
                 development in the second. Before covering each half, here's the
                 basic pitch:
               </p>
-              <p className="lead p-3 p-md-5 text-primary">
+              <p className="lead text-primary p-3 md:p-5">
                 We put up pictures that mean something to us. They're captured
                 memories, and we treat them like windows to the past. But as the
                 pictures grow familiar the windows glaze over. Deepict is a way
@@ -90,8 +91,8 @@ function DeepictContent() {
                 usually a pretty high resolution display.
               </p>
 
-              <div className="row">
-                <div className="col-12 col-md-6">
+              <div className="flex w-full flex-wrap">
+                <div className="w-full md:w-1/2">
                   <p>
                     My idea was essentially to turn old tablets into digital
                     photo frames, with a twist. Instead of showing a lot of
@@ -109,11 +110,12 @@ function DeepictContent() {
                     the mundane.
                   </p>
                 </div>
-                <div className="col-12 col-md-6">
+                <div className="w-full md:w-1/2">
                   <img
-                    className="img-fluid rounded"
+                    className="max-h-full w-auto max-w-full rounded"
                     src="./img/stexample.png"
-                  ></img>
+                    alt=""
+                  />
                 </div>
               </div>
               <p>
@@ -122,10 +124,17 @@ function DeepictContent() {
                 purchases. The full description of the process and products from
                 part one of my capstone can be viewed using the link below.
               </p>
-              <div className="row mt-4 justify-content-center mb-4">
+              <div className="mb-4 mt-4 flex w-full flex-wrap justify-center">
                 <Ripples className="rounded">
-                  <a target="_blank" href="/img/Deepict Report.pdf">
-                    <button className="btn btn-lg mx-auto btn-outline-dark blue">
+                  <a
+                    target="_blank"
+                    href="/img/Deepict Report.pdf"
+                    rel="noreferrer"
+                  >
+                    <button
+                      type="button"
+                      className="blue mx-auto inline-flex cursor-pointer items-center rounded-lg border-2 border-dark bg-transparent px-4 py-2 text-lg hover:bg-dark/10"
+                    >
                       Deepict Part 1 Report
                       <FaDownload className="ml-1 pl-1" />
                     </button>
@@ -135,12 +144,12 @@ function DeepictContent() {
               <h5 id="part2" className="orange mt-3">
                 Part 2
               </h5>
-              <p className="d-inline">
+              <p className="inline">
                 {" "}
                 With the business portion out of the way, it was time to move on
                 to what I was most excited about...{" "}
               </p>
-              <p className=" text-primary d-inline"> making.</p>
+              <p className="text-primary inline"> making.</p>
               <p>
                 I started by choosing my tech stack. I knew that I wanted to
                 work with a JavaScript framework, because it was something that
@@ -164,8 +173,8 @@ function DeepictContent() {
                 Finally, I used Github for version control, and TravisCi for
                 testing and deployment.
               </p>
-              <div className="row mt-4">
-                <div className="col-12 col-md-6">
+              <div className="mt-4 flex w-full flex-wrap">
+                <div className="w-full md:w-1/2">
                   <p>
                     The first thing I did with my newly chosen tech stack was
                     make sure I had the basics down. I set everything up, and
@@ -187,12 +196,13 @@ function DeepictContent() {
                     and then picks one picture at random.
                   </p>
                 </div>
-                <div className="col-12 col-md-6 px-5">
+                <div className="w-full px-5 md:w-1/2">
                   <img
-                    className="img-fluid rounded"
+                    className="max-h-full w-auto max-w-full rounded"
                     src="./img/goatgetter.jpg"
-                  ></img>
-                  <p className="text-subtitle small text-center mt-1">
+                    alt=""
+                  />
+                  <p className="text-subtitle mt-1 text-center text-sm">
                     🐐 Getter
                   </p>
                 </div>
@@ -201,8 +211,8 @@ function DeepictContent() {
                 With the basics brushed up on, next was the{" "}
                 <span className="green lead">Nuker.</span>
               </p>
-              <div className="row mt-4">
-                <div className="col-12 col-md-6">
+              <div className="mt-4 flex w-full flex-wrap">
+                <div className="w-full md:w-1/2">
                   <p>
                     The nuker was my first foray into generative art, or rather
                     degenerative art. It corrupts images by running them through
@@ -213,12 +223,13 @@ function DeepictContent() {
                     same image again will result in a different effect.
                   </p>
                 </div>
-                <div className="col-12 col-md-6 px-5">
+                <div className="w-full px-5 md:w-1/2">
                   <img
-                    className="img-fluid rounded"
+                    className="max-h-full w-auto max-w-full rounded"
                     src="./img/monalisanuke.png"
-                  ></img>
-                  <p className="text-subtitle small text-center mt-1">
+                    alt=""
+                  />
+                  <p className="text-subtitle mt-1 text-center text-sm">
                     Mona Lisa Nuked
                   </p>
                 </div>
@@ -246,9 +257,9 @@ function DeepictContent() {
             Now that I had an idea on how to handle image processing, it was
             time to move onto the biggest challenge:{" "}
           </p>
-          <div className="row mt-4">
-            <div className="col-12 col-md-6 col-lg-8">
-              <p className=" text-center">
+          <div className="mt-4 flex w-full flex-wrap">
+            <div className="w-full md:w-1/2 lg:w-2/3">
+              <p className="text-center">
                 <span className="green lead">Style Transfer.</span>
               </p>
               <p>
@@ -281,12 +292,13 @@ function DeepictContent() {
                 so I turned to a second option: cloud functions.
               </p>
             </div>
-            <div className="col-12 col-md-6 col-lg-4 px-5">
+            <div className="w-full px-5 md:w-1/2 lg:w-1/3">
               <img
-                className="img-fluid rounded mx-auto d-block"
+                className="mx-auto block max-h-full w-auto max-w-full rounded"
                 src="./img/monalisastyletransfermed.png"
-              ></img>
-              <p className="text-subtitle small text-center mt-1">
+                alt=""
+              />
+              <p className="text-subtitle mt-1 text-center text-sm">
                 Style Transfer of <i>Weeping Woman</i> <br /> to{" "}
                 <i>Mona Lisa</i>
               </p>
@@ -307,11 +319,11 @@ function DeepictContent() {
             Having achieved my biggest goal, it was time to reward myself with a
             bouquet. Enter:
           </p>
-          <p className=" text-center">
+          <p className="text-center">
             the <span className="green lead">Flower Grower.</span>
           </p>
-          <div className="row mt-4">
-            <div className="col-12 col-md-6 col-lg-8">
+          <div className="mt-4 flex w-full flex-wrap">
+            <div className="w-full md:w-1/2 lg:w-2/3">
               <p>
                 The flower grower was a fun experiment in randomization within
                 constraints. It uses p5js, a JavaScript implementation of the
@@ -326,44 +338,50 @@ function DeepictContent() {
                 produce interesting and unique results. See for yourself!
               </p>
             </div>
-            <div className="col-12 col-md-6 col-lg-4 px-5">
+            <div className="w-full px-5 md:w-1/2 lg:w-1/3">
               <img
-                className="img-fluid rounded mx-auto d-block"
+                className="mx-auto block max-h-full w-auto max-w-full rounded"
                 src="./img/flowers.jpg"
-              ></img>
-              <p className="text-subtitle small text-center mt-1">
+                alt=""
+              />
+              <p className="text-subtitle mt-1 text-center text-sm">
                 a field of flowers
               </p>
             </div>
           </div>
-          <div className="row mt-4 justify-content-center">
-            <div className="col-12 col-md-4 ">
+          <div className="mt-4 flex w-full flex-wrap justify-center">
+            <div className="w-full md:w-1/3">
               <img
-                className="img-fluid rounded mx-auto d-block"
+                className="mx-auto block max-h-full w-auto max-w-full rounded"
                 src="./img/flowersnuked.jpg"
-              ></img>
-              <p className="text-subtitle small text-center mt-1">
+                alt=""
+              />
+              <p className="text-subtitle mt-1 text-center text-sm">
                 Nuked Flowers
               </p>
             </div>
-            <div className="col-12 col-md-4">
+            <div className="w-full md:w-1/3">
               <img
-                className="img-fluid rounded mx-auto d-block"
+                className="mx-auto block max-h-full w-auto max-w-full rounded"
                 src="./img/flowersstyletransfer.jpeg"
-              ></img>
-              <p className="text-subtitle small text-center mt-1">
+                alt=""
+              />
+              <p className="text-subtitle mt-1 text-center text-sm">
                 Style Transferred Flowers
               </p>
             </div>
-            <p>
-              The project was a lot of fun, and I learned an incredible amount
-              from it. You can see the full site using the link below!
-            </p>
           </div>
-          <div className="row mt-3 justify-content-center mb-4">
+          <p>
+            The project was a lot of fun, and I learned an incredible amount
+            from it. You can see the full site using the link below!
+          </p>
+          <div className="mb-4 mt-3 flex w-full flex-wrap justify-center">
             <Ripples className="rounded">
               <a target="_blank" href="https://deepict.xyz" rel="noreferrer">
-                <button className="btn btn-lg mx-auto btn-outline-dark blue">
+                <button
+                  type="button"
+                  className="blue mx-auto inline-flex cursor-pointer items-center rounded-lg border-2 border-dark bg-transparent px-4 py-2 text-lg hover:bg-dark/10"
+                >
                   deepict.yxz
                   <FaExternalLinkAlt className="ml-1 pl-1" />
                 </button>

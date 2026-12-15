@@ -2,21 +2,24 @@ import React from "react"
 import { Tooltip } from "react-tooltip"
 import { FaExternalLinkAlt, FaQuestionCircle } from "react-icons/fa"
 import AwesomeSlider from "react-awesome-slider"
+import "react-awesome-slider/dist/styles.css"
 
 export default function SakiContent() {
   return (
-    <div className="workContentWrapper justify-content-center">
-      <div className="row">
-        <h2 className="mb-1 mx-auto col-12 col-md-10">Omaha SAKI Dashboard</h2>
-        <div className="mb-4 mx-auto col-12 col-md-10">
-          <h6 className="green text-uppercase">
+    <div className="workContentWrapper flex flex-col items-center">
+      <div className="flex w-full flex-col items-center">
+        <h2 className="mb-1 w-full max-w-4xl px-4 text-center">
+          Omaha SAKI Dashboard
+        </h2>
+        <div className="mb-4 w-full max-w-4xl px-4 text-center">
+          <h6 className="green uppercase">
             A public information page to increase awareness and accountability
           </h6>
         </div>
       </div>
-      <div className="workContentBody mt-2 container">
-        <div className="row">
-          <div className="col-12 my-2">
+      <div className="workContentBody container mx-auto mt-2 max-w-7xl px-4">
+        <div className="flex w-full flex-wrap">
+          <div className="my-2 w-full">
             <h4 className="orange text-center">
               See the full SAKI Dashboard at{" "}
               <a href="https://omaha-saki.htilabs.org">
@@ -25,8 +28,8 @@ export default function SakiContent() {
             </h4>
           </div>
         </div>
-        <div className="row">
-          <div className="mx-auto mb-2 col-12 col-md-10 slider-contain">
+        <div className="flex w-full flex-wrap">
+          <div className="slider-contain mx-auto mb-2 w-full max-w-4xl px-4">
             <AwesomeSlider className="mb-5">
               <div data-src="./img/saki-funnel.gif" />
               <div data-src="./img/saki-donut.gif" />
@@ -38,8 +41,8 @@ export default function SakiContent() {
           </div>
         </div>
 
-        <div className="row">
-          <div className="col">
+        <div className="flex w-full flex-wrap">
+          <div className="w-full">
             <p>
               Thousands of sexual assault kits submitted to police have never
               been tested. They potentially contain D.N.A. of the perpetrator,
@@ -60,7 +63,7 @@ export default function SakiContent() {
               so I decided to push myself and see what I could do in the time
               allotted. I focused on three goals:
             </p>
-            <div className="p-3 p-md-5">
+            <div className="p-3 md:p-5">
               <div className="mb-4">
                 <h5 className="orange">
                   Goal 1: Present the provided information in a
@@ -75,31 +78,33 @@ export default function SakiContent() {
                   items near the top: resources for survivors, and a quick exit
                   button.
                 </p>
-                <div className="row justify-content-around">
-                  <div className="col-6 col-md-4">
+                <div className="flex w-full flex-wrap justify-around">
+                  <div className="w-1/2 md:w-1/3">
                     <img
-                      className="img-fluid rounded"
+                      className="max-h-full w-auto max-w-full rounded"
                       src="./img/saki-resources.jpg"
+                      alt=""
                     />
                     <p className="lead text-primary text-center">
                       Resources for Survivors
                     </p>
                   </div>
-                  <div className="col-6 col-md-4">
-                    <div className="row justify-content-center">
-                      <div className="col-12 d-flex justify-content-center">
+                  <div className="w-1/2 md:w-1/3">
+                    <div className="flex w-full flex-wrap justify-center">
+                      <div className="flex w-full justify-center">
                         <img
-                          className="img-fluid rounded"
+                          className="max-h-full w-auto max-w-full rounded"
                           src="./img/saki-quick-exit.jpg"
+                          alt=""
                         />
                       </div>
-                      <div className="col-12">
+                      <div className="w-full">
                         <p
                           id="quickExitTooltip"
                           className="lead text-primary text-center"
                         >
                           Quick Exit
-                          <div className="d-none d-lg-inline-block ml-2">
+                          <div className="ml-2 hidden lg:inline-block">
                             <Tooltip
                               positionStrategy="fixed"
                               anchorId="quickExitTooltip"
@@ -116,7 +121,7 @@ export default function SakiContent() {
                             </div>
                           </div>
                         </p>
-                        <p className="text-center text-secondary mt-n4">
+                        <p className="text-secondary mt-n4 text-center">
                           <small>(opens weather search)</small>
                         </p>
                       </div>
@@ -129,8 +134,8 @@ export default function SakiContent() {
                   Goal 2: Include password-protected content for commitee
                   members (a grant requirement)
                 </h5>
-                <div className="row justify-content-between">
-                  <div className="col-12 col-md-6">
+                <div className="flex w-full flex-wrap justify-between">
+                  <div className="w-full md:w-1/2">
                     <p>
                       It was important for the authentication method to be truly
                       secure, because the information being protected was
@@ -142,14 +147,15 @@ export default function SakiContent() {
                       sprucing up the login page.
                     </p>
                   </div>
-                  <div className="col-12 col-md-5 d-flex justify-content-center">
+                  <div className="flex w-full justify-center md:w-[42%]">
                     <img
-                      className="img-fluid rounded"
+                      className="max-h-full w-auto max-w-full rounded"
                       src="./img/saki-auth.jpg"
+                      alt=""
                     />
                   </div>
                 </div>
-                <div className="row justify-content-center"></div>
+                <div className="flex w-full justify-center" />
               </div>
               <div className="mb-4">
                 <h5 className="orange">
@@ -166,17 +172,19 @@ export default function SakiContent() {
                   handles reading, interpreting, and displaying new information
                   automatically.
                 </p>
-                <div className="row justify-content-around">
-                  <div className="col-12 col-md-5">
+                <div className="flex w-full flex-wrap justify-around">
+                  <div className="w-full md:w-5/12">
                     <img
-                      className="img-fluid rounded"
+                      className="max-h-full w-auto max-w-full rounded"
                       src="./img/saki-funnel.jpg"
+                      alt=""
                     />
                   </div>
-                  <div className="col-12 col-md-5">
+                  <div className="w-full md:w-5/12">
                     <img
-                      className="img-fluid rounded"
+                      className="max-h-full w-auto max-w-full rounded"
                       src="./img/saki-donut.jpg"
+                      alt=""
                     />
                   </div>
                 </div>

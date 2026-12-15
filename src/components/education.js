@@ -4,13 +4,13 @@ import { Link } from "gatsby"
 export default function Education() {
   return (
     <>
-      <section className="resume-section p-3 p-lg-5 d-flex align-items-center">
-        <div className="w-100" id="education">
+      <section className="resume-section flex items-center p-3 p-lg-5">
+        <div className="w-full" id="education">
           <h2 className="mb-5 text-primary">Education</h2>
           <div className="mb-5">
-            <div className="resume-item d-flex flex-column flex-md-row justify-content-between">
-              <div className="w-100">
-                <div className="mb-2 d-flex justify-content-between flex-column-reverse flex-xl-row align-items-xl-center">
+            <div className="resume-item flex flex-col justify-between md:flex-row">
+              <div className="w-full">
+                <div className="mb-2 flex flex-col-reverse justify-between xl:flex-row xl:items-center">
                   <h3
                     className="orange mt-1 mt-xl-0"
                     style={{ flex: "1 0 auto" }}
@@ -42,9 +42,9 @@ export default function Education() {
             </div>
           </div>
 
-          <div className="resume-item d-flex flex-column flex-md-row justify-content-between">
-            <div className="w-100">
-              <div className="mb-2 d-flex justify-content-between flex-column-reverse flex-xl-row align-items-xl-center">
+          <div className="resume-item flex flex-col justify-between md:flex-row">
+            <div className="w-full">
+              <div className="mb-2 flex flex-col-reverse justify-between xl:flex-row xl:items-center">
                 <h3
                   className="mb-2 orange  mt-1 mt-xl-0"
                   style={{ flex: "1 0 auto" }}

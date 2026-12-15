@@ -16,18 +16,18 @@ function WorkThumb({ src, title, content }) {
   }, [isTabletOrMobile])
   return (
     <>
-      <div className="row justify-content-center maxWidth mx-auto">
+      <div className="maxWidth mx-auto flex w-full justify-center">
         <img
           alt="thumbnail"
           src={src}
           ref={ref}
           onClick={(e) => thumbnailClick(e, ref, content)}
-          className={`workThumbnail hoverLift hoverShadow clickPressDown rounded img-fluid mb-2 ${
+          className={`workThumbnail hoverLift hoverShadow clickPressDown mb-2 max-h-full w-auto max-w-full rounded ${
             ref.current === activeThumbnail ? "activeThumbnail" : ""
           }`}
         ></img>
       </div>
-      <div className="row justify-content-center d-none d-md-block">
+      <div className="hidden justify-center md:flex">
         <h4
           className={`text-center ${
             ref.current === activeThumbnail ? "orange" : "blue"

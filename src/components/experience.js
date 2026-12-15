@@ -57,8 +57,8 @@ const biberkExperience = {
 export default function Experience() {
   return (
     <>
-      <section className="resume-section p-3 p-lg-5 d-flex justify-content-center flex-bg-primary">
-        <div id="experience" className="w-100">
+      <section className="resume-section flex justify-center p-3 p-lg-5 flex-bg-primary">
+        <div id="experience" className="w-full">
           <h2 className="mb-5 text-primary">Experience</h2>
           <ExperienceItem {...biberkExperience} />
           <ExperienceItem {...htiLabsExperience} />
@@ -77,9 +77,9 @@ function ExperienceItem({
   bulletPoints = [],
 }) {
   return (
-    <div className="resume-item d-flex flex-column flex-md-row justify-content-between mb-5">
-      <div className="w-100">
-        <div className="d-flex justify-content-between flex-column-reverse flex-xl-row align-items-xl-center">
+    <div className="resume-item mb-5 flex flex-col justify-between md:flex-row">
+      <div className="w-full">
+        <div className="flex flex-col-reverse justify-between xl:flex-row xl:items-center">
           <h3 className="mb-0 mt-1 orange" style={{ flex: "1 0 auto" }}>
             {positionName}
           </h3>
