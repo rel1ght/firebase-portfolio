@@ -10,6 +10,7 @@ describe("siteSections", () => {
       { title: "Skills", anchor: "skills" },
       { title: "Interests", anchor: "interests" },
       { title: "Awards", anchor: "awards" },
+      { title: "Contact", anchor: "contact" },
     ]
 
     expect(siteSections).toHaveLength(expected.length)

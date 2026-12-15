@@ -65,4 +65,23 @@ describe("Index page", () => {
       pageText.indexOf("Beta section body")
     )
   })
+
+  test("renders the footer colophon after the last section", () => {
+    const { container } = render(<Index />)
+
+    expect(
+      screen.getByText(/Built with Gatsby, React & Tailwind CSS/)
+    ).toBeInTheDocument()
+    expect(screen.getByRole("link", { name: "Back to top" })).toHaveAttribute(
+      "href",
+      "#about"
+    )
+
+    const pageText = container.textContent
+    expect(pageText.indexOf("Beta section body")).toBeLessThan(
+      pageText.indexOf("Built with Gatsby")
+    )
+    // Dividers only sit between sections, never after the footer.
+    expect(container.querySelectorAll("hr")).toHaveLength(1)
+  })
 })

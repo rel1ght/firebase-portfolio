@@ -7,6 +7,7 @@ import Skills from "../components/skills"
 import Projects from "../components/projects/projects"
 import Interests from "../components/interests"
 import Awards from "../components/awards"
+import Contact from "../components/contact"
 
 export const siteSectionsObj = {
   about: { title: "About", anchor: "about", component: <About /> },
@@ -28,6 +29,7 @@ export const siteSectionsObj = {
     component: <Interests />,
   },
   awards: { title: "Awards", anchor: "awards", component: <Awards /> },
+  contact: { title: "Contact", anchor: "contact", component: <Contact /> },
 }
 
 export const siteSections = [
@@ -38,4 +40,5 @@ export const siteSections = [
   siteSectionsObj.skills,
   siteSectionsObj.interests,
   siteSectionsObj.awards,
+  siteSectionsObj.contact,
 ]

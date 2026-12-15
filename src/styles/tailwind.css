@@ -109,6 +109,41 @@
     color: var(--info-hover);
     text-decoration: none;
   }
+
+  /* Print swaps the dark-tuned palette for paper: plain hex here because
+     the canvas variables are tuned for dark surfaces, and utility
+     backgrounds/text colors would otherwise ship that dark ground to
+     the page. Interactive furniture (nav, particles canvas) is dropped;
+     buttons additionally carry print:hidden utilities. */
+  @media print {
+    *,
+    *::before,
+    *::after {
+      background: transparent !important;
+      color: #111111 !important;
+      box-shadow: none !important;
+      text-shadow: none !important;
+    }
+
+    html,
+    body {
+      background: #ffffff !important;
+      padding: 0 !important;
+    }
+
+    nav,
+    canvas {
+      display: none !important;
+    }
+
+    a {
+      text-decoration: underline;
+    }
+
+    article {
+      break-inside: avoid;
+    }
+  }
 }
 
 @layer components {
@@ -135,6 +170,15 @@
   @media (min-width: 1024px) {
     .section-shell {
       scroll-margin-top: 0;
+    }
+  }
+
+  /* Paper gets the full width back: the sidebar offset and centered
+     column exist only for the screen layout. */
+  @media print {
+    .section-shell {
+      max-width: none;
+      padding: 1.5rem 0;
     }
   }
 

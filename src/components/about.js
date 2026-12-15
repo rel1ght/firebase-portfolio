@@ -1,5 +1,11 @@
 import React, { Suspense, lazy, useEffect, useState } from "react"
 import { FaLinkedinIn, FaGithub, FaFileAlt } from "react-icons/fa"
+import {
+  CONTACT_EMAIL,
+  GITHUB_URL,
+  LINKEDIN_URL,
+  RESUME_HREF,
+} from "../config/siteLinks"
 
 // Decorative-only, and its wrapper hides it below the lg breakpoint, so
 // load it after the hero text paints and skip the download entirely on
@@ -7,7 +13,6 @@ import { FaLinkedinIn, FaGithub, FaFileAlt } from "react-icons/fa"
 // in the initial bundle.
 const Particles = lazy(() => import("./particles"))
 
-const RESUME_HREF = "/img/Tyler Manion Resume.pdf"
 const FOCUS_CLASS_NAME =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
 const PRIMARY_CTA_CLASS_NAME = `inline-flex items-center justify-center rounded-full bg-accent px-6 py-3 font-semibold text-white hover:opacity-90 ${FOCUS_CLASS_NAME}`
@@ -17,13 +22,13 @@ const TEXT_LINK_CLASS_NAME = `text-info hover:text-accent ${FOCUS_CLASS_NAME}`
 const SOCIAL_LINKS = [
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/tylermanion/",
+    href: LINKEDIN_URL,
     Icon: FaLinkedinIn,
     ariaLabel: "LinkedIn (opens in new tab)",
   },
   {
     label: "GitHub",
-    href: "https://github.com/rel1ght",
+    href: GITHUB_URL,
     Icon: FaGithub,
     ariaLabel: "GitHub (opens in new tab)",
   },
@@ -54,10 +59,7 @@ export default function About() {
     wideViewportQuery.addEventListener("change", syncParticlesAvailability)
     reducedMotionQuery.addEventListener("change", syncParticlesAvailability)
     return () => {
-      wideViewportQuery.removeEventListener(
-        "change",
-        syncParticlesAvailability
-      )
+      wideViewportQuery.removeEventListener("change", syncParticlesAvailability)
       reducedMotionQuery.removeEventListener(
         "change",
         syncParticlesAvailability
@@ -98,7 +100,7 @@ export default function About() {
             <strong>85%</strong> and improving build pipeline speed{" "}
             <strong>15×</strong>.
           </p>
-          <div className="mb-8 flex flex-wrap items-center gap-4">
+          <div className="mb-8 flex flex-wrap items-center gap-4 print:hidden">
             {/* Native anchor so the prerendered CTA carries a real href
                 and stays focusable without JS. */}
             <a href="#projects" className={PRIMARY_CTA_CLASS_NAME}>
@@ -115,10 +117,10 @@ export default function About() {
           </div>
           <p className="mb-6 text-base">
             <a
-              href="mailto:contact@tylermanion.xyz"
+              href={`mailto:${CONTACT_EMAIL}`}
               className={TEXT_LINK_CLASS_NAME}
             >
-              contact@tylermanion.xyz
+              {CONTACT_EMAIL}
             </a>
             <span aria-hidden="true">&nbsp;·&nbsp;</span>
             <a href="tel:402-612-3862" className={TEXT_LINK_CLASS_NAME}>

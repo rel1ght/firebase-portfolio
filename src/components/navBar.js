@@ -1,8 +1,7 @@
 import React, { useEffect, useRef, useState } from "react"
 import { StaticImage } from "gatsby-plugin-image"
 import { FaLinkedinIn, FaGithub, FaFileAlt } from "react-icons/fa"
-
-const RESUME_HREF = "/img/Tyler Manion Resume.pdf"
+import { GITHUB_URL, LINKEDIN_URL, RESUME_HREF } from "../config/siteLinks"
 const FOCUS_CLASS_NAME =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
 const NAV_LINK_CLASS_NAME =
@@ -11,13 +10,13 @@ const NAV_LINK_CLASS_NAME =
 const SOCIAL_LINKS = [
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/tylermanion/",
+    href: LINKEDIN_URL,
     Icon: FaLinkedinIn,
     ariaLabel: "LinkedIn (opens in new tab)",
   },
   {
     label: "GitHub",
-    href: "https://github.com/rel1ght",
+    href: GITHUB_URL,
     Icon: FaGithub,
     ariaLabel: "GitHub (opens in new tab)",
   },
@@ -105,10 +104,10 @@ export default function Navbar({ siteSections }) {
         aria-hidden="true"
         data-testid="scroll-progress-bar"
         ref={scrollProgressRef}
-        className="fixed top-0 left-0 z-[60] h-1 w-full origin-left scale-x-0 bg-accent"
+        className="fixed top-0 left-0 z-[60] h-1 w-full origin-left scale-x-0 bg-accent print:hidden"
       />
       <nav
-        className="fixed top-0 right-0 left-0 z-50 flex w-full flex-wrap items-center justify-between gap-y-2 bg-nav px-3 py-2 lg:h-screen lg:w-[17rem] lg:flex-col lg:justify-start lg:gap-0 lg:px-2 lg:py-8 lg:text-center"
+        className="fixed top-0 right-0 left-0 z-50 flex w-full flex-wrap items-center justify-between gap-y-2 bg-nav px-3 py-2 print:hidden lg:h-screen lg:w-[17rem] lg:flex-col lg:justify-start lg:gap-0 lg:px-2 lg:py-8 lg:text-center"
         id="sideNav"
       >
         <a

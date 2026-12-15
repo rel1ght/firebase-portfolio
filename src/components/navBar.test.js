@@ -8,7 +8,11 @@ jest.mock("gatsby-plugin-image", () => {
   const React = require("react")
   return {
     StaticImage: (props) => (
-      <img alt={props.alt || "avatar"} data-testid="static-image" src="stub.jpg" />
+      <img
+        alt={props.alt || "avatar"}
+        data-testid="static-image"
+        src="stub.jpg"
+      />
     ),
   }
 })
@@ -58,9 +62,7 @@ describe("Navbar", () => {
 
     expect(menuContent.className).toContain("hidden")
 
-    await user.click(
-      screen.getByRole("button", { name: /toggle navigation/i })
-    )
+    await user.click(screen.getByRole("button", { name: /toggle navigation/i }))
     expect(menuContent.className).not.toContain("hidden")
 
     await user.click(screen.getByRole("link", { name: "Experience" }))
@@ -73,16 +75,17 @@ describe("Navbar", () => {
     expect(
       screen.getByText(/Available for new opportunities/i)
     ).toBeInTheDocument()
-    expect(
-      screen.getByRole("link", { name: /LinkedIn/i })
-    ).toHaveAttribute("href", "https://www.linkedin.com/in/tylermanion/")
+    expect(screen.getByRole("link", { name: /LinkedIn/i })).toHaveAttribute(
+      "href",
+      "https://www.linkedin.com/in/tylermanion/"
+    )
     expect(screen.getByRole("link", { name: /GitHub/i })).toHaveAttribute(
       "href",
       "https://github.com/rel1ght"
     )
     expect(screen.getByRole("link", { name: /Résumé PDF/i })).toHaveAttribute(
       "href",
-      "/img/Tyler Manion Resume.pdf"
+      "/img/tyler-manion-resume.pdf"
     )
 
     const progressBar = screen.getByTestId("scroll-progress-bar")

@@ -68,4 +68,61 @@ describe("SiteHead", () => {
       "Working prototype published at deepict.xyz"
     )
   })
+
+  test("renders the 1200x630 OG card for social images", () => {
+    const { container } = render(<SiteHead />)
+
+    const ogImage = inHeadOrBody(container, 'meta[property="og:image"]')
+    expect(ogImage?.getAttribute("content")).toBe(
+      "https://tylermanion.xyz/img/og-card.jpg"
+    )
+    expect(
+      inHeadOrBody(container, 'meta[property="og:image:width"]')?.getAttribute(
+        "content"
+      )
+    ).toBe("1200")
+    expect(
+      inHeadOrBody(container, 'meta[property="og:image:height"]')?.getAttribute(
+        "content"
+      )
+    ).toBe("630")
+    expect(
+      inHeadOrBody(container, 'meta[property="og:image:alt"]')?.getAttribute(
+        "content"
+      )
+    ).toContain("Tyler Manion")
+
+    const twitterImage = inHeadOrBody(container, 'meta[name="twitter:image"]')
+    expect(twitterImage?.getAttribute("content")).toBe(
+      "https://tylermanion.xyz/img/og-card.jpg"
+    )
+  })
+
+  test("renders valid Person JSON-LD structured data", () => {
+    const { container } = render(<SiteHead />)
+
+    const script = container.querySelector('script[type="application/ld+json"]')
+    expect(script).toBeTruthy()
+
+    const structuredData = JSON.parse(script.textContent)
+    expect(structuredData["@context"]).toBe("https://schema.org")
+    expect(structuredData["@type"]).toBe("Person")
+    expect(structuredData.name).toBe("Tyler Manion")
+    expect(structuredData.url).toBe("https://tylermanion.xyz/")
+    expect(structuredData.jobTitle).toBe("UX Designer & Frontend Developer")
+    expect(structuredData.email).toBe("contact@tylermanion.xyz")
+    expect(structuredData.sameAs).toEqual(
+      expect.arrayContaining([
+        "https://www.linkedin.com/in/tylermanion/",
+        "https://github.com/rel1ght",
+      ])
+    )
+    expect(structuredData.worksFor).toEqual({
+      "@type": "Organization",
+      name: "biBerk",
+    })
+    expect(structuredData.knowsAbout).toEqual(
+      expect.arrayContaining(["React", "Figma", "Design systems"])
+    )
+  })
 })

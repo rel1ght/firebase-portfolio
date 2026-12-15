@@ -74,7 +74,7 @@ describe("About", () => {
 
     expect(
       screen.getByRole("link", { name: /Download résumé/i })
-    ).toHaveAttribute("href", "/img/Tyler Manion Resume.pdf")
+    ).toHaveAttribute("href", "/img/tyler-manion-resume.pdf")
   })
 
   test("keeps email visible ahead of phone, plus social links and labels", () => {
@@ -89,9 +89,9 @@ describe("About", () => {
       "tel:402-612-3862"
     )
 
-    expect(container.textContent.indexOf("contact@tylermanion.xyz")).toBeLessThan(
-      container.textContent.indexOf("(402) 612-3862")
-    )
+    expect(
+      container.textContent.indexOf("contact@tylermanion.xyz")
+    ).toBeLessThan(container.textContent.indexOf("(402) 612-3862"))
 
     expect(screen.getByText("LinkedIn")).toBeInTheDocument()
     expect(screen.getByRole("link", { name: /LinkedIn/i })).toHaveAttribute(
@@ -104,8 +104,9 @@ describe("About", () => {
       "https://github.com/rel1ght"
     )
     expect(screen.getByText("Résumé")).toBeInTheDocument()
-    expect(
-      screen.getByRole("link", { name: /Résumé PDF/i })
-    ).toHaveAttribute("href", "/img/Tyler Manion Resume.pdf")
+    expect(screen.getByRole("link", { name: /Résumé PDF/i })).toHaveAttribute(
+      "href",
+      "/img/tyler-manion-resume.pdf"
+    )
   })
 })

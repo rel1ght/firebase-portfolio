@@ -3,6 +3,7 @@ import React from "react"
 import "react-tooltip/dist/react-tooltip.css"
 // Components
 import Navbar from "../components/navBar"
+import Footer from "../components/footer"
 import ProofStrip from "../components/proofStrip"
 import { SiteHead } from "../components/siteHead"
 
@@ -30,6 +31,7 @@ export default function Index() {
             )}
           </div>
         ))}
+        <Footer />
       </div>
     </>
   )

@@ -1,5 +1,42 @@
 import React from "react"
 import Fonts from "./fonts"
+import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL } from "../config/siteLinks"
+
+const SITE_URL = "https://tylermanion.xyz/"
+const OG_IMAGE_URL = "https://tylermanion.xyz/img/og-card.jpg"
+const OG_IMAGE_WIDTH = "1200"
+const OG_IMAGE_HEIGHT = "630"
+const OG_IMAGE_ALT = "Tyler Manion — UX Designer & Frontend Developer"
+
+// Structured data mirrors the identity already visible in the hero and
+// experience sections (role, current employer, profile links) so search
+// engines read the same facts instead of scraping fragments; knowsAbout
+// stays limited to skills the skills section actually lists.
+const PERSON_STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Tyler Manion",
+  url: SITE_URL,
+  image: OG_IMAGE_URL,
+  email: CONTACT_EMAIL,
+  jobTitle: "UX Designer & Frontend Developer",
+  worksFor: {
+    "@type": "Organization",
+    name: "biBerk",
+  },
+  sameAs: [LINKEDIN_URL, GITHUB_URL],
+  knowsAbout: [
+    "UX design",
+    "Design systems",
+    "Frontend development",
+    "React",
+    "JavaScript",
+    "Figma",
+    "Wireframing",
+    "User testing",
+    "Responsive design",
+  ],
+}
 
 /**
  * Shared document head markup for Gatsby's built-in Head API.
@@ -12,8 +49,7 @@ export function SiteHead({ title, description } = {}) {
   const socialTitle = title
     ? `${title} | Tyler Manion's Portfolio Site`
     : "Tyler Manion's Portfolio Site"
-  const pageDescription =
-    description || "It's like a resume, but nerdier!"
+  const pageDescription = description || "It's like a resume, but nerdier!"
 
   return (
     <>
@@ -21,24 +57,25 @@ export function SiteHead({ title, description } = {}) {
       <meta name="description" content={pageDescription} />
 
       <meta property="og:type" content="website" />
-      <meta property="og:url" content="https://tylermanion.xyz/" />
+      <meta property="og:url" content={SITE_URL} />
       <meta property="og:title" content={socialTitle} />
       <meta property="og:description" content={pageDescription} />
-      <meta
-        property="og:image"
-        content="https://tylermanion.xyz/img/faviconv1.png"
-      />
+      <meta property="og:image" content={OG_IMAGE_URL} />
+      <meta property="og:image:width" content={OG_IMAGE_WIDTH} />
+      <meta property="og:image:height" content={OG_IMAGE_HEIGHT} />
+      <meta property="og:image:alt" content={OG_IMAGE_ALT} />
 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:url" content="tylermanion.xyz" />
       <meta name="twitter:title" content={socialTitle} />
       <meta name="twitter:description" content={pageDescription} />
-      <meta
-        name="twitter:image"
-        content="https://tylermanion.xyz/img/faviconv1.png"
-      />
+      <meta name="twitter:image" content={OG_IMAGE_URL} />
       <meta name="author" content="Tyler Manion" />
       <link rel="icon" href="/favicon.ico" />
+
+      <script type="application/ld+json">
+        {JSON.stringify(PERSON_STRUCTURED_DATA)}
+      </script>
 
       <Fonts />
     </>
