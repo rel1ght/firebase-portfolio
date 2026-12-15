@@ -123,19 +123,30 @@ export const skillDict = {
     category: categories.design,
     tags: [tags.technique],
   },
+  // evidence links are optional and only added where a project stack field
+  // in src/config/projects.js or case-study text verifies the usage, so each
+  // href points at a real case study or section that proves the claim.
   figma: {
     icon: <CgFigma />,
     title: "Figma",
-    description: "",
+    description: "Figma-to-code token system and handoff workflows at biBerk.",
     category: categories.design,
     tags: [tags.tool],
+    evidence: [{ label: "Experience", href: "/#experience" }],
   },
   gatsby: {
     icon: <GrGatsbyjs />,
     title: "Gatsby.js",
-    description: "",
+    description:
+      "Frontend for Mountain Sky Goldens, with Contentful as the database.",
     category: categories.development,
     tags: [tags.tool],
+    evidence: [
+      {
+        label: "Mountain Sky Goldens",
+        href: "/projects/mountain-sky-goldens/",
+      },
+    ],
   },
   git: {
     icon: <FaGitAlt />,
@@ -147,9 +158,15 @@ export const skillDict = {
   graphQL: {
     icon: <GrGraphQl />,
     title: "GraphQL",
-    description: "",
+    description: "Connected the Mountain Sky Goldens frontend to Contentful.",
     category: categories.development,
     tags: [tags.tool],
+    evidence: [
+      {
+        label: "Mountain Sky Goldens",
+        href: "/projects/mountain-sky-goldens/",
+      },
+    ],
   },
   html: {
     icon: <FaHtml5 />,
@@ -210,9 +227,10 @@ export const skillDict = {
   mui: {
     icon: <SiMui />,
     title: "Material UI",
-    description: "",
+    description: "Component library for the LEADS frontend.",
     category: categories.development,
     tags: [tags.tool],
+    evidence: [{ label: "LEADS", href: "/projects/leads/" }],
   },
   npm: {
     icon: <FaNpm />,
@@ -224,9 +242,12 @@ export const skillDict = {
   nextJS: {
     icon: <SiNextdotjs />,
     title: "NEXT.js",
-    description: "",
+    description: "Set up authentication for the Omaha SAKI Dashboard.",
     category: categories.development,
     tags: [tags.tool],
+    evidence: [
+      { label: "Omaha SAKI Dashboard", href: "/projects/saki-dashboard/" },
+    ],
   },
   nodeJS: {
     icon: <FaNodeJs />,
@@ -259,9 +280,13 @@ export const skillDict = {
   react: {
     icon: <FaReact />,
     title: "React",
-    description: "",
+    description: "Built the LEADS frontend and the Deepict prototype.",
     category: categories.development,
     tags: [tags.tool],
+    evidence: [
+      { label: "LEADS", href: "/projects/leads/" },
+      { label: "Deepict", href: "/projects/deepict/" },
+    ],
   },
   redux: {
     icon: <SiRedux />,
@@ -308,9 +333,10 @@ export const skillDict = {
   xd: {
     icon: <TbBrandAdobeXd />,
     title: "XD",
-    description: "",
+    description: "Homepage mockup for Your Omaha.",
     category: categories.design,
     tags: [tags.tool],
+    evidence: [{ label: "Your Omaha", href: "/projects/your-omaha/" }],
   },
   // perl
   perl: {
@@ -332,25 +358,28 @@ export const skillDict = {
   travisCI: {
     icon: <DiTravis />,
     title: "TravisCI",
-    description: "",
+    description: "Testing and deployment for Deepict.",
     category: categories.development,
     tags: [tags.tool, tags.aquainted],
+    evidence: [{ label: "Deepict", href: "/projects/deepict/" }],
   },
   // Firebase
   firebase: {
     icon: <SiFirebase />,
     title: "Firebase",
-    description: "",
+    description: "Hosting and backend for the Deepict prototype.",
     category: categories.development,
     tags: [tags.tool, tags.aquainted],
+    evidence: [{ label: "Deepict", href: "/projects/deepict/" }],
   },
   // Ionic
   ionic: {
     icon: <SiIonic />,
     title: "Ionic",
-    description: "",
+    description: "Packaged the Deepict prototype as a progressive web app.",
     category: categories.development,
     tags: [tags.tool, tags.aquainted],
+    evidence: [{ label: "Deepict", href: "/projects/deepict/" }],
   },
   // React-native
   reactNative: {

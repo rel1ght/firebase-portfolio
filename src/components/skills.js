@@ -49,29 +49,132 @@ const STRIPED_CLASS_NAME =
 const HOVER_SHADOW_CLASS_NAME =
   "transition hover:-translate-y-0.5 hover:[box-shadow:0_0.2rem_0.8rem_rgba(0,0,0,0.4),inset_0.5rem_0.5rem_0.8rem_-0.4rem_rgba(255,239,169,0.2)] active:translate-y-0.5"
 
+// The empty-state reset reuses these so recovering from no matches returns
+// to the exact first-render view instead of a second, hand-kept default set.
+function getInitialEnabledCategories() {
+  return Object.keys(categories).reduce((prevObj, categoryKey) => {
+    return {
+      ...prevObj,
+      [categoryKey]:
+        categories[categoryKey] === categories.personal ? false : true,
+    }
+  }, {})
+}
+
+function getInitialEnabledTags() {
+  return Object.keys(tags).reduce((prevObj, tagKey) => {
+    return {
+      ...prevObj,
+      [tagKey]: tags[tagKey] === tags.aquainted ? false : true,
+    }
+  }, {})
+}
+
+function getFilteredTagKeys(enabledTags) {
+  return Object.keys(enabledTags).filter((tagKey) => enabledTags[tagKey])
+}
+
+// Search covers every user-facing label on a skill, so a word only present
+// in a description or a tag still finds it; the query arrives normalized
+// (trimmed, lowercased) so callers normalize once per keystroke.
+function skillMatchesSearchQuery(skill, normalizedQuery) {
+  if (!normalizedQuery) {
+    return true
+  }
+  const tagLabels = skill.tags.map((tagKey) => tags[tagKey] || tagKey)
+  const searchableText = [
+    skill.title,
+    skill.description || "",
+    skill.category,
+    ...tagLabels,
+  ]
+    .join(" ")
+    .toLowerCase()
+  return searchableText.includes(normalizedQuery)
+}
+
+// One predicate shared by the section rendering and the result count so the
+// count can never drift from what is actually on screen.
+function getSkillKeysForCategory(category, filteredTagKeys, normalizedQuery) {
+  return Object.keys(skillDict)
+    .filter(
+      (skillKey) =>
+        skillDict[skillKey].category === category &&
+        // only include skills that have every matching enabled tag.
+        // e.g. if a skill has the tool and aquainted tags, and the enabled tags are knowledge and tool,
+        // don't show it, but do show a skill that only has the knowledge tag,
+        // only has the tool tag, or has both the knowledge and tool tags
+        !skillDict[skillKey].tags.filter(
+          (tagName) => !filteredTagKeys.includes(tagName)
+        ).length &&
+        skillMatchesSearchQuery(skillDict[skillKey], normalizedQuery)
+    )
+    .sort((skillKey1, skillKey2) => {
+      if (
+        skillDict[skillKey1].title.toLowerCase() <
+        skillDict[skillKey2].title.toLowerCase()
+      ) {
+        return -1
+      }
+      if (
+        skillDict[skillKey1].title.toLowerCase() >
+        skillDict[skillKey2].title.toLowerCase()
+      ) {
+        return 1
+      } else {
+        return 0
+      }
+    })
+}
+
 export default function Skills() {
   const [enabledCategories, setEnabledCategories] = useState(
-    Object.keys(categories).reduce((prevObj, categoryKey) => {
-      return {
-        ...prevObj,
-        [categoryKey]:
-          categories[categoryKey] === categories.personal ? false : true,
-      }
-    }, {})
+    getInitialEnabledCategories
   )
 
-  const [enabledTags, setEnabledTags] = useState(
-    Object.keys(tags).reduce((prevObj, tagKey) => {
-      return {
-        ...prevObj,
-        [tagKey]: tags[tagKey] === tags.aquainted ? false : true,
-      }
-    }, {})
+  const [enabledTags, setEnabledTags] = useState(getInitialEnabledTags)
+
+  const [searchQuery, setSearchQuery] = useState("")
+
+  const normalizedQuery = searchQuery.trim().toLowerCase()
+
+  const filteredTagKeys = useMemo(
+    () => getFilteredTagKeys(enabledTags),
+    [enabledTags]
   )
 
-  const filteredEnabledCategoryKeys = Object.keys(enabledCategories).filter(
-    (enabledCategoryKey) => enabledCategories[enabledCategoryKey]
+  // Counts come from the same predicate CategorySection renders with, so a
+  // category whose matches drop to zero can leave the tree entirely (heading
+  // included) through the AnimatePresence exit below instead of lingering
+  // as an empty heading while other categories still have matches.
+  const visibleSkillCountsByCategory = useMemo(() => {
+    const countsByCategory = {}
+    Object.keys(enabledCategories)
+      .filter((categoryKey) => enabledCategories[categoryKey])
+      .forEach((categoryKey) => {
+        countsByCategory[categoryKey] = getSkillKeysForCategory(
+          categoryKey,
+          filteredTagKeys,
+          normalizedQuery
+        ).length
+      })
+    return countsByCategory
+  }, [enabledCategories, filteredTagKeys, normalizedQuery])
+
+  const visibleCategoryKeys = Object.keys(visibleSkillCountsByCategory).filter(
+    (categoryKey) => visibleSkillCountsByCategory[categoryKey] > 0
   )
+
+  const visibleSkillCount = Object.values(visibleSkillCountsByCategory).reduce(
+    (totalCount, categoryCount) => totalCount + categoryCount,
+    0
+  )
+
+  function handleClearSearchAndFilters() {
+    setSearchQuery("")
+    setEnabledCategories(getInitialEnabledCategories())
+    setEnabledTags(getInitialEnabledTags())
+  }
 
   return (
     <>
@@ -83,30 +186,49 @@ export default function Skills() {
             setEnabledTags={setEnabledTags}
             enabledCategories={enabledCategories}
             setEnabledCategories={setEnabledCategories}
+            searchQuery={searchQuery}
+            setSearchQuery={setSearchQuery}
+            visibleSkillCount={visibleSkillCount}
           />
-          <AnimatePresence>
-            {filteredEnabledCategoryKeys.map((enabledCategoryKey) => (
-              <motion.div
-                key={`${enabledCategoryKey}_motion_height`}
-                initial={{ height: 0 }}
-                animate={{ height: "auto" }}
-                exit={{ height: 0, transition: { delay: 0.2 } }}
+          {visibleSkillCount === 0 ? (
+            <div className="pt-5">
+              <p className="text-text-muted">
+                No skills match your search and filters.
+              </p>
+              <button
+                type="button"
+                onClick={handleClearSearchAndFilters}
+                className={`relative mt-3 rounded-full border border-info bg-transparent px-3 py-1 text-xs uppercase text-info ${HOVER_SHADOW_CLASS_NAME}`}
               >
+                Clear search &amp; filters
+              </button>
+            </div>
+          ) : (
+            <AnimatePresence>
+              {visibleCategoryKeys.map((visibleCategoryKey) => (
                 <motion.div
-                  key={`${enabledCategoryKey}_motion_opacity`}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1, transition: { delay: 0.2 } }}
-                  exit={{ opacity: 0 }}
+                  key={`${visibleCategoryKey}_motion_height`}
+                  initial={{ height: 0 }}
+                  animate={{ height: "auto" }}
+                  exit={{ height: 0, transition: { delay: 0.2 } }}
                 >
-                  <CategorySection
-                    category={enabledCategoryKey}
-                    key={enabledCategoryKey}
-                    enabledTags={enabledTags}
-                  />
+                  <motion.div
+                    key={`${visibleCategoryKey}_motion_opacity`}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1, transition: { delay: 0.2 } }}
+                    exit={{ opacity: 0 }}
+                  >
+                    <CategorySection
+                      category={visibleCategoryKey}
+                      key={visibleCategoryKey}
+                      enabledTags={enabledTags}
+                      normalizedQuery={normalizedQuery}
+                    />
+                  </motion.div>
                 </motion.div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
+              ))}
+            </AnimatePresence>
+          )}
         </div>
       </section>
     </>
@@ -118,10 +240,54 @@ function FilterBar({
   setEnabledTags,
   enabledCategories,
   setEnabledCategories,
+  searchQuery,
+  setSearchQuery,
+  visibleSkillCount,
 }) {
+  function handleSearchKeyDown(event) {
+    // Escape is the expected way out of a text filter; clearing here keeps
+    // focus in the field instead of also triggering any page-level handler.
+    if (event.key === "Escape") {
+      setSearchQuery("")
+    }
+  }
+
   return (
     <div className="w-full">
       <div className="flex flex-wrap">
+        <div className="w-full pt-1 lg:w-auto">
+          <h5>Search</h5>
+          <div className="relative w-60 max-w-full">
+            <label htmlFor="skill-search" className="sr-only">
+              Search skills
+            </label>
+            {/* The native search cancel button would duplicate our own ×. */}
+            <input
+              id="skill-search"
+              type="search"
+              placeholder="Search skills…"
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+              onKeyDown={handleSearchKeyDown}
+              className="w-full rounded-full border border-white/10 bg-surface py-2 pl-3 pr-8 text-sm text-text placeholder:text-text-muted focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+            />
+            {searchQuery ? (
+              <button
+                type="button"
+                aria-label="Clear search"
+                onClick={() => setSearchQuery("")}
+                className="absolute right-2 top-1/2 -translate-y-1/2 px-1 text-text-muted hover:text-text"
+              >
+                ×
+              </button>
+            ) : null}
+          </div>
+          <p aria-live="polite" className="pt-1 text-xs text-text-muted">
+            {`${visibleSkillCount} ${
+              visibleSkillCount === 1 ? "skill" : "skills"
+            }`}
+          </p>
+        </div>
         <div className="w-full pt-1 lg:w-auto">
           <h5>Categories</h5>
           <div className="-ml-1">
@@ -210,42 +376,15 @@ function FilterButton({ itemKey, setItem, text, items, color = "light" }) {
   )
 }
 
-function CategorySection({ category, enabledTags }) {
+function CategorySection({ category, enabledTags, normalizedQuery }) {
   const filteredTags = useMemo(
-    () => Object.keys(enabledTags).filter((tagKey) => enabledTags[tagKey]),
+    () => getFilteredTagKeys(enabledTags),
     [enabledTags]
   )
-  const filteredCategorySkillKeys = useMemo(() => {
-    const filtereSortedTest = Object.keys(skillDict)
-      .filter(
-        (skillKey) =>
-          skillDict[skillKey].category === category &&
-          // only include skills that have every matching enabled tag.
-          // e.g. if a skill has the tool and aquainted tags, and the enabled tags are knowledge and tool,
-          // don't show it, but do show a skill that only has the knowledge tag,
-          // only has the tool tag, or has both the knowledge and tool tags
-          !skillDict[skillKey].tags.filter(
-            (tagName) => !filteredTags.includes(tagName)
-          ).length
-      )
-      .sort((skillKey1, skillKey2) => {
-        if (
-          skillDict[skillKey1].title.toLowerCase() <
-          skillDict[skillKey2].title.toLowerCase()
-        ) {
-          return -1
-        }
-        if (
-          skillDict[skillKey1].title.toLowerCase() >
-          skillDict[skillKey2].title.toLowerCase()
-        ) {
-          return 1
-        } else {
-          return 0
-        }
-      })
-    return filtereSortedTest
-  }, [category, filteredTags])
+  const filteredCategorySkillKeys = useMemo(
+    () => getSkillKeysForCategory(category, filteredTags, normalizedQuery),
+    [category, filteredTags, normalizedQuery]
+  )
 
   return (
     <div className="w-full pt-5">
@@ -290,6 +429,8 @@ function Skill({ skillKey }) {
   const bgColor = TAG_BG_CLASS[tagColors[firstTag]]
   const textColor = TAG_TEXT_CLASS[tagColors[firstTag]]
   const striped = skill.tags.includes(tags.aquainted)
+  const evidenceLinks = skill.evidence || []
+  const hasEvidenceLinks = evidenceLinks.length > 0
   const [tooltipIsOpen, setTooltipIsOpen] = useState(false)
   const [isClickFocused, setIsClickFocused] = useState(false)
   function handleHoverIn() {
@@ -318,15 +459,48 @@ function Skill({ skillKey }) {
       setTooltipIsOpen(false)
     }
   }
+  // The tooltip renders outside the pill, so the click-away listener would
+  // otherwise close it on the way to a link click (focusin fires before
+  // click). Stopping propagation leaves the default navigation untouched.
+  function handleEvidenceLinkEvent(event) {
+    event.stopPropagation()
+  }
   return (
     <>
+      {/* clickable opts out of react-tooltip's pointer-events:none while
+          shown; without it the evidence links inside cannot be clicked.
+          Only skills with links need it, so text-only tooltips stay
+          click-through as before. */}
       <Tooltip
         positionStrategy="fixed"
         anchorSelect={`#${skillKey}`}
         isOpen={tooltipIsOpen}
+        clickable={hasEvidenceLinks}
         style={TOOLTIP_STYLE}
       >
-        {skill.description}
+        <div>
+          {skill.description ? <p>{skill.description}</p> : null}
+          {hasEvidenceLinks ? (
+            <p>
+              {"Used in: "}
+              {evidenceLinks.map((evidenceLink, evidenceIndex) => (
+                <span key={evidenceLink.href}>
+                  {evidenceIndex > 0 ? ", " : null}
+                  <a
+                    href={evidenceLink.href}
+                    className="text-info underline"
+                    onClick={handleEvidenceLinkEvent}
+                    onMouseDown={handleEvidenceLinkEvent}
+                    onFocus={handleEvidenceLinkEvent}
+                    onTouchEnd={handleEvidenceLinkEvent}
+                  >
+                    {evidenceLink.label}
+                  </a>
+                </span>
+              ))}
+            </p>
+          ) : null}
+        </div>
       </Tooltip>
       <ClickAwayListener onClickAway={handleClose}>
         <div
