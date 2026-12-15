@@ -2,6 +2,7 @@ import React from "react"
 import { Link } from "gatsby"
 import { PROJECTS } from "../../config/projects"
 import SectionHeading from "../sectionHeading"
+import ProjectImage from "./projectImage"
 
 export default function Projects() {
   return (
@@ -18,10 +19,12 @@ export default function Projects() {
                 to={`/projects/${project.slug}/`}
                 className="group block w-full max-w-56 rounded text-center transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
               >
-                <img
+                <ProjectImage
+                  slug={project.slug}
                   alt={project.imageAlt}
-                  src={project.imageSrc}
-                  className="mb-2 box-content max-h-full w-auto max-w-full cursor-pointer rounded border-2 border-transparent brightness-[80%] grayscale-[50%] shadow-[0_5px_5px_1px_black] transition group-hover:brightness-100 group-hover:grayscale-0 hover:brightness-100 hover:grayscale-0 active:translate-y-0.5"
+                  variant="card"
+                  className="mb-2 block w-full"
+                  imgClassName="cursor-pointer rounded border-2 border-transparent brightness-[80%] grayscale-[50%] shadow-[0_5px_5px_1px_black] transition group-hover:brightness-100 group-hover:grayscale-0 hover:brightness-100 hover:grayscale-0 active:translate-y-0.5"
                 />
                 <h3 className="text-info group-hover:text-accent">
                   {project.title}

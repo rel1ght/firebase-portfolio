@@ -10,6 +10,15 @@ jest.mock("gatsby", () => {
   }
 })
 
+jest.mock("gatsby-plugin-image", () => {
+  const React = require("react")
+  return {
+    StaticImage: (props) => (
+      <img alt={props.alt} src={props.src} loading={props.loading} />
+    ),
+  }
+})
+
 jest.mock("../components/projects/projectContent", () => {
   const React = require("react")
   const stub = (label) =>
@@ -29,16 +38,16 @@ jest.mock("../components/projects/projectContent", () => {
 })
 
 function findInHeadOrContainer(container, selector) {
-  return document.head.querySelector(selector) || container.querySelector(selector)
+  return (
+    document.head.querySelector(selector) || container.querySelector(selector)
+  )
 }
 
 describe("ProjectCaseStudy template", () => {
   test("renders title, tagline, role/stack/outcome strip, body, and prev/next/back links", () => {
     render(<ProjectCaseStudy pageContext={{ slug: "deepict" }} />)
 
-    expect(
-      screen.getByRole("heading", { name: "Deepict" })
-    ).toBeInTheDocument()
+    expect(screen.getByRole("heading", { name: "Deepict" })).toBeInTheDocument()
     expect(
       screen.getByText("A way to find new meaning in familiar photos")
     ).toBeInTheDocument()
@@ -47,12 +56,19 @@ describe("ProjectCaseStudy template", () => {
       screen.getByText("Concept, business plan, and prototype development")
     ).toBeInTheDocument()
     expect(screen.getByText("Stack")).toBeInTheDocument()
-    expect(screen.getByText(/React, Ionic, Firebase, TravisCI/)).toBeInTheDocument()
+    expect(
+      screen.getByText(/React, Ionic, Firebase, TravisCI/)
+    ).toBeInTheDocument()
     expect(screen.getByText("Outcome")).toBeInTheDocument()
     expect(
       screen.getByText("Working prototype published at deepict.xyz")
     ).toBeInTheDocument()
     expect(screen.getByAltText("Deepict project preview")).toBeInTheDocument()
+    // Hero image is above the fold on its page, unlike card thumbnails.
+    expect(screen.getByAltText("Deepict project preview")).toHaveAttribute(
+      "loading",
+      "eager"
+    )
     expect(screen.getByText("Deepict case study body")).toBeInTheDocument()
 
     expect(
@@ -69,7 +85,9 @@ describe("ProjectCaseStudy template", () => {
   test("first project has no previous link and absent fields are omitted from the strip", () => {
     render(<ProjectCaseStudy pageContext={{ slug: "leads" }} />)
 
-    expect(screen.queryByRole("link", { name: /Previous:/i })).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole("link", { name: /Previous:/i })
+    ).not.toBeInTheDocument()
     expect(
       screen.getByRole("link", { name: /Next: Omaha SAKI Dashboard/i })
     ).toHaveAttribute("href", "/projects/saki-dashboard/")
@@ -82,7 +100,9 @@ describe("ProjectCaseStudy template", () => {
     expect(screen.getByText("Role")).toBeInTheDocument()
     expect(screen.getByText("UX/UI design case study")).toBeInTheDocument()
     expect(
-      screen.getByText("Full design process documented in the Fence Case Study report")
+      screen.getByText(
+        "Full design process documented in the Fence Case Study report"
+      )
     ).toBeInTheDocument()
     expect(screen.getByText("Fence case study body")).toBeInTheDocument()
   })

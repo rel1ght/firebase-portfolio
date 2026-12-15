@@ -1,6 +1,5 @@
 import React from "react"
-import AwesomeSlider from "react-awesome-slider"
-import "react-awesome-slider/dist/styles.css"
+import ImageCarousel from "../../imageCarousel"
 import { FaExternalLinkAlt } from "react-icons/fa"
 
 function msgContent() {
@@ -26,16 +25,20 @@ function msgContent() {
               </a>
             </h4>
           </div>
-          <div className="[&_.awssld__content>img]:object-contain [&_.awssld__content]:bg-transparent mx-auto mb-2 w-full max-w-4xl px-4">
-            <AwesomeSlider className="mb-5">
-              <div data-src="/img/msghomepage.jpg" />
-              <div data-src="/img/msg-gallery.gif" />
-              <div data-src="/img/msg-quotes.jpg" />
-              <div data-src="/img/msginstagram.jpg" />
-              <div data-src="/img/msgadopt.jpg" />
-              <div data-src="/img/msgpayment.jpg" />
-              <div data-src="/img/msgcolorlogo.jpg" />
-            </AwesomeSlider>
+          <div className="mx-auto mb-2 w-full max-w-4xl px-4">
+            <ImageCarousel
+              label="Mountain Sky Goldens screenshots"
+              className="mb-5"
+              images={[
+                "/img/msghomepage.jpg",
+                "/img/msg-gallery.gif",
+                "/img/msg-quotes.jpg",
+                "/img/msginstagram.jpg",
+                "/img/msgadopt.jpg",
+                "/img/msgpayment.jpg",
+                "/img/msgcolorlogo.jpg",
+              ]}
+            />
           </div>
         </div>
         <div className="mx-auto mt-2 max-w-7xl px-4">
@@ -75,6 +78,7 @@ function msgContent() {
                   className="-mt-2 max-h-full w-auto max-w-full rounded"
                   src="/img/msg-contentful-website-contentful.png"
                   alt=""
+                  loading="lazy"
                 />
               </div>
               <div className="mb-2 w-full md:w-1/2 lg:w-2/3">
@@ -83,6 +87,7 @@ function msgContent() {
                   className="-mt-2 max-h-full w-auto max-w-full rounded"
                   src="/img/msg-contentful-website-site.png"
                   alt=""
+                  loading="lazy"
                 />
               </div>
             </div>

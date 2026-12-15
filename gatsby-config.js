@@ -10,7 +10,9 @@ module.exports = {
     `gatsby-plugin-image`,
     {
       resolve: `gatsby-plugin-sharp`,
-      options: { defaults: { formats: ["jpg"] } },
+      // "auto" lets the browser pick modern formats (webp/avif)
+      // instead of always serving the original jpg/png bytes.
+      options: { defaults: { formats: ["auto", "webp", "jpg"] } },
     },
     `gatsby-transformer-sharp`,
     {
@@ -20,6 +22,16 @@ module.exports = {
         name: `static`,
         // Path to the directory
         path: `${__dirname}/static/`,
+      },
+    },
+    {
+      resolve: `gatsby-source-filesystem`,
+      options: {
+        // Images imported by components (e.g. StaticImage in
+        // src/components/projects/projectImage.js) must live under a
+        // sourced directory for the sharp pipeline to process them.
+        name: `assets`,
+        path: `${__dirname}/src/assets/`,
       },
     },
   ],

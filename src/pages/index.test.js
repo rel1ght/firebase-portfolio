@@ -1,9 +1,6 @@
 import React from "react"
-import { render, screen, waitFor } from "../test-utils"
+import { render, screen } from "../test-utils"
 import Index from "./index"
-
-jest.mock("../config/firebaseSetup", () => jest.fn())
-jest.mock("../config/logrocketSetup", () => jest.fn())
 
 jest.mock("../config/siteSections", () => {
   const React = require("react")
@@ -27,7 +24,11 @@ jest.mock("gatsby-plugin-image", () => {
   const React = require("react")
   return {
     StaticImage: (props) => (
-      <img alt={props.alt || "avatar"} data-testid="static-image" src="stub.jpg" />
+      <img
+        alt={props.alt || "avatar"}
+        data-testid="static-image"
+        src="stub.jpg"
+      />
     ),
   }
 })
@@ -55,10 +56,7 @@ jest.mock("react-scroll", () => {
 })
 
 describe("Index page", () => {
-  test("renders mocked sections and invokes analytics setup", async () => {
-    const firebaseSetup = (await import("../config/firebaseSetup")).default
-    const logrocketSetup = (await import("../config/logrocketSetup")).default
-
+  test("renders mocked sections", () => {
     render(<Index />)
 
     expect(screen.getByText("Alpha section body")).toBeInTheDocument()
@@ -66,10 +64,5 @@ describe("Index page", () => {
 
     expect(screen.getByRole("link", { name: "Alpha" })).toBeInTheDocument()
     expect(screen.getByRole("link", { name: "Beta" })).toBeInTheDocument()
-
-    await waitFor(() => {
-      expect(firebaseSetup).toHaveBeenCalled()
-      expect(logrocketSetup).toHaveBeenCalled()
-    })
   })
 })

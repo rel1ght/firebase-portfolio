@@ -2,6 +2,7 @@ import React from "react"
 import { Link } from "gatsby"
 import { PROJECTS } from "../config/projects"
 import { PROJECT_CONTENT_BY_SLUG } from "../components/projects/projectContent"
+import ProjectImage from "../components/projects/projectImage"
 import { SiteHead } from "../components/siteHead"
 
 function findProjectIndex(slug) {
@@ -26,10 +27,12 @@ export default function ProjectCaseStudy({ pageContext }) {
         </Link>
 
         <div className="flex flex-col items-center">
-          <img
-            src={project.imageSrc}
+          <ProjectImage
+            slug={project.slug}
             alt={project.imageAlt}
-            className="mb-6 box-content max-h-64 w-auto max-w-full cursor-pointer rounded border-2 border-transparent brightness-[80%] grayscale-[50%] shadow-[0_5px_5px_1px_black]"
+            variant="hero"
+            className="mb-6 block w-64 max-w-full"
+            imgClassName="cursor-pointer rounded border-2 border-transparent brightness-[80%] grayscale-[50%] shadow-[0_5px_5px_1px_black]"
           />
           <h1 className="mb-1 w-full max-w-4xl px-4 text-center">
             {project.title}

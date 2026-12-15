@@ -11,6 +11,15 @@ jest.mock("gatsby", () => {
   }
 })
 
+jest.mock("gatsby-plugin-image", () => {
+  const React = require("react")
+  return {
+    StaticImage: (props) => (
+      <img alt={props.alt} src={props.src} loading={props.loading} />
+    ),
+  }
+})
+
 describe("Projects", () => {
   test("renders a focusable link card per project with title, outcome, and meaningful alt text", () => {
     render(<Projects />)
@@ -33,6 +42,12 @@ describe("Projects", () => {
         expect(screen.getByText(project.outcome)).toBeInTheDocument()
       }
       expect(screen.getByAltText(project.imageAlt)).toBeInTheDocument()
+      // Card thumbnails go through the Gatsby image pipeline, not the
+      // raw static/ copy referenced by project.imageSrc.
+      expect(screen.getByAltText(project.imageAlt)).toHaveAttribute(
+        "src",
+        expect.stringContaining("assets/projects/")
+      )
     })
 
     expect(screen.queryByAltText("thumbnail")).not.toBeInTheDocument()

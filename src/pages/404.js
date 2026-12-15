@@ -1,18 +1,13 @@
-import React, { useEffect } from "react"
+import React from "react"
 // Styling (global: gatsby-browser.js loads tailwind.css)
 import "react-tooltip/dist/react-tooltip.css"
-import "animate.css"
 // Components
 import Navbar from "../components/navBar"
 import { SiteHead } from "../components/siteHead"
 import { siteSections } from "../config/siteSections"
-import firebaseSetup from "../config/firebaseSetup"
 
 export const Head = SiteHead
 export default function FourOhFour() {
-  useEffect(() => {
-    firebaseSetup()
-  }, [])
   return (
     <>
       <Navbar siteSections={siteSections} />

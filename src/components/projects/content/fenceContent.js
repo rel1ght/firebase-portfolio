@@ -1,8 +1,6 @@
 import React from "react"
-import AwesomeSlider from "react-awesome-slider"
-import "react-awesome-slider/dist/styles.css"
+import ImageCarousel from "../../imageCarousel"
 import { FaDownload } from "react-icons/fa"
-import Ripples from "react-ripples"
 function FenceContent() {
   return (
     <>
@@ -16,15 +14,19 @@ function FenceContent() {
           </div>
         </div>
         <div className="flex w-full flex-wrap">
-          <div className="[&_.awssld__content>img]:object-contain [&_.awssld__content]:bg-transparent mx-auto mb-2 w-full max-w-4xl px-4">
-            <AwesomeSlider className="mb-5">
-              <div data-src="/img/fencemockup2.jpg" />
-              <div data-src="/img/fencemockup1.jpg" />
-              <div data-src="/img/fenceportfolio.jpg" />
-              <div data-src="/img/fencedashboard.jpg" />
-              <div data-src="/img/fencebrand.jpg" />
-              <div data-src="/img/fencefulllogo.jpg" />
-            </AwesomeSlider>
+          <div className="mx-auto mb-2 w-full max-w-4xl px-4">
+            <ImageCarousel
+              label="Fence screenshots"
+              className="mb-5"
+              images={[
+                "/img/fencemockup2.jpg",
+                "/img/fencemockup1.jpg",
+                "/img/fenceportfolio.jpg",
+                "/img/fencedashboard.jpg",
+                "/img/fencebrand.jpg",
+                "/img/fencefulllogo.jpg",
+              ]}
+            />
           </div>
         </div>
         <div className="mx-auto mt-2 max-w-7xl px-4">
@@ -82,6 +84,7 @@ function FenceContent() {
                     className="max-h-full w-auto max-w-full rounded"
                     src="/img/fencecopyrightviolation.jpg"
                     alt=""
+                    loading="lazy"
                   />
                   <p className="mt-1 text-center text-sm">
                     Art from Katie Holmes. Image from boredpanda.com
@@ -111,7 +114,7 @@ function FenceContent() {
             </div>
           </div>
           <div className="mb-4 mt-3 flex w-full flex-wrap justify-center">
-            <Ripples className="rounded">
+            <span className="rounded">
               <a
                 target="_blank"
                 href="/img/Fence Case Study.pdf"
@@ -125,7 +128,7 @@ function FenceContent() {
                   <FaDownload className="ml-1 pl-1" />
                 </button>
               </a>
-            </Ripples>
+            </span>
           </div>
         </div>
       </div>

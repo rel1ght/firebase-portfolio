@@ -1,8 +1,7 @@
 import React from "react"
 import { Tooltip } from "react-tooltip"
 import { FaExternalLinkAlt, FaQuestionCircle } from "react-icons/fa"
-import AwesomeSlider from "react-awesome-slider"
-import "react-awesome-slider/dist/styles.css"
+import ImageCarousel from "../../imageCarousel"
 
 // Inline style because react-tooltip owns the element the styles land on.
 const TOOLTIP_STYLE = {
@@ -38,15 +37,19 @@ export default function SakiContent() {
           </div>
         </div>
         <div className="flex w-full flex-wrap">
-          <div className="[&_.awssld__content>img]:object-contain [&_.awssld__content]:bg-transparent mx-auto mb-2 w-full max-w-4xl px-4">
-            <AwesomeSlider className="mb-5">
-              <div data-src="/img/saki-funnel.gif" />
-              <div data-src="/img/saki-donut.gif" />
-              <div data-src="/img/saki-bar.gif" />
-              <div data-src="/img/saki-questions.gif" />
-              <div data-src="/img/saki-numbers.png" />
-              <div data-src="/img/saki-top.png" />
-            </AwesomeSlider>
+          <div className="mx-auto mb-2 w-full max-w-4xl px-4">
+            <ImageCarousel
+              label="Omaha SAKI Dashboard screenshots"
+              className="mb-5"
+              images={[
+                "/img/saki-funnel.gif",
+                "/img/saki-donut.gif",
+                "/img/saki-bar.gif",
+                "/img/saki-questions.gif",
+                "/img/saki-numbers.png",
+                "/img/saki-top.png",
+              ]}
+            />
           </div>
         </div>
 
@@ -93,6 +96,7 @@ export default function SakiContent() {
                       className="max-h-full w-auto max-w-full rounded"
                       src="/img/saki-resources.jpg"
                       alt=""
+                      loading="lazy"
                     />
                     <p className="text-lg text-text text-center">
                       Resources for Survivors
@@ -105,6 +109,7 @@ export default function SakiContent() {
                           className="max-h-full w-auto max-w-full rounded"
                           src="/img/saki-quick-exit.jpg"
                           alt=""
+                          loading="lazy"
                         />
                       </div>
                       <div className="w-full">
@@ -161,6 +166,7 @@ export default function SakiContent() {
                       className="max-h-full w-auto max-w-full rounded"
                       src="/img/saki-auth.jpg"
                       alt=""
+                      loading="lazy"
                     />
                   </div>
                 </div>
@@ -187,6 +193,7 @@ export default function SakiContent() {
                       className="max-h-full w-auto max-w-full rounded"
                       src="/img/saki-funnel.jpg"
                       alt=""
+                      loading="lazy"
                     />
                   </div>
                   <div className="w-full md:w-5/12">
@@ -194,6 +201,7 @@ export default function SakiContent() {
                       className="max-h-full w-auto max-w-full rounded"
                       src="/img/saki-donut.jpg"
                       alt=""
+                      loading="lazy"
                     />
                   </div>
                 </div>

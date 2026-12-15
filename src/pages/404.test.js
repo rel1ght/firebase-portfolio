@@ -2,13 +2,15 @@ import React from "react"
 import { render, screen } from "../test-utils"
 import FourOhFour from "./404"
 
-jest.mock("../config/firebaseSetup", () => jest.fn())
-
 jest.mock("gatsby-plugin-image", () => {
   const React = require("react")
   return {
     StaticImage: (props) => (
-      <img alt={props.alt || "avatar"} data-testid="static-image" src="stub.jpg" />
+      <img
+        alt={props.alt || "avatar"}
+        data-testid="static-image"
+        src="stub.jpg"
+      />
     ),
   }
 })

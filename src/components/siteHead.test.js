@@ -4,8 +4,7 @@ import { SiteHead } from "./siteHead"
 
 function inHeadOrBody(container, selector) {
   return (
-    document.head.querySelector(selector) ||
-    container.querySelector(selector)
+    document.head.querySelector(selector) || container.querySelector(selector)
   )
 }
 
@@ -30,10 +29,24 @@ describe("SiteHead", () => {
       ...document.head.querySelectorAll('link[rel="stylesheet"]'),
       ...container.querySelectorAll('link[rel="stylesheet"]'),
     ]
-    expect(sheets.length).toBeGreaterThanOrEqual(5)
-    expect(
-      sheets.some((l) => l.getAttribute("href")?.includes("fonts.googleapis.com"))
-    ).toBe(true)
+    // Only the families the design tokens reference (Muli + Rambla) load.
+    expect(sheets).toHaveLength(1)
+    const fontHref = sheets[0].getAttribute("href") || ""
+    expect(fontHref).toContain("fonts.googleapis.com")
+    expect(fontHref).toContain("Muli")
+    expect(fontHref).toContain("Rambla")
+    expect(fontHref).toContain("display=swap")
+    expect(fontHref).not.toContain("Saira")
+    expect(fontHref).not.toContain("Neuton")
+    expect(fontHref).not.toContain("Noto")
+    expect(fontHref).not.toContain("rawgit")
+
+    const preconnectHrefs = [
+      ...document.head.querySelectorAll('link[rel="preconnect"]'),
+      ...container.querySelectorAll('link[rel="preconnect"]'),
+    ].map((l) => l.getAttribute("href"))
+    expect(preconnectHrefs).toContain("https://fonts.googleapis.com")
+    expect(preconnectHrefs).toContain("https://fonts.gstatic.com")
 
     const icon = inHeadOrBody(container, 'link[rel="icon"]')
     expect(icon?.getAttribute("href")).toBe("/favicon.ico")
@@ -41,7 +54,10 @@ describe("SiteHead", () => {
 
   test("renders per-page title and description when props are provided", () => {
     const { container } = render(
-      <SiteHead title="Deepict" description="Working prototype published at deepict.xyz" />
+      <SiteHead
+        title="Deepict"
+        description="Working prototype published at deepict.xyz"
+      />
     )
 
     const title = inHeadOrBody(container, "title")

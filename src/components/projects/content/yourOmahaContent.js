@@ -1,8 +1,6 @@
 import React from "react"
-import AwesomeSlider from "react-awesome-slider"
-import "react-awesome-slider/dist/styles.css"
+import ImageCarousel from "../../imageCarousel"
 import { FaDownload } from "react-icons/fa"
-import Ripples from "react-ripples"
 function YourOmahaContent() {
   return (
     <>
@@ -16,15 +14,19 @@ function YourOmahaContent() {
           </div>
         </div>
         <div className="flex w-full flex-wrap">
-          <div className="[&_.awssld__content>img]:object-contain [&_.awssld__content]:bg-transparent mx-auto mb-2 w-full max-w-4xl px-4">
-            <AwesomeSlider className="mb-5">
-              <div data-src="/img/youromaha1.jpg" />
-              <div data-src="/img/youromaha2.jpg" />
-              <div data-src="/img/youromaha3.jpg" />
-              <div data-src="/img/youromaha4.jpg" />
-              <div data-src="/img/youromaha5.jpg" />
-              <div data-src="/img/youromaha6.jpg" />
-            </AwesomeSlider>
+          <div className="mx-auto mb-2 w-full max-w-4xl px-4">
+            <ImageCarousel
+              label="Your Omaha screenshots"
+              className="mb-5"
+              images={[
+                "/img/youromaha1.jpg",
+                "/img/youromaha2.jpg",
+                "/img/youromaha3.jpg",
+                "/img/youromaha4.jpg",
+                "/img/youromaha5.jpg",
+                "/img/youromaha6.jpg",
+              ]}
+            />
           </div>
         </div>
         <div className="mx-auto mt-2 max-w-7xl px-4">
@@ -119,6 +121,7 @@ function YourOmahaContent() {
                 className="max-h-full w-auto max-w-full rounded"
                 src="/img/youromaha1.png"
                 alt=""
+                loading="lazy"
               />
               <p className="mt-1 text-center text-sm">Home screen / Chatbot</p>
             </div>
@@ -147,6 +150,7 @@ function YourOmahaContent() {
                 className="max-h-full w-auto max-w-full rounded"
                 src="/img/youromaha2.png"
                 alt=""
+                loading="lazy"
               />
               <p className="mt-1 text-center text-sm">
                 Events Page/ Home Screen Continued
@@ -154,7 +158,7 @@ function YourOmahaContent() {
             </div>
           </div>
           <div className="mb-4 mt-3 flex w-full flex-wrap justify-center">
-            <Ripples className="rounded">
+            <span className="rounded">
               <a target="_blank" href="/img/Your Omaha.pdf" rel="noreferrer">
                 <button
                   type="button"
@@ -164,7 +168,7 @@ function YourOmahaContent() {
                   <FaDownload className="ml-1 pl-1" />
                 </button>
               </a>
-            </Ripples>
+            </span>
           </div>
         </div>
       </div>

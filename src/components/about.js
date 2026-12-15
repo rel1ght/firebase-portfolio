@@ -1,6 +1,10 @@
-import React from "react"
+import React, { Suspense, lazy, useEffect, useState } from "react"
 import { FaLinkedinIn, FaGithub, FaFileAlt } from "react-icons/fa"
-import Particles from "./particles"
+
+// Decorative-only, and its wrapper hides it below the lg breakpoint, so
+// load it after the hero text paints and skip the download entirely on
+// narrow viewports instead of paying for it in the initial bundle.
+const Particles = lazy(() => import("./particles"))
 
 const RESUME_HREF = "/img/Tyler Manion Resume.pdf"
 const FOCUS_CLASS_NAME =
@@ -31,9 +35,27 @@ const SOCIAL_LINKS = [
 ]
 
 export default function About() {
+  const [isWideViewport, setIsWideViewport] = useState(false)
+
+  useEffect(() => {
+    if (typeof window.matchMedia !== "function") {
+      return undefined
+    }
+    const wideViewportQuery = window.matchMedia("(min-width: 1024px)")
+    const syncViewportWidth = () => setIsWideViewport(wideViewportQuery.matches)
+    syncViewportWidth()
+    wideViewportQuery.addEventListener("change", syncViewportWidth)
+    return () =>
+      wideViewportQuery.removeEventListener("change", syncViewportWidth)
+  }, [])
+
   return (
     <div className="relative">
-      <Particles />
+      {isWideViewport && (
+        <Suspense fallback={null}>
+          <Particles />
+        </Suspense>
+      )}
       <section id="about" className="section-shell flex items-center">
         <div className="relative z-10 w-full">
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-success px-3 py-1 text-sm font-medium text-text">

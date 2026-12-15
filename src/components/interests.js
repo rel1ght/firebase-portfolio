@@ -23,6 +23,7 @@ function ArtInterest() {
         src="img/9.JPG"
         className="mx-auto mb-4 block w-3/4 max-w-full rounded"
         alt="Responsive image"
+        loading="lazy"
       />
       <p>
         I love creating. Drawing, painting, sculpting, building, coding. All are
@@ -45,6 +46,7 @@ function GenArtInterest() {
         src="img/pearlearring.jpg"
         className="mx-auto mb-4 block w-3/4 max-w-full rounded"
         alt="Responsive image"
+        loading="lazy"
       />
       <p className="mb-0">
         My latest obsession is generative art. When I first started programming,
@@ -68,6 +70,7 @@ function TechInterest() {
         src="img/raspberrypi.jpg"
         className="mx-auto mb-4 block w-3/4 max-w-full rounded"
         alt="Responsive image"
+        loading="lazy"
       />
       <p>
         At night, my apartment is lit by blinking lights. I keep adding to them.
@@ -90,6 +93,7 @@ function OutdoorsInterest() {
         src="img/Mountainlake.jpg"
         className="mx-auto mb-4 block w-3/4 max-w-full rounded"
         alt="Responsive image"
+        loading="lazy"
       />
       <p>
         I love the outdoors. I’m an eagle scout, and any weekend camping is a

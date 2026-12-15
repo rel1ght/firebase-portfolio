@@ -1,8 +1,6 @@
 import React from "react"
-import AwesomeSlider from "react-awesome-slider"
-import "react-awesome-slider/dist/styles.css"
+import ImageCarousel from "../../imageCarousel"
 import { FaDownload, FaExternalLinkAlt } from "react-icons/fa"
-import Ripples from "react-ripples"
 
 function DeepictContent() {
   return (
@@ -17,16 +15,20 @@ function DeepictContent() {
           </div>
         </div>
         <div className="flex w-full flex-wrap">
-          <div className="[&_.awssld__content>img]:object-contain [&_.awssld__content]:bg-transparent mx-auto mb-2 w-full max-w-4xl px-4">
-            <AwesomeSlider className="mb-5">
-              <div data-src="/img/deepicttech.jpg" />
-              <div data-src="/img/deepictpup1.jpg" />
-              <div data-src="/img/deepictpup2.jpg" />
-              <div data-src="/img/deepictpup3.jpg" />
-              <div data-src="/img/deepictmockup.jpg" />
-              <div data-src="/img/monet style pack.png" />
-              <div data-src="/img/deepictlogo.jpg" />
-            </AwesomeSlider>
+          <div className="mx-auto mb-2 w-full max-w-4xl px-4">
+            <ImageCarousel
+              label="Deepict screenshots"
+              className="mb-5"
+              images={[
+                "/img/deepicttech.jpg",
+                "/img/deepictpup1.jpg",
+                "/img/deepictpup2.jpg",
+                "/img/deepictpup3.jpg",
+                "/img/deepictmockup.jpg",
+                "/img/monet style pack.png",
+                "/img/deepictlogo.jpg",
+              ]}
+            />
           </div>
         </div>
         <div className="mx-auto mt-5 max-w-7xl px-4">
@@ -116,6 +118,7 @@ function DeepictContent() {
                     className="max-h-full w-auto max-w-full rounded"
                     src="/img/stexample.png"
                     alt=""
+                    loading="lazy"
                   />
                 </div>
               </div>
@@ -126,7 +129,7 @@ function DeepictContent() {
                 part one of my capstone can be viewed using the link below.
               </p>
               <div className="mb-4 mt-4 flex w-full flex-wrap justify-center">
-                <Ripples className="rounded">
+                <span className="rounded">
                   <a
                     target="_blank"
                     href="/img/Deepict Report.pdf"
@@ -140,7 +143,7 @@ function DeepictContent() {
                       <FaDownload className="ml-1 pl-1" />
                     </button>
                   </a>
-                </Ripples>
+                </span>
               </div>
               <h5 id="part2" className="text-accent mt-3">
                 Part 2
@@ -203,6 +206,7 @@ function DeepictContent() {
                     className="max-h-full w-auto max-w-full rounded"
                     src="/img/goatgetter.jpg"
                     alt=""
+                    loading="lazy"
                   />
                   <p className="mt-1 text-center text-sm">🐐 Getter</p>
                 </div>
@@ -228,6 +232,7 @@ function DeepictContent() {
                     className="max-h-full w-auto max-w-full rounded"
                     src="/img/monalisanuke.png"
                     alt=""
+                    loading="lazy"
                   />
                   <p className="mt-1 text-center text-sm">Mona Lisa Nuked</p>
                 </div>
@@ -295,6 +300,7 @@ function DeepictContent() {
                 className="mx-auto block max-h-full w-auto max-w-full rounded"
                 src="/img/monalisastyletransfermed.png"
                 alt=""
+                loading="lazy"
               />
               <p className="mt-1 text-center text-sm">
                 Style Transfer of <i>Weeping Woman</i> <br /> to{" "}
@@ -341,6 +347,7 @@ function DeepictContent() {
                 className="mx-auto block max-h-full w-auto max-w-full rounded"
                 src="/img/flowers.jpg"
                 alt=""
+                loading="lazy"
               />
               <p className="mt-1 text-center text-sm">a field of flowers</p>
             </div>
@@ -351,6 +358,7 @@ function DeepictContent() {
                 className="mx-auto block max-h-full w-auto max-w-full rounded"
                 src="/img/flowersnuked.jpg"
                 alt=""
+                loading="lazy"
               />
               <p className="mt-1 text-center text-sm">Nuked Flowers</p>
             </div>
@@ -359,6 +367,7 @@ function DeepictContent() {
                 className="mx-auto block max-h-full w-auto max-w-full rounded"
                 src="/img/flowersstyletransfer.jpeg"
                 alt=""
+                loading="lazy"
               />
               <p className="mt-1 text-center text-sm">
                 Style Transferred Flowers
@@ -370,7 +379,7 @@ function DeepictContent() {
             from it. You can see the full site using the link below!
           </p>
           <div className="mb-4 mt-3 flex w-full flex-wrap justify-center">
-            <Ripples className="rounded">
+            <span className="rounded">
               <a target="_blank" href="https://deepict.xyz" rel="noreferrer">
                 <button
                   type="button"
@@ -380,7 +389,7 @@ function DeepictContent() {
                   <FaExternalLinkAlt className="ml-1 pl-1" />
                 </button>
               </a>
-            </Ripples>
+            </span>
           </div>
         </div>
       </div>
