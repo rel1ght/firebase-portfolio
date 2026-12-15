@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react"
+import { useEffect, useState, type ChangeEvent } from "react"
 import { useReducedMotion } from "framer-motion"
 import Reveal from "./reveal"
+import type { CareerEntry, CareerEntryKind } from "../config/careerTimeline"
 import {
   CAREER_TIMELINE_ENTRIES,
   TIMELINE_END_YEAR,
@@ -18,12 +19,12 @@ const PLAY_INTERVAL_MS = 900
 
 // Work reuses the success fill and education the info fill from the skills
 // pills, so kind reads the same way across sections.
-const KIND_SEGMENT_CLASS_NAME = {
+const KIND_SEGMENT_CLASS_NAME: Record<CareerEntryKind, string> = {
   work: "bg-success text-canvas",
   education: "bg-info text-canvas",
 }
 
-function clampTimelineYear(year) {
+function clampTimelineYear(year: number): number {
   return Math.min(Math.max(year, TIMELINE_START_YEAR), TIMELINE_END_YEAR)
 }
 
@@ -62,7 +63,7 @@ export default function CareerTimeline() {
     return () => clearInterval(playIntervalId)
   }, [isPlaying, selectedYear, shouldReduceMotion])
 
-  function handleYearChange(event) {
+  function handleYearChange(event: ChangeEvent<HTMLInputElement>) {
     // Manual scrubbing takes over from playback so the year stays where
     // the reader put it instead of drifting on the next tick.
     setIsPlaying(false)
@@ -85,7 +86,7 @@ export default function CareerTimeline() {
     setIsPlaying(true)
   }
 
-  function handleSegmentClick(careerEntry) {
+  function handleSegmentClick(careerEntry: CareerEntry) {
     setIsPlaying(false)
     setSelectedYear(careerEntry.startYear)
   }
@@ -132,7 +133,7 @@ export default function CareerTimeline() {
             <button
               type="button"
               onClick={handlePlayPauseClick}
-              disabled={shouldReduceMotion}
+              disabled={shouldReduceMotion ?? false}
               aria-label={
                 isPlaying ? "Pause career timeline" : "Play career timeline"
               }

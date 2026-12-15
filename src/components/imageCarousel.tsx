@@ -6,7 +6,7 @@ const CONTROL_BUTTON_CLASS_NAME =
 // Filename stems are the only per-slide description the data carries, so
 // a stem with separators ("saki-funnel") becomes words; concatenated
 // stems ("msghomepage") stay opaque and the numbered generic wins.
-function getSlideAltDescription(imageSrc) {
+function getSlideAltDescription(imageSrc: string | undefined): string {
   const fileName = String(imageSrc).split("/").pop() || ""
   const fileStem = fileName.replace(/\.[^.]*$/, "")
   if (!/[-_]/.test(fileStem)) {
@@ -19,7 +19,17 @@ function getSlideAltDescription(imageSrc) {
 // slider library whose CSS/JS shipped on every page for a handful of
 // prev/next navigations; buttons and dots keep it keyboard-operable
 // and screen-reader friendly without a gesture dependency.
-export default function ImageCarousel({ images, label, className = "" }) {
+export interface ImageCarouselProps {
+  images: string[]
+  label: string
+  className?: string
+}
+
+export default function ImageCarousel({
+  images,
+  label,
+  className = "",
+}: ImageCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0)
 
   if (!images || images.length === 0) {
@@ -27,6 +37,8 @@ export default function ImageCarousel({ images, label, className = "" }) {
   }
 
   const slideCount = images.length
+  const activeImage = images[activeIndex]
+  const activeImageAltDescription = getSlideAltDescription(activeImage)
   const showPreviousSlide = () =>
     setActiveIndex(
       (currentIndex) => (currentIndex - 1 + slideCount) % slideCount
@@ -39,12 +51,10 @@ export default function ImageCarousel({ images, label, className = "" }) {
       {/* The first slide is the initially visible image, so it loads
           eagerly; later slides are below the fold until navigated to. */}
       <img
-        src={images[activeIndex]}
+        src={activeImage}
         alt={
-          getSlideAltDescription(images[activeIndex])
-            ? `${label} ${activeIndex + 1}: ${getSlideAltDescription(
-                images[activeIndex]
-              )}`
+          activeImageAltDescription
+            ? `${label} ${activeIndex + 1}: ${activeImageAltDescription}`
             : `${label} ${activeIndex + 1}`
         }
         loading={activeIndex === 0 ? "eager" : "lazy"}

@@ -2,8 +2,11 @@ import { useEffect, useState } from "react"
 import { FaMoon, FaSun } from "react-icons/fa"
 
 export const THEME_STORAGE_KEY = "portfolio-theme"
-const LIGHT_THEME = "light"
-const DARK_THEME = "dark"
+
+export type Theme = "light" | "dark"
+
+const LIGHT_THEME: Theme = "light"
+const DARK_THEME: Theme = "dark"
 const FOCUS_CLASS_NAME =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
 const DEFAULT_CLASS_NAME =
@@ -12,7 +15,7 @@ const DEFAULT_CLASS_NAME =
 // The attribute is the single source of truth: the head bootstrap sets it
 // before first paint, and every toggle (nav button or palette action)
 // reads and writes it, so instances never drift from the painted theme.
-export function getCurrentTheme() {
+export function getCurrentTheme(): Theme {
   if (typeof document === "undefined") {
     return DARK_THEME
   }
@@ -21,7 +24,7 @@ export function getCurrentTheme() {
     : DARK_THEME
 }
 
-export function applyTheme(theme) {
+export function applyTheme(theme: Theme): Theme {
   document.documentElement.dataset.theme = theme
   try {
     window.localStorage.setItem(THEME_STORAGE_KEY, theme)
@@ -32,16 +35,21 @@ export function applyTheme(theme) {
   return theme
 }
 
-export function toggleTheme() {
+export function toggleTheme(): Theme {
   return applyTheme(
     getCurrentTheme() === LIGHT_THEME ? DARK_THEME : LIGHT_THEME
   )
 }
 
+export interface ThemeToggleProps {
+  className?: string
+  showLabel?: boolean
+}
+
 export default function ThemeToggle({
   className = DEFAULT_CLASS_NAME,
   showLabel = false,
-}) {
+}: ThemeToggleProps) {
   // SSR renders dark to match the no-JavaScript default; the effect below
   // syncs the icon to the bootstrap-set attribute right after mount.
   const [theme, setTheme] = useState(DARK_THEME)

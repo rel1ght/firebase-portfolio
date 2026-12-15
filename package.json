@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.3.5",
+    "@tsparticles/plugin-manual-particles": "^4.6.0",
     "@tsparticles/react": "^4.6.0",
     "@tsparticles/slim": "^4.6.0",
     "framer-motion": "^15.0.2",

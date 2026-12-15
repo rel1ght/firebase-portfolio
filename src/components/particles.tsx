@@ -1,10 +1,32 @@
 import Particles, { ParticlesProvider } from "@tsparticles/react"
 import { loadSlim } from "@tsparticles/slim"
+import { loadManualParticlesPlugin } from "@tsparticles/plugin-manual-particles"
+import type {
+  Engine,
+  IParticlesOptions,
+  ISourceOptions,
+  RecursivePartial,
+} from "@tsparticles/engine"
+
+// manualParticles moved out of the coreengine into a plugin in v4;
+// without registering it, the manually placed blobs in the options
+// below are silently ignored and the layer renders nothing.
+interface ManualParticleConfig {
+  position?: { x: number; y: number }
+  options?: RecursivePartial<IParticlesOptions>
+}
+
+// The plugin ships its options as an intersection type rather than
+// extending ISourceOptions, so the one field it adds is declared here.
+type HeroParticlesOptions = ISourceOptions & {
+  manualParticles: ManualParticleConfig[]
+}
 
 // Must stay a stable module-level reference: ParticlesProvider throws
 // if the init callback identity changes during the app lifecycle.
-async function initParticles(engine) {
+async function initParticles(engine: Engine): Promise<void> {
   await loadSlim(engine)
+  await loadManualParticlesPlugin(engine)
 }
 
 export default function ParticlesSection() {
@@ -21,21 +43,14 @@ export default function ParticlesSection() {
   )
 }
 
-const particleConfig = {
+const particleConfig: RecursivePartial<IParticlesOptions> = {
   size: {
     value: { max: 220, min: 20 },
-    // random: true,
     animation: {
       enable: true,
       speed: 3,
       sync: false,
     },
-    // anim: {
-    //   enable: true,
-    //   speed: 10,
-    //   size_min: 5,
-    //   sync: false,
-    // },
   },
   move: {
     enable: true,
@@ -44,16 +59,10 @@ const particleConfig = {
     random: false,
     straight: false,
     outModes: { default: "bounce" },
-    bounce: false,
-    attract: {
-      enable: false,
-      rotateX: 600,
-      rotateY: 1200,
-    },
   },
 }
 
-function sideParticle(x, y, size = 100) {
+function sideParticle(x: number, y: number, size = 100): ManualParticleConfig {
   return {
     options: {
       move: {
@@ -63,16 +72,9 @@ function sideParticle(x, y, size = 100) {
         random: false,
         straight: false,
         outModes: { default: "bounce" },
-        bounce: true,
-        attract: {
-          enable: false,
-          rotateX: 600,
-          rotateY: 1200,
-        },
       },
       size: {
         value: { min: 80, max: size + 40 },
-        // random: false,
         animation: {
           enable: true,
           speed: 5,
@@ -85,35 +87,26 @@ function sideParticle(x, y, size = 100) {
   }
 }
 
-function randomParticles(amount) {
-  const randomParticlesArray = []
+function randomParticles(amount: number): ManualParticleConfig[] {
+  const randomParticlesArray: ManualParticleConfig[] = []
   for (let i = 0; i < amount; i++) {
     randomParticlesArray.push({ options: particleConfig })
   }
   return randomParticlesArray
 }
 
-const configObj = {
+const configObj: HeroParticlesOptions = {
   fullScreen: { enable: false, zIndex: 0 },
   reduceDuplicates: true,
   particles: {
     number: {
       value: 0,
-      // density: {
-      //   enable: true,
-      //   height: 1920,
-      //   width: 1080,
-      // },
     },
     color: {
       value: "#282a36",
     },
     shape: {
       type: "circle",
-      stroke: {
-        width: 0,
-        color: "#000000",
-      },
     },
     opacity: {
       value: 1,
@@ -149,12 +142,6 @@ const configObj = {
       random: false,
       straight: false,
       outModes: { default: "bounce" },
-      bounce: false,
-      attract: {
-        enable: false,
-        rotateX: 600,
-        rotateY: 1200,
-      },
     },
   },
   zLayers: 10,

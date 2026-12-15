@@ -1,4 +1,9 @@
-import { useEffect, useRef, useState } from "react"
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from "react"
 import { Link } from "gatsby"
 
 const FOCUS_CLASS_NAME =
@@ -15,6 +20,16 @@ const EXIT_CELL_CLASS_NAME =
 const PLAYER_CELL_CLASS_NAME =
   "flex items-center justify-center bg-accent-strong"
 const DIRECTION_BUTTON_CLASS_NAME = `flex h-11 w-11 items-center justify-center rounded border border-text/10 bg-surface-raised text-heading hover:bg-accent-strong hover:text-white disabled:cursor-not-allowed disabled:opacity-50 ${FOCUS_CLASS_NAME}`
+export interface MazePosition {
+  row: number
+  column: number
+}
+
+export interface MoveDirection {
+  rowOffset: number
+  columnOffset: number
+}
+
 const KEY_DIRECTION_BY_KEY = {
   ArrowUp: { rowOffset: -1, columnOffset: 0 },
   ArrowDown: { rowOffset: 1, columnOffset: 0 },
@@ -24,7 +39,7 @@ const KEY_DIRECTION_BY_KEY = {
   s: { rowOffset: 1, columnOffset: 0 },
   a: { rowOffset: 0, columnOffset: -1 },
   d: { rowOffset: 0, columnOffset: 1 },
-}
+} as const satisfies Record<string, MoveDirection>
 
 // Fixed rather than generated so SSR and hydration render the identical
 // starting grid with no mismatch, and so the exit is solvable by
@@ -41,9 +56,9 @@ export const MAZE_ROWS = [
   "###########",
 ]
 
-function findCellPosition(cellType) {
+function findCellPosition(cellType: string): MazePosition {
   for (let rowIndex = 0; rowIndex < MAZE_ROWS.length; rowIndex += 1) {
-    const columnIndex = MAZE_ROWS[rowIndex].indexOf(cellType)
+    const columnIndex = MAZE_ROWS[rowIndex]?.indexOf(cellType) ?? -1
     if (columnIndex !== -1) {
       return { row: rowIndex, column: columnIndex }
     }
@@ -53,9 +68,9 @@ function findCellPosition(cellType) {
 
 export const START_POSITION = findCellPosition(START_CELL)
 export const EXIT_POSITION = findCellPosition(EXIT_CELL)
-export const MAZE_COLUMN_COUNT = MAZE_ROWS[0].length
+export const MAZE_COLUMN_COUNT = MAZE_ROWS[0]?.length ?? 0
 
-function isOpenCell(rowIndex, columnIndex) {
+function isOpenCell(rowIndex: number, columnIndex: number): boolean {
   const cell = MAZE_ROWS[rowIndex]?.[columnIndex]
   return cell !== undefined && cell !== WALL_CELL
 }
@@ -63,8 +78,8 @@ function isOpenCell(rowIndex, columnIndex) {
 export default function MazeGame() {
   const [playerPosition, setPlayerPosition] = useState(START_POSITION)
   const [moveCount, setMoveCount] = useState(0)
-  const mazeRegionRef = useRef(null)
-  const winHeadingRef = useRef(null)
+  const mazeRegionRef = useRef<HTMLDivElement>(null)
+  const winHeadingRef = useRef<HTMLHeadingElement>(null)
 
   const isComplete =
     playerPosition.row === EXIT_POSITION.row &&
@@ -78,7 +93,7 @@ export default function MazeGame() {
     }
   }, [isComplete])
 
-  function movePlayer(moveDirection) {
+  function movePlayer(moveDirection: MoveDirection) {
     if (isComplete) {
       return
     }
@@ -91,7 +106,7 @@ export default function MazeGame() {
     setMoveCount((currentMoveCount) => currentMoveCount + 1)
   }
 
-  function resetMaze(shouldFocusMazeRegion) {
+  function resetMaze(shouldFocusMazeRegion: boolean) {
     setPlayerPosition(START_POSITION)
     setMoveCount(0)
     // Play again unmounts the button that had focus, so focus returns to
@@ -101,10 +116,12 @@ export default function MazeGame() {
     }
   }
 
-  function handleMazeKeyDown(event) {
+  function handleMazeKeyDown(event: ReactKeyboardEvent<HTMLDivElement>) {
     const normalizedKey =
       event.key.length === 1 ? event.key.toLowerCase() : event.key
-    const moveDirection = KEY_DIRECTION_BY_KEY[normalizedKey]
+    const moveDirection = Object.hasOwn(KEY_DIRECTION_BY_KEY, normalizedKey)
+      ? KEY_DIRECTION_BY_KEY[normalizedKey as keyof typeof KEY_DIRECTION_BY_KEY]
+      : undefined
     if (!moveDirection) {
       return
     }

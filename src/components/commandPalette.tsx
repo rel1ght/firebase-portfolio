@@ -1,4 +1,12 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from "react"
 import { navigate } from "gatsby"
 import { siteSections } from "../config/siteSections"
 import { PROJECTS } from "../config/projects"
@@ -15,38 +23,92 @@ import { toggleTheme } from "./themeToggle"
 
 const OPEN_COMMAND_PALETTE_EVENT = "open-command-palette"
 const LISTBOX_ID = "command-palette-listbox"
-const GROUP_LABELS = ["Sections", "Projects", "Actions"]
-const EXTERNAL_KINDS = new Set(["resume", "linkedin", "github", "email"])
+const GROUP_LABELS = ["Sections", "Projects", "Actions"] as const
+
+// Discriminated by kind: only items that navigate carry an href (and
+// only sections carry an anchor), so activating an item never has to
+// guess which fields exist.
+interface SectionCommandItem {
+  id: string
+  group: "Sections"
+  title: string
+  searchText: string
+  kind: "section"
+  anchor: string
+  href: string
+}
+
+interface LinkCommandItem {
+  id: string
+  group: "Projects" | "Actions"
+  title: string
+  searchText: string
+  kind: "project" | "writing" | "email" | "resume" | "linkedin" | "github"
+  href: string
+}
+
+interface CopyEmailCommandItem {
+  id: string
+  group: "Actions"
+  title: string
+  searchText: string
+  kind: "copy-email"
+}
+
+interface ThemeCommandItem {
+  id: string
+  group: "Actions"
+  title: string
+  searchText: string
+  kind: "theme"
+}
+
+type CommandItem =
+  SectionCommandItem | LinkCommandItem | CopyEmailCommandItem | ThemeCommandItem
+
+type CommandItemKind = CommandItem["kind"]
+
+const EXTERNAL_KINDS: ReadonlySet<CommandItemKind> = new Set([
+  "resume",
+  "linkedin",
+  "github",
+  "email",
+])
 
 // Why: Cmd/Ctrl+K typed into a form field usually means the field's own
 // shortcut context (or nothing), so the global toggle must leave those
 // fields alone; the palette input is the one exception because its own
 // handler owns the toggle while it is focused.
-function isTypingTarget(target) {
-  if (!target || typeof target !== "object") {
+function isTypingTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) {
     return false
   }
   if (target.isContentEditable) {
     return true
   }
-  const tagName =
-    typeof target.tagName === "string" ? target.tagName.toLowerCase() : ""
+  const tagName = target.tagName.toLowerCase()
   return tagName === "input" || tagName === "textarea"
 }
 
-function isToggleKeyDown(event) {
+interface ToggleKeyEvent {
+  altKey: boolean
+  ctrlKey: boolean
+  key: string
+  metaKey: boolean
+}
+
+function isToggleKeyDown(event: ToggleKeyEvent): boolean {
   return (
     (event.metaKey || event.ctrlKey) &&
     !event.altKey &&
-    typeof event.key === "string" &&
     event.key.toLowerCase() === "k"
   )
 }
 
 // Every item is derived from the same config sources the page renders from,
 // so the palette cannot offer a destination the page itself does not have.
-function buildCommandItems() {
-  const sectionItems = siteSections.map((section) => ({
+function buildCommandItems(): CommandItem[] {
+  const sectionItems: CommandItem[] = siteSections.map((section) => ({
     id: `command-section-${section.anchor}`,
     group: "Sections",
     title: section.title,
@@ -56,7 +118,7 @@ function buildCommandItems() {
     searchText: `${section.title} ${section.anchor}`.toLowerCase(),
   }))
 
-  const projectItems = PROJECTS.map((project) => ({
+  const projectItems: CommandItem[] = PROJECTS.map((project) => ({
     id: `command-project-${project.slug}`,
     group: "Projects",
     title: project.title,
@@ -74,7 +136,7 @@ function buildCommandItems() {
       .toLowerCase(),
   }))
 
-  const actionItems = [
+  const actionItems: CommandItem[] = [
     {
       id: "command-action-resume",
       group: "Actions",
@@ -141,8 +203,8 @@ export default function CommandPalette() {
   const [copyStatus, setCopyStatus] = useState("")
   const [hasCopied, setHasCopied] = useState(false)
 
-  const inputRef = useRef(null)
-  const previousFocusRef = useRef(null)
+  const inputRef = useRef<HTMLInputElement>(null)
+  const previousFocusRef = useRef<HTMLElement | null>(null)
   // Mirrors isOpen for stable callbacks and the single global listener, so
   // neither has to be re-registered (or risk a stale closure) on toggle.
   const isOpenRef = useRef(false)
@@ -157,7 +219,7 @@ export default function CommandPalette() {
     return allItems.filter((item) => item.searchText.includes(normalizedQuery))
   }, [allItems, query])
 
-  const activeItem = filteredItems[activeIndex] || null
+  const activeItem = filteredItems[activeIndex] ?? null
 
   const openPalette = useCallback(() => {
     if (isOpenRef.current) {
@@ -167,7 +229,9 @@ export default function CommandPalette() {
     // back where they were — including on the nav trigger that opened us.
     const activeElement = document.activeElement
     previousFocusRef.current =
-      activeElement && activeElement !== document.body ? activeElement : null
+      activeElement instanceof HTMLElement && activeElement !== document.body
+        ? activeElement
+        : null
     setQuery("")
     setActiveIndex(0)
     setCopyStatus("")
@@ -199,7 +263,7 @@ export default function CommandPalette() {
   // key and Escape, while the palette input handles arrows/Enter locally
   // (and the toggle/Escape that target it, so nothing fires twice).
   useEffect(() => {
-    function handleKeyDown(event) {
+    function handleKeyDown(event: KeyboardEvent) {
       if (isToggleKeyDown(event)) {
         if (inputRef.current && event.target === inputRef.current) {
           return
@@ -261,7 +325,7 @@ export default function CommandPalette() {
   }, [isOpen])
 
   const activateItem = useCallback(
-    async (item) => {
+    async (item: CommandItem) => {
       if (!item) {
         return
       }
@@ -324,7 +388,7 @@ export default function CommandPalette() {
     }
   }, [activeIndex, activeItem, isOpen])
 
-  function moveActiveItem(offset) {
+  function moveActiveItem(offset: number) {
     if (filteredItems.length === 0) {
       return
     }
@@ -335,7 +399,7 @@ export default function CommandPalette() {
     })
   }
 
-  function handleInputKeyDown(event) {
+  function handleInputKeyDown(event: ReactKeyboardEvent<HTMLInputElement>) {
     if (isToggleKeyDown(event)) {
       event.preventDefault()
       closePalette()
@@ -365,7 +429,7 @@ export default function CommandPalette() {
     }
   }
 
-  function handleQueryChange(event) {
+  function handleQueryChange(event: ChangeEvent<HTMLInputElement>) {
     setQuery(event.target.value)
     // A new filter invalidates the old position; start from the first
     // match so Enter never activates an item the user is no longer seeing.

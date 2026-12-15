@@ -1,14 +1,33 @@
-import { useState, useMemo, useRef } from "react"
+import {
+  useState,
+  useMemo,
+  useRef,
+  type CSSProperties,
+  type Dispatch,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type SetStateAction,
+  type SyntheticEvent,
+} from "react"
 import { Tooltip } from "react-tooltip"
 import { FaQuestionCircle } from "react-icons/fa"
-import { skillDict, tags, categories, tagColors } from "../config/skillsList"
+import {
+  skillDict,
+  tags,
+  categories,
+  tagColors,
+  type CategoryKey,
+  type Skill,
+  type SkillCategory,
+  type TagColor,
+  type TagKey,
+} from "../config/skillsList"
 import ClickAwayListener from "react-click-away-listener"
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion"
 import SectionHeading from "./sectionHeading"
 
 // Dark canvas text keeps lifted success/info pill backgrounds legible;
 // the accent hue is dark enough to keep white text instead.
-const FILTER_BTN_ON = {
+const FILTER_BTN_ON: Record<TagColor, string> = {
   info: "border border-info bg-info text-canvas",
   success: "border border-success bg-success text-canvas",
   // accent-strong is the filled role behind white text; plain accent
@@ -16,21 +35,21 @@ const FILTER_BTN_ON = {
   warning: "border border-accent-strong bg-accent-strong text-white",
   light: "border border-text-muted bg-text-muted text-canvas",
 }
-const FILTER_BTN_OFF = {
+const FILTER_BTN_OFF: Record<TagColor, string> = {
   info: "border border-info bg-transparent text-info",
   success: "border border-success bg-transparent text-success",
   warning: "border border-accent bg-transparent text-accent-hover",
   light: "border border-text-muted bg-transparent text-text-muted",
 }
 
-const TAG_BG_CLASS = {
+const TAG_BG_CLASS: Record<TagColor, string> = {
   info: "bg-info",
   success: "bg-success",
   warning: "bg-accent-strong",
   light: "bg-text-muted",
 }
 
-const TAG_TEXT_CLASS = {
+const TAG_TEXT_CLASS: Record<TagColor, string> = {
   info: "text-canvas",
   success: "text-canvas",
   warning: "text-white",
@@ -38,7 +57,7 @@ const TAG_TEXT_CLASS = {
 }
 
 // Inline style because react-tooltip owns the element the styles land on.
-const TOOLTIP_STYLE = {
+const TOOLTIP_STYLE: CSSProperties = {
   backgroundColor: "var(--surface)",
   color: "var(--text)",
   fontSize: "0.7rem",
@@ -54,37 +73,40 @@ const HOVER_SHADOW_CLASS_NAME =
 
 // The empty-state reset reuses these so recovering from no matches returns
 // to the exact first-render view instead of a second, hand-kept default set.
-function getInitialEnabledCategories() {
-  return Object.keys(categories).reduce((prevObj, categoryKey) => {
-    return {
-      ...prevObj,
-      [categoryKey]:
-        categories[categoryKey] === categories.personal ? false : true,
-    }
-  }, {})
+function getInitialEnabledCategories(): Record<CategoryKey, boolean> {
+  const enabledCategories = {} as Record<CategoryKey, boolean>
+  for (const categoryKey of Object.keys(categories) as CategoryKey[]) {
+    enabledCategories[categoryKey] =
+      categories[categoryKey] !== categories.personal
+  }
+  return enabledCategories
 }
 
-function getInitialEnabledTags() {
-  return Object.keys(tags).reduce((prevObj, tagKey) => {
-    return {
-      ...prevObj,
-      [tagKey]: tags[tagKey] === tags.aquainted ? false : true,
-    }
-  }, {})
+function getInitialEnabledTags(): Record<TagKey, boolean> {
+  const enabledTags = {} as Record<TagKey, boolean>
+  for (const tagKey of Object.keys(tags) as TagKey[]) {
+    enabledTags[tagKey] = tags[tagKey] !== tags.aquainted
+  }
+  return enabledTags
 }
 
-function getFilteredTagKeys(enabledTags) {
-  return Object.keys(enabledTags).filter((tagKey) => enabledTags[tagKey])
+function getFilteredTagKeys(enabledTags: Record<TagKey, boolean>): TagKey[] {
+  return (Object.keys(enabledTags) as TagKey[]).filter(
+    (tagKey) => enabledTags[tagKey]
+  )
 }
 
 // Search covers every user-facing label on a skill, so a word only present
 // in a description or a tag still finds it; the query arrives normalized
 // (trimmed, lowercased) so callers normalize once per keystroke.
-function skillMatchesSearchQuery(skill, normalizedQuery) {
+function skillMatchesSearchQuery(
+  skill: Skill,
+  normalizedQuery: string
+): boolean {
   if (!normalizedQuery) {
     return true
   }
-  const tagLabels = skill.tags.map((tagKey) => tags[tagKey] || tagKey)
+  const tagLabels = skill.tags.map((tagKey) => tags[tagKey])
   const searchableText = [
     skill.title,
     skill.description || "",
@@ -98,45 +120,45 @@ function skillMatchesSearchQuery(skill, normalizedQuery) {
 
 // One predicate shared by the section rendering and the result count so the
 // count can never drift from what is actually on screen.
-function getSkillKeysForCategory(category, filteredTagKeys, normalizedQuery) {
-  return Object.keys(skillDict)
+function getSkillKeysForCategory(
+  category: SkillCategory,
+  filteredTagKeys: readonly TagKey[],
+  normalizedQuery: string
+): string[] {
+  return Object.entries(skillDict)
     .filter(
-      (skillKey) =>
-        skillDict[skillKey].category === category &&
+      ([, skill]) =>
+        skill.category === category &&
         // only include skills that have every matching enabled tag.
         // e.g. if a skill has the tool and aquainted tags, and the enabled tags are knowledge and tool,
         // don't show it, but do show a skill that only has the knowledge tag,
         // only has the tool tag, or has both the knowledge and tool tags
-        !skillDict[skillKey].tags.filter(
-          (tagName) => !filteredTagKeys.includes(tagName)
-        ).length &&
-        skillMatchesSearchQuery(skillDict[skillKey], normalizedQuery)
+        !skill.tags.filter((tagName) => !filteredTagKeys.includes(tagName))
+          .length &&
+        skillMatchesSearchQuery(skill, normalizedQuery)
     )
-    .sort((skillKey1, skillKey2) => {
-      if (
-        skillDict[skillKey1].title.toLowerCase() <
-        skillDict[skillKey2].title.toLowerCase()
-      ) {
+    .sort(([, firstSkill], [, secondSkill]) => {
+      if (firstSkill.title.toLowerCase() < secondSkill.title.toLowerCase()) {
         return -1
       }
-      if (
-        skillDict[skillKey1].title.toLowerCase() >
-        skillDict[skillKey2].title.toLowerCase()
-      ) {
+      if (firstSkill.title.toLowerCase() > secondSkill.title.toLowerCase()) {
         return 1
       } else {
         return 0
       }
     })
+    .map(([skillKey]) => skillKey)
 }
 
 export default function Skills() {
   const shouldReduceMotion = useReducedMotion()
-  const [enabledCategories, setEnabledCategories] = useState(
-    getInitialEnabledCategories
-  )
+  const [enabledCategories, setEnabledCategories] = useState<
+    Record<CategoryKey, boolean>
+  >(getInitialEnabledCategories)
 
-  const [enabledTags, setEnabledTags] = useState(getInitialEnabledTags)
+  const [enabledTags, setEnabledTags] = useState<Record<TagKey, boolean>>(
+    getInitialEnabledTags
+  )
 
   const [searchQuery, setSearchQuery] = useState("")
 
@@ -152,22 +174,22 @@ export default function Skills() {
   // included) through the AnimatePresence exit below instead of lingering
   // as an empty heading while other categories still have matches.
   const visibleSkillCountsByCategory = useMemo(() => {
-    const countsByCategory = {}
-    Object.keys(enabledCategories)
-      .filter((categoryKey) => enabledCategories[categoryKey])
-      .forEach((categoryKey) => {
+    const countsByCategory = {} as Record<CategoryKey, number>
+    for (const categoryKey of Object.keys(enabledCategories) as CategoryKey[]) {
+      if (enabledCategories[categoryKey]) {
         countsByCategory[categoryKey] = getSkillKeysForCategory(
           categoryKey,
           filteredTagKeys,
           normalizedQuery
         ).length
-      })
+      }
+    }
     return countsByCategory
   }, [enabledCategories, filteredTagKeys, normalizedQuery])
 
-  const visibleCategoryKeys = Object.keys(visibleSkillCountsByCategory).filter(
-    (categoryKey) => visibleSkillCountsByCategory[categoryKey] > 0
-  )
+  const visibleCategoryKeys = (
+    Object.keys(visibleSkillCountsByCategory) as CategoryKey[]
+  ).filter((categoryKey) => visibleSkillCountsByCategory[categoryKey] > 0)
 
   const visibleSkillCount = Object.values(visibleSkillCountsByCategory).reduce(
     (totalCount, categoryCount) => totalCount + categoryCount,
@@ -251,6 +273,16 @@ export default function Skills() {
   )
 }
 
+interface FilterBarProps {
+  enabledTags: Record<TagKey, boolean>
+  setEnabledTags: Dispatch<SetStateAction<Record<TagKey, boolean>>>
+  enabledCategories: Record<CategoryKey, boolean>
+  setEnabledCategories: Dispatch<SetStateAction<Record<CategoryKey, boolean>>>
+  searchQuery: string
+  setSearchQuery: Dispatch<SetStateAction<string>>
+  visibleSkillCount: number
+}
+
 function FilterBar({
   enabledTags,
   setEnabledTags,
@@ -259,8 +291,8 @@ function FilterBar({
   searchQuery,
   setSearchQuery,
   visibleSkillCount,
-}) {
-  function handleSearchKeyDown(event) {
+}: FilterBarProps) {
+  function handleSearchKeyDown(event: ReactKeyboardEvent<HTMLInputElement>) {
     // Escape is the expected way out of a text filter; clearing here keeps
     // focus in the field instead of also triggering any page-level handler.
     if (event.key === "Escape") {
@@ -309,23 +341,25 @@ function FilterBar({
         <div className="w-full pt-1 lg:w-auto">
           <p className="font-display font-bold text-heading">Categories</p>
           <div className="-ml-1">
-            {Object.keys(enabledCategories).map((categoryKey) => {
-              return (
-                <FilterButton
-                  key={categoryKey}
-                  text={categories[categoryKey]}
-                  itemKey={categoryKey}
-                  items={enabledCategories}
-                  setItem={setEnabledCategories}
-                />
-              )
-            })}
+            {(Object.keys(enabledCategories) as CategoryKey[]).map(
+              (categoryKey) => {
+                return (
+                  <FilterButton
+                    key={categoryKey}
+                    text={categories[categoryKey]}
+                    itemKey={categoryKey}
+                    items={enabledCategories}
+                    setItem={setEnabledCategories}
+                  />
+                )
+              }
+            )}
           </div>
         </div>
         <div className="w-full pt-1 lg:w-auto">
           <p className="font-display font-bold text-heading">Type</p>
           <div className="-ml-1">
-            {Object.keys(enabledTags).map((tagKey) => {
+            {(Object.keys(enabledTags) as TagKey[]).map((tagKey) => {
               return (
                 <FilterButton
                   color={tagColors[tagKey]}
@@ -345,11 +379,29 @@ function FilterBar({
   )
 }
 
-function FilterButton({ itemKey, setItem, text, items, color = "light" }) {
-  // aquainted button has special styling and a tooltip
-  const isAquaintedButton = itemKey === tags.aquainted
+interface FilterButtonProps<K extends string> {
+  itemKey: K
+  items: Record<K, boolean>
+  setItem: Dispatch<SetStateAction<Record<K, boolean>>>
+  text: string
+  color?: TagColor
+  // The aquainted filter carries the striped treatment and tooltip.
+  striped?: boolean
+}
+
+function FilterButton<K extends string>({
+  itemKey,
+  setItem,
+  text,
+  items,
+  color = "light",
+  striped = false,
+}: FilterButtonProps<K>) {
   function handleClick() {
-    setItem({ ...items, [itemKey]: !items[itemKey] })
+    setItem((previousItems) => ({
+      ...previousItems,
+      [itemKey]: !previousItems[itemKey],
+    }))
   }
   const variantClass = items[itemKey]
     ? FILTER_BTN_ON[color]
@@ -359,22 +411,16 @@ function FilterButton({ itemKey, setItem, text, items, color = "light" }) {
       type="button"
       onClick={handleClick}
       aria-pressed={items[itemKey]}
-      aria-describedby={
-        isAquaintedButton ? "aquainted-filter-description" : undefined
-      }
+      aria-describedby={striped ? "aquainted-filter-description" : undefined}
       className={`relative mb-2 ml-0 mr-2 rounded-full px-2 py-2 text-xs uppercase ${HOVER_SHADOW_CLASS_NAME} ${variantClass} ${
-        isAquaintedButton ? STRIPED_CLASS_NAME : ""
+        striped ? STRIPED_CLASS_NAME : ""
       }`}
     >
       <div className="relative flex items-center">
-        <span
-          style={
-            isAquaintedButton ? { textShadow: "1px 1px 2px black" } : undefined
-          }
-        >
+        <span style={striped ? { textShadow: "1px 1px 2px black" } : undefined}>
           {text}
         </span>
-        {isAquaintedButton && (
+        {striped && (
           <div className="hidden lg:inline-block">
             <Tooltip
               positionStrategy="fixed"
@@ -388,8 +434,7 @@ function FilterButton({ itemKey, setItem, text, items, color = "light" }) {
             {/* The hover tooltip never reaches keyboard users, so the
                 same explanation rides along as the button description. */}
             <span id="aquainted-filter-description" className="sr-only">
-              Skills I'm familiar with but haven't used as much or as
-              recently
+              Skills I'm familiar with but haven't used as much or as recently
             </span>
             <div
               aria-hidden="true"
@@ -405,12 +450,19 @@ function FilterButton({ itemKey, setItem, text, items, color = "light" }) {
   )
 }
 
+interface CategorySectionProps {
+  category: SkillCategory
+  enabledTags: Record<TagKey, boolean>
+  normalizedQuery: string
+  shouldReduceMotion?: boolean
+}
+
 function CategorySection({
   category,
   enabledTags,
   normalizedQuery,
   shouldReduceMotion = false,
-}) {
+}: CategorySectionProps) {
   const filteredTags = useMemo(
     () => getFilteredTagKeys(enabledTags),
     [enabledTags]
@@ -425,9 +477,12 @@ function CategorySection({
       <div className="w-full pt-5">
         <h3 className="uppercase">{category}</h3>
         <div className="-ml-2 flex flex-wrap">
-          {filteredCategorySkillKeys.map((skillKey) => (
-            <Skill key={skillKey} skillKey={skillKey} />
-          ))}
+          {filteredCategorySkillKeys.map((skillKey) => {
+            const skill = skillDict[skillKey]
+            return skill ? (
+              <SkillPill key={skillKey} skillKey={skillKey} skill={skill} />
+            ) : null
+          })}
         </div>
       </div>
     )
@@ -439,6 +494,7 @@ function CategorySection({
       <div className="-ml-2 flex flex-wrap">
         <AnimatePresence initial={false}>
           {filteredCategorySkillKeys.map((skillKey, index) => {
+            const skill = skillDict[skillKey]
             return (
               <motion.div
                 key={`${skillKey}_motion_width`}
@@ -459,7 +515,13 @@ function CategorySection({
                     wordWrap: "break-word",
                   }}
                 >
-                  <Skill key={skillKey} skillKey={skillKey} />
+                  {skill ? (
+                    <SkillPill
+                      key={skillKey}
+                      skillKey={skillKey}
+                      skill={skill}
+                    />
+                  ) : null}
                 </div>
               </motion.div>
             )
@@ -470,8 +532,12 @@ function CategorySection({
   )
 }
 
-function Skill({ skillKey }) {
-  const skill = skillDict[skillKey]
+interface SkillPillProps {
+  skillKey: string
+  skill: Skill
+}
+
+function SkillPill({ skillKey, skill }: SkillPillProps) {
   const firstTag = skill.tags[0]
   const bgColor = TAG_BG_CLASS[tagColors[firstTag]]
   const textColor = TAG_TEXT_CLASS[tagColors[firstTag]]
@@ -480,7 +546,7 @@ function Skill({ skillKey }) {
   const hasEvidenceLinks = evidenceLinks.length > 0
   const [tooltipIsOpen, setTooltipIsOpen] = useState(false)
   const [isClickFocused, setIsClickFocused] = useState(false)
-  const pillButtonRef = useRef(null)
+  const pillButtonRef = useRef<HTMLButtonElement>(null)
   function handleHoverIn() {
     if (!tooltipIsOpen) {
       setTooltipIsOpen(true)
@@ -509,7 +575,7 @@ function Skill({ skillKey }) {
   }
   // Escape is the keyboard way out of a pinned tooltip; the pill keeps
   // focus because it is the control the user pinned it from.
-  function handlePillKeyDown(event) {
+  function handlePillKeyDown(event: ReactKeyboardEvent<HTMLButtonElement>) {
     if (event.key === "Escape" && isClickFocused) {
       handleClose()
       pillButtonRef.current?.focus()
@@ -518,7 +584,7 @@ function Skill({ skillKey }) {
   // The tooltip renders outside the pill, so the click-away listener would
   // otherwise close it on the way to a link click (focusin fires before
   // click). Stopping propagation leaves the default navigation untouched.
-  function handleEvidenceLinkEvent(event) {
+  function handleEvidenceLinkEvent(event: SyntheticEvent) {
     event.stopPropagation()
   }
   return (

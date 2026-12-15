@@ -8,6 +8,7 @@ module.exports = {
     // Canvas particle engine is decorative and ESM-only; mock it in tests
     "^@tsparticles/react$": `<rootDir>/__mocks__/tsparticles-react.ts`,
     "^@tsparticles/slim$": `<rootDir>/__mocks__/tsparticles-slim.ts`,
+    "^@tsparticles/plugin-manual-particles$": `<rootDir>/__mocks__/tsparticles-plugin-manual-particles.ts`,
   },
   testPathIgnorePatterns: [`node_modules`, `\\.cache`, `<rootDir>.*/public`],
   transformIgnorePatterns: [

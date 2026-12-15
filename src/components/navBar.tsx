@@ -1,33 +1,12 @@
 import { useEffect, useRef, useState } from "react"
 import { StaticImage } from "gatsby-plugin-image"
-import { FaLinkedinIn, FaGithub, FaFileAlt } from "react-icons/fa"
-import { GITHUB_URL, LINKEDIN_URL, RESUME_HREF } from "../config/siteLinks"
+import { SOCIAL_LINKS } from "../config/siteLinks"
+import type { SiteSection } from "../config/siteSections"
 import ThemeToggle from "./themeToggle"
 const FOCUS_CLASS_NAME =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
 const NAV_LINK_CLASS_NAME =
   "block w-full py-1 font-extrabold tracking-wider uppercase transition hover:-translate-y-px hover:drop-shadow-[0_0.2rem_0.2rem_rgba(0,0,0,0.2)] active:translate-y-px"
-
-const SOCIAL_LINKS = [
-  {
-    label: "LinkedIn",
-    href: LINKEDIN_URL,
-    Icon: FaLinkedinIn,
-    ariaLabel: "LinkedIn (opens in new tab)",
-  },
-  {
-    label: "GitHub",
-    href: GITHUB_URL,
-    Icon: FaGithub,
-    ariaLabel: "GitHub (opens in new tab)",
-  },
-  {
-    label: "Résumé",
-    href: RESUME_HREF,
-    Icon: FaFileAlt,
-    ariaLabel: "Résumé PDF (opens in new tab)",
-  },
-]
 
 // Why: the palette is a sibling subtree on the homepage, so the nav asks
 // it to open by event instead of the page lifting palette state to both.
@@ -37,11 +16,17 @@ function openCommandPalette() {
   }
 }
 
-export default function Navbar({ siteSections }) {
+export interface NavbarProps {
+  siteSections: SiteSection[]
+}
+
+export default function Navbar({ siteSections }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [activeAnchor, setActiveAnchor] = useState(siteSections[0]?.anchor)
-  const scrollProgressRef = useRef(null)
-  const toggleButtonRef = useRef(null)
+  const [activeAnchor, setActiveAnchor] = useState<string | undefined>(
+    siteSections[0]?.anchor
+  )
+  const scrollProgressRef = useRef<HTMLDivElement>(null)
+  const toggleButtonRef = useRef<HTMLButtonElement>(null)
 
   function closeMenu() {
     setMenuOpen(false)
@@ -53,7 +38,7 @@ export default function Navbar({ siteSections }) {
     if (!menuOpen) {
       return undefined
     }
-    function handleKeyDown(event) {
+    function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setMenuOpen(false)
         toggleButtonRef.current?.focus()
@@ -64,7 +49,7 @@ export default function Navbar({ siteSections }) {
   }, [menuOpen])
 
   useEffect(() => {
-    let animationFrameId = null
+    let animationFrameId: number | null = null
 
     function updateScrollState() {
       animationFrameId = null
