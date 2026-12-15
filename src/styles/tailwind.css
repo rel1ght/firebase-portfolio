@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* Ensure Gatsby / React sources are scanned for class names */
-@source "../**/*.{js,jsx}";
+@source "../**/*.{ts,tsx}";
 
 /*
  * Role values live outside @theme so the light/dark toggle can remap
@@ -41,7 +41,7 @@
 
 /* Light remaps the same roles only, so utilities keep working unchanged.
    Text roles darken until they clear 4.5:1 on canvas, surface, and
-   surface-raised (compare contrast.test.js light pairs); accent and
+   surface-raised (compare contrast.test.ts light pairs); accent and
    accent-strong keep their dark values because both already clear their
    bars on light grounds (accent 4.09:1 on canvas for large/graphical use,
    white-on-accent-strong 5.53:1 filled). Gold darkens to a mustard that
@@ -64,7 +64,7 @@
   --gold: #8a6d00;
 }
 
-/* Particle blobs are filled with dark-surface hexes in particles.js, so
+/* Particle blobs are filled with dark-surface hexes in particles.tsx, so
    on a light canvas they would read as dark smudges behind the hero text;
    the hero layout is built to stand without them. */
 :root[data-theme="light"] .particles-layer {
@@ -86,10 +86,12 @@
   --color-info: var(--info);
   --color-info-hover: var(--info-hover);
   --color-gold: var(--gold);
-  --font-sans: "Muli", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+  --font-sans:
+    "Muli", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Rambla", -apple-system, BlinkMacSystemFont, "Segoe UI",
-    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display:
+    "Rambla", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
   --radius-theme: 1.5rem;
 }
 
