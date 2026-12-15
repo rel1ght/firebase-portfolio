@@ -6,11 +6,11 @@ function FenceContent() {
     <>
       <div className="flex flex-col items-center">
         <div className="flex w-full flex-col items-center">
-          <h2 className="mb-1 w-full max-w-4xl px-4 text-center">Fence</h2>
+          <p className="mb-1 w-full max-w-4xl px-4 text-center font-display text-[3.5rem] font-bold text-heading">Fence</p>
           <div className="mb-4 w-full max-w-4xl px-4 text-center">
-            <h6 className="text-success uppercase">
+            <p className="font-display font-bold text-success uppercase">
               A tool to enhance the online artist experience
-            </h6>
+            </p>
           </div>
         </div>
         <div className="flex w-full flex-wrap">
@@ -37,7 +37,7 @@ function FenceContent() {
                 set out to address the issues artists face when trying to sell
                 their work online.
               </p>
-              <h5 className="text-accent mt-3">The Premise:</h5>
+              <h2 className="text-accent-hover mt-3 text-base">The Premise:</h2>
               <p>
                 Online shops such as Redbubble and Society6 offer digital
                 artists a fantastic opportunity to reach a wide audience and put
@@ -50,7 +50,7 @@ function FenceContent() {
                 anything. In return, the marketplace takes a percentage of the
                 sale.
               </p>
-              <h5 className="text-accent mt-3">The Problem:</h5>
+              <h2 className="text-accent-hover mt-3 text-base">The Problem:</h2>
               <div className="flex w-full flex-wrap">
                 <div className="w-full md:w-1/2">
                   <p>
@@ -83,7 +83,7 @@ function FenceContent() {
                   <img
                     className="max-h-full w-auto max-w-full rounded"
                     src="/img/fencecopyrightviolation.jpg"
-                    alt=""
+                    alt="Art from Katie Holmes, an example of copied artwork"
                     loading="lazy"
                   />
                   <p className="mt-1 text-center text-sm">
@@ -91,7 +91,7 @@ function FenceContent() {
                   </p>
                 </div>
               </div>
-              <h5 className="text-accent mt-3">The Solution:</h5>
+              <h2 className="text-accent-hover mt-3 text-base">The Solution:</h2>
               <p className="text-lg text-text">
                 Give the online artist one place where they can manage all of
                 their accounts at once.
@@ -119,14 +119,10 @@ function FenceContent() {
                 target="_blank"
                 href="/img/Fence Case Study.pdf"
                 rel="noreferrer"
+                className="text-info mx-auto inline-flex cursor-pointer items-center rounded-lg border-2 border-info bg-transparent px-4 py-2 text-lg hover:bg-info/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
               >
-                <button
-                  type="button"
-                  className="text-info mx-auto inline-flex cursor-pointer items-center rounded-lg border-2 border-info bg-transparent px-4 py-2 text-lg hover:bg-info/10"
-                >
-                  Fence Case Study
-                  <FaDownload className="ml-1 pl-1" />
-                </button>
+                Fence Case Study
+                <FaDownload aria-hidden="true" className="ml-1 pl-1" />
               </a>
             </span>
           </div>

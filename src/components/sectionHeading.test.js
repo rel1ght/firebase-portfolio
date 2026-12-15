@@ -12,6 +12,6 @@ describe("SectionHeading", () => {
 
     const eyebrow = screen.getByText("Work history")
     expect(eyebrow.className).toContain("uppercase")
-    expect(eyebrow.className).toContain("text-accent")
+    expect(eyebrow.className).toContain("text-accent-hover")
   })
 })

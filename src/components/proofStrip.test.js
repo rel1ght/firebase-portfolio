@@ -55,6 +55,6 @@ describe("ProofStrip", () => {
     expect(container.querySelector("dl").className).toContain("grid-cols-2")
 
     const firstValue = container.querySelector("dd")
-    expect(firstValue.className).toContain("text-accent")
+    expect(firstValue.className).toContain("text-accent-hover")
   })
 })

@@ -13,7 +13,7 @@ export default function Education() {
               <div className="flex flex-col justify-between md:flex-row">
                 <div className="w-full">
                   <div className="mb-2 flex flex-col-reverse justify-between gap-2 xl:flex-row xl:items-center">
-                    <h3 className="text-accent">
+                    <h3 className="text-accent-hover">
                       University of Nebraska at Omaha
                     </h3>
                     <p className="shrink-0 text-info">August 2017 - May 2020</p>
@@ -46,7 +46,7 @@ export default function Education() {
             <div className="flex flex-col justify-between md:flex-row">
               <div className="w-full">
                 <div className="mb-2 flex flex-col-reverse justify-between gap-2 xl:flex-row xl:items-center">
-                  <h3 className="text-accent">Utah Valley University</h3>
+                  <h3 className="text-accent-hover">Utah Valley University</h3>
                   <p className="shrink-0 text-info">
                     August 2014 - December 2015
                   </p>

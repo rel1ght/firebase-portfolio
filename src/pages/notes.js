@@ -20,7 +20,7 @@ export default function Notes() {
         {/* Eyebrow + display title mirror SectionHeading, but as an h1
             because this is a standalone page rather than a homepage
             section. */}
-        <p className="mb-2 text-sm font-semibold tracking-[0.2em] text-accent uppercase">
+        <p className="mb-2 text-sm font-semibold tracking-[0.2em] text-accent-hover uppercase">
           Writing
         </p>
         <h1 className="mb-4 text-4xl">Notes</h1>
@@ -37,7 +37,7 @@ export default function Notes() {
                   to={`/notes/${note.slug}/`}
                   className={`group block rounded ${FOCUS_CLASS_NAME}`}
                 >
-                  <h2 className="text-info transition group-hover:text-accent">
+                  <h2 className="text-info transition group-hover:text-accent-hover">
                     {note.title}
                   </h2>
                 </Link>

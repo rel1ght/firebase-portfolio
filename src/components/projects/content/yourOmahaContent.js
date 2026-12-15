@@ -6,11 +6,11 @@ function YourOmahaContent() {
     <>
       <div className="flex flex-col items-center">
         <div className="flex w-full flex-col items-center">
-          <h2 className="mb-1 w-full max-w-4xl px-4 text-center">Your Omaha</h2>
+          <p className="mb-1 w-full max-w-4xl px-4 text-center font-display text-[3.5rem] font-bold text-heading">Your Omaha</p>
           <div className="mb-4 w-full max-w-4xl px-4 text-center">
-            <h6 className="text-success uppercase">
+            <p className="font-display font-bold text-success uppercase">
               A medium for citizen engagement and ownership of local communities
-            </h6>
+            </p>
           </div>
         </div>
         <div className="flex w-full flex-wrap">
@@ -37,7 +37,7 @@ function YourOmahaContent() {
                 design. It was created by me and 3 other individuals as we
                 worked to address issues in our local community.
               </p>
-              <h5 className="text-accent mt-3">The Premise:</h5>
+              <h2 className="text-accent-hover mt-3 text-base">The Premise:</h2>
               <p>
                 Our team, along with six others, were tasked with designing a
                 way to improve Omaha through the use of technology, as part of a
@@ -51,7 +51,7 @@ function YourOmahaContent() {
               <p>
                 We decided that a smart city started with a connected community.
               </p>
-              <h5 className="text-accent mt-3">The Problem:</h5>
+              <h2 className="text-accent-hover mt-3 text-base">The Problem:</h2>
 
               <p>
                 There’s a disconnect that is long-standing and widely felt. Some
@@ -64,7 +64,7 @@ function YourOmahaContent() {
                 representation in their local government the most.
               </p>
 
-              <h5 className="text-accent mt-3">The Solution:</h5>
+              <h2 className="text-accent-hover mt-3 text-base">The Solution:</h2>
               <p className="text-text m-4">
                 <span className="text-lg">Create an app that:</span>
                 <ol className="mt-2">
@@ -159,14 +159,14 @@ function YourOmahaContent() {
           </div>
           <div className="mb-4 mt-3 flex w-full flex-wrap justify-center">
             <span className="rounded">
-              <a target="_blank" href="/img/Your Omaha.pdf" rel="noreferrer">
-                <button
-                  type="button"
-                  className="text-info mx-auto inline-flex cursor-pointer items-center rounded-lg border-2 border-info bg-transparent px-4 py-2 text-lg hover:bg-info/10"
-                >
-                  Your Omaha Poster
-                  <FaDownload className="ml-1 pl-1" />
-                </button>
+              <a
+                target="_blank"
+                href="/img/Your Omaha.pdf"
+                rel="noreferrer"
+                className="text-info mx-auto inline-flex cursor-pointer items-center rounded-lg border-2 border-info bg-transparent px-4 py-2 text-lg hover:bg-info/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              >
+                Your Omaha Poster
+                <FaDownload aria-hidden="true" className="ml-1 pl-1" />
               </a>
             </span>
           </div>

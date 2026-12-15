@@ -7,23 +7,23 @@ function msgContent() {
     <>
       <div className="flex flex-col items-center">
         <div className="flex w-full flex-col items-center">
-          <h2 className="text-text mb-1 mx-auto w-full max-w-4xl px-4 text-center">
+          <p className="text-text mb-1 mx-auto w-full max-w-4xl px-4 text-center font-display text-[3.5rem] font-bold">
             Mountain Sky Goldens
-          </h2>
+          </p>
           <div className="mb-4 w-full max-w-4xl px-4 text-center">
-            <h6 className="text-success uppercase">
+            <p className="font-display font-bold text-success uppercase">
               A custom-built website for the cutest puppies around
-            </h6>
+            </p>
           </div>
         </div>
         <div className="flex w-full flex-wrap">
           <div className="my-2 w-full">
-            <h4 className="text-accent text-center">
+            <h2 className="text-accent-hover text-center text-base">
               See the finished site at{" "}
               <a href="https://mountainskygoldens.com">
-                mountainskygoldens.com <FaExternalLinkAlt className="pl-1" />
+                mountainskygoldens.com <FaExternalLinkAlt aria-hidden="true" className="pl-1" />
               </a>
-            </h4>
+            </h2>
           </div>
           <div className="mx-auto mb-2 w-full max-w-4xl px-4">
             <ImageCarousel

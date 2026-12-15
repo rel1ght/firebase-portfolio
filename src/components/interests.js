@@ -27,7 +27,7 @@ function ArtInterest() {
       <img
         src="img/9.JPG"
         className="mx-auto mb-4 block w-3/4 max-w-full rounded"
-        alt="Responsive image"
+        alt="Drawing of a woman in profile whose hair flows into a blue and green watercolor landscape with trees and birds"
         loading="lazy"
       />
       <p>
@@ -50,7 +50,7 @@ function GenArtInterest() {
       <img
         src="img/pearlearring.jpg"
         className="mx-auto mb-4 block w-3/4 max-w-full rounded"
-        alt="Responsive image"
+        alt="Generative pixel-art recreation of Girl with a Pearl Earring made of multicolored squares on a black background"
         loading="lazy"
       />
       <p className="mb-0">
@@ -74,7 +74,7 @@ function TechInterest() {
       <img
         src="img/raspberrypi.jpg"
         className="mx-auto mb-4 block w-3/4 max-w-full rounded"
-        alt="Responsive image"
+        alt="Raspberry Pi board"
         loading="lazy"
       />
       <p>
@@ -97,7 +97,7 @@ function OutdoorsInterest() {
       <img
         src="img/Mountainlake.jpg"
         className="mx-auto mb-4 block w-3/4 max-w-full rounded"
-        alt="Responsive image"
+        alt="Mountain lake"
         loading="lazy"
       />
       <p>

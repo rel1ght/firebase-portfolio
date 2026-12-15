@@ -15,9 +15,9 @@ const Particles = lazy(() => import("./particles"))
 
 const FOCUS_CLASS_NAME =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-const PRIMARY_CTA_CLASS_NAME = `inline-flex items-center justify-center rounded-full bg-accent px-6 py-3 font-semibold text-white hover:opacity-90 ${FOCUS_CLASS_NAME}`
-const SECONDARY_CTA_CLASS_NAME = `inline-flex items-center justify-center rounded-full border border-text px-6 py-3 font-semibold text-text hover:border-accent hover:text-accent ${FOCUS_CLASS_NAME}`
-const TEXT_LINK_CLASS_NAME = `text-info hover:text-accent ${FOCUS_CLASS_NAME}`
+const PRIMARY_CTA_CLASS_NAME = `inline-flex items-center justify-center rounded-full bg-accent-strong px-6 py-3 font-semibold text-white hover:opacity-90 ${FOCUS_CLASS_NAME}`
+const SECONDARY_CTA_CLASS_NAME = `inline-flex items-center justify-center rounded-full border border-text px-6 py-3 font-semibold text-text hover:border-accent hover:text-accent-hover ${FOCUS_CLASS_NAME}`
+const TEXT_LINK_CLASS_NAME = `text-info hover:text-accent-hover ${FOCUS_CLASS_NAME}`
 
 const SOCIAL_LINKS = [
   {
@@ -89,7 +89,7 @@ export default function About() {
           <h1 className="mb-3 text-5xl leading-none text-heading sm:text-6xl lg:text-7xl">
             Tyler Manion
           </h1>
-          <p className="mb-4 text-2xl font-semibold text-accent sm:text-3xl">
+          <p className="mb-4 text-2xl font-semibold text-accent-hover sm:text-3xl">
             UX Designer &amp; Frontend Developer
           </p>
           <p className="text-lg mb-8 max-w-2xl">
@@ -135,7 +135,7 @@ export default function About() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={ariaLabel}
-                  className={`mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-surface-raised text-2xl text-white transition-colors hover:bg-accent hover:text-white ${FOCUS_CLASS_NAME}`}
+                  className={`mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-surface-raised text-2xl text-white transition-colors hover:bg-accent-strong hover:text-white ${FOCUS_CLASS_NAME}`}
                 >
                   <Icon aria-hidden="true" />
                 </a>

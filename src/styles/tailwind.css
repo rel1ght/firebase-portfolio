@@ -12,6 +12,12 @@
  * success/info are lifted from their legacy values (#58682d / #41769b,
  * ~2.9:1 and ~3.6:1 on the canvas) so text in those roles stays legible
  * on dark surfaces; accent keeps the legacy warning hue.
+ *
+ * Accent is split by job because no single hue passes every pair:
+ * accent-hover (#d97b52) is the small-text role (5.78:1 on canvas,
+ * 4.68:1 on surface), accent-strong (#a84e2e) is the filled-background
+ * role behind white text (5.53:1), and plain accent stays for large
+ * display text, borders, and decorative fills where 3:1 is enough.
  */
 :root {
   --canvas: #181823;
@@ -23,6 +29,7 @@
   --heading: #c9ced8;
   --accent: #bd5d38;
   --accent-hover: #d97b52;
+  --accent-strong: #a84e2e;
   --success: #8ca653;
   --info: #639cc4;
   --info-hover: #8fc0e8;
@@ -39,6 +46,7 @@
   --color-heading: var(--heading);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --color-accent-strong: var(--accent-strong);
   --color-success: var(--success);
   --color-info: var(--info);
   --color-info-hover: var(--info-hover);
@@ -56,6 +64,34 @@
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
+    }
+  }
+
+  /* Every element gets the same keyboard focus ring so a control added
+     without a focus utility is still visible; accent-hover clears 3:1
+     against canvas, surface, and surface-raised alike. Components may
+     still opt into their own offset via utilities. */
+  :focus-visible {
+    outline: 2px solid var(--accent-hover);
+    outline-offset: 3px;
+  }
+
+  /* CSS here only drives decorative hover transitions — there are no
+     CSS keyframe entrances to strand at an intermediate state, and
+     JS-driven motion (Reveal, particles, skills) gates itself — so
+     near-zeroing durations under reduced motion is safe and does not
+     hide content. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
     }
   }
 

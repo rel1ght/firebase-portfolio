@@ -16,24 +16,24 @@ export default function SakiContent() {
   return (
     <div className="flex flex-col items-center">
       <div className="flex w-full flex-col items-center">
-        <h2 className="mb-1 w-full max-w-4xl px-4 text-center">
+        <p className="mb-1 w-full max-w-4xl px-4 text-center font-display text-[3.5rem] font-bold text-heading">
           Omaha SAKI Dashboard
-        </h2>
+        </p>
         <div className="mb-4 w-full max-w-4xl px-4 text-center">
-          <h6 className="text-success uppercase">
+          <p className="font-display font-bold text-success uppercase">
             A public information page to increase awareness and accountability
-          </h6>
+          </p>
         </div>
       </div>
       <div className="mx-auto mt-2 max-w-7xl px-4">
         <div className="flex w-full flex-wrap">
           <div className="my-2 w-full">
-            <h4 className="text-accent text-center">
+            <h2 className="text-accent-hover text-center text-base">
               See the full SAKI Dashboard at{" "}
               <a href="https://omaha-saki.htilabs.org">
-                omaha-saki.htilabs.org <FaExternalLinkAlt className="pl-1" />
+                omaha-saki.htilabs.org <FaExternalLinkAlt aria-hidden="true" className="pl-1" />
               </a>
-            </h4>
+            </h2>
           </div>
         </div>
         <div className="flex w-full flex-wrap">
@@ -77,10 +77,10 @@ export default function SakiContent() {
             </p>
             <div className="p-3 md:p-5">
               <div className="mb-4">
-                <h5 className="text-accent">
+                <h2 className="text-accent-hover text-base">
                   Goal 1: Present the provided information in a
                   quickly-scannable way.
-                </h5>
+                </h2>
                 <p>
                   The primary audience of this subject matter has often
                   experienced it themselves, and it's common for the abuser to
@@ -131,7 +131,7 @@ export default function SakiContent() {
                               assault
                             </Tooltip>
                             <div className="relative mr-4 inline-block cursor-pointer">
-                              <FaQuestionCircle className="absolute -top-[10px] right-[calc(-1rem-10px)] h-full box-content border-[10px] border-transparent" />
+                              <FaQuestionCircle aria-hidden="true" className="absolute -top-[10px] right-[calc(-1rem-10px)] h-full box-content border-[10px] border-transparent" />
                             </div>
                           </div>
                         </p>
@@ -144,10 +144,10 @@ export default function SakiContent() {
                 </div>
               </div>
               <div className="mb-4">
-                <h5 className="text-accent">
+                <h2 className="text-accent-hover text-base">
                   Goal 2: Include password-protected content for commitee
                   members (a grant requirement)
-                </h5>
+                </h2>
                 <div className="flex w-full flex-wrap justify-between">
                   <div className="w-full md:w-1/2">
                     <p>
@@ -165,7 +165,7 @@ export default function SakiContent() {
                     <img
                       className="max-h-full w-auto max-w-full rounded"
                       src="/img/saki-auth.jpg"
-                      alt=""
+                      alt="SAKI dashboard login page"
                       loading="lazy"
                     />
                   </div>
@@ -173,10 +173,10 @@ export default function SakiContent() {
                 <div className="flex w-full justify-center" />
               </div>
               <div className="mb-4">
-                <h5 className="text-accent">
+                <h2 className="text-accent-hover text-base">
                   Goal 3: Turn the spreadsheets representing the project's
                   progress into intuitive, quickly-updatable graphs
-                </h5>
+                </h2>
                 <p className="-mt-2">
                   This was by far the most enjoyable part to make. Using an
                   interactive data-vis library, I created graphs to illustrate
@@ -192,7 +192,7 @@ export default function SakiContent() {
                     <img
                       className="max-h-full w-auto max-w-full rounded"
                       src="/img/saki-funnel.jpg"
-                      alt=""
+                      alt="SAKI progress funnel graph"
                       loading="lazy"
                     />
                   </div>
@@ -200,7 +200,7 @@ export default function SakiContent() {
                     <img
                       className="max-h-full w-auto max-w-full rounded"
                       src="/img/saki-donut.jpg"
-                      alt=""
+                      alt="SAKI progress donut graph"
                       loading="lazy"
                     />
                   </div>

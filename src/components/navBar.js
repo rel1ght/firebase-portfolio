@@ -40,10 +40,27 @@ export default function Navbar({ siteSections }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeAnchor, setActiveAnchor] = useState(siteSections[0]?.anchor)
   const scrollProgressRef = useRef(null)
+  const toggleButtonRef = useRef(null)
 
   function closeMenu() {
     setMenuOpen(false)
   }
+
+  // Escape is the mobile menu's keyboard exit; focus returns to the
+  // toggle because the control that opened it is where the user left it.
+  useEffect(() => {
+    if (!menuOpen) {
+      return undefined
+    }
+    function handleKeyDown(event) {
+      if (event.key === "Escape") {
+        setMenuOpen(false)
+        toggleButtonRef.current?.focus()
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [menuOpen])
 
   useEffect(() => {
     let animationFrameId = null
@@ -115,6 +132,7 @@ export default function Navbar({ siteSections }) {
         className="fixed top-0 left-0 z-[60] h-1 w-full origin-left scale-x-0 bg-accent print:hidden"
       />
       <nav
+        aria-label="Primary"
         className="fixed top-0 right-0 left-0 z-50 flex w-full flex-wrap items-center justify-between gap-y-2 bg-nav px-3 py-2 print:hidden lg:h-screen lg:w-[17rem] lg:flex-col lg:justify-start lg:gap-0 lg:px-2 lg:py-8 lg:text-center"
         id="sideNav"
       >
@@ -138,13 +156,15 @@ export default function Navbar({ siteSections }) {
           type="button"
           onClick={openCommandPalette}
           aria-label="Open command palette"
-          className="inline-flex shrink-0 items-center justify-center rounded border border-white/10 p-2 text-white focus:outline-accent-hover lg:hidden"
+          aria-haspopup="dialog"
+          className={`inline-flex shrink-0 items-center justify-center rounded border border-white/10 p-2 text-white lg:hidden ${FOCUS_CLASS_NAME}`}
         >
           <kbd aria-hidden="true">⌘K</kbd>
         </button>
         <button
+          ref={toggleButtonRef}
           id="navbar-toggle-button"
-          className="inline-flex shrink-0 items-center justify-center rounded border border-white/10 p-2 text-white focus:outline-accent-hover lg:hidden"
+          className={`inline-flex shrink-0 items-center justify-center rounded border border-white/10 p-2 text-white lg:hidden ${FOCUS_CLASS_NAME}`}
           type="button"
           onClick={() => setMenuOpen((o) => !o)}
           aria-expanded={menuOpen}
@@ -197,7 +217,8 @@ export default function Navbar({ siteSections }) {
               type="button"
               onClick={openCommandPalette}
               aria-label="Open command palette"
-              className={`flex items-center gap-2 py-1 hover:text-accent ${FOCUS_CLASS_NAME}`}
+              aria-haspopup="dialog"
+              className={`flex items-center gap-2 py-1 hover:text-accent-hover ${FOCUS_CLASS_NAME}`}
             >
               Command palette
               <kbd
@@ -214,7 +235,7 @@ export default function Navbar({ siteSections }) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={ariaLabel}
-                className={`flex items-center gap-2 py-1 hover:text-accent ${FOCUS_CLASS_NAME}`}
+                className={`flex items-center gap-2 py-1 hover:text-accent-hover ${FOCUS_CLASS_NAME}`}
               >
                 <Icon aria-hidden="true" />
                 {label}

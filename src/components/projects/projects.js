@@ -25,7 +25,7 @@ export default function Projects() {
                     className="mb-2 block w-full"
                     imgClassName="cursor-pointer rounded border-2 border-transparent brightness-[80%] grayscale-[50%] shadow-[0_5px_5px_1px_black] transition group-hover:brightness-100 group-hover:grayscale-0 hover:brightness-100 hover:grayscale-0 active:translate-y-0.5"
                   />
-                  <h3 className="text-info group-hover:text-accent">
+                  <h3 className="text-info group-hover:text-accent-hover">
                     {project.title}
                   </h3>
                   {project.outcome && <p className="mt-1">{project.outcome}</p>}

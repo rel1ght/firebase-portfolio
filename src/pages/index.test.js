@@ -52,6 +52,24 @@ describe("Index page", () => {
     )
   })
 
+  test("renders a skip link first and wraps sections in a main landmark", () => {
+    const { container } = render(<Index />)
+
+    const skipLink = screen.getByRole("link", { name: /skip to content/i })
+    expect(skipLink).toHaveAttribute("href", "#main")
+    // First anchor in the document, ahead of the nav brand link.
+    expect(container.querySelector("a")).toBe(skipLink)
+
+    const mainLandmark = screen.getByRole("main")
+    expect(mainLandmark).toHaveAttribute("id", "main")
+    expect(mainLandmark).toHaveAttribute("tabindex", "-1")
+    expect(mainLandmark).toContainElement(screen.getByText("Alpha section body"))
+    // The footer stays outside main so it keeps its contentinfo role.
+    expect(mainLandmark).not.toContainElement(
+      screen.getByText(/Built with Gatsby/)
+    )
+  })
+
   test("renders the proof strip after the first section only", () => {
     const { container } = render(<Index />)
 

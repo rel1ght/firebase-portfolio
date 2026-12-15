@@ -396,7 +396,7 @@ export default function CommandPalette() {
             value={query}
             onChange={handleQueryChange}
             onKeyDown={handleInputKeyDown}
-            className="min-w-0 flex-1 bg-transparent py-3 text-text placeholder:text-text-muted focus:outline-none"
+            className="min-w-0 flex-1 bg-transparent py-3 text-text placeholder:text-text-muted"
           />
           <kbd
             aria-hidden="true"

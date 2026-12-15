@@ -7,11 +7,11 @@ function DeepictContent() {
     <>
       <div className="flex flex-col items-center">
         <div className="flex w-full flex-col items-center">
-          <h2 className="mb-1 w-full max-w-4xl px-4 text-center">Deepict</h2>
+          <p className="mb-1 w-full max-w-4xl px-4 text-center font-display text-[3.5rem] font-bold text-heading">Deepict</p>
           <div className="mb-4 w-full max-w-4xl px-4 text-center">
-            <h6 className="text-success uppercase">
+            <p className="font-display font-bold text-success uppercase">
               A way to find new meaning in familiar photos
-            </h6>
+            </p>
           </div>
         </div>
         <div className="flex w-full flex-wrap">
@@ -34,13 +34,13 @@ function DeepictContent() {
         <div className="mx-auto mt-5 max-w-7xl px-4">
           <div className="flex w-full flex-wrap">
             <div className="w-full">
-              <h4 className="text-accent text-center">
+              <h2 className="text-accent-hover text-center text-base">
                 Working Prototype from <a href="#part2">Part 2</a> - see the
                 full site at{" "}
                 <a href="https://deepict.xyz">
-                  deepict.xyz <FaExternalLinkAlt className="pl-1" />
+                  deepict.xyz <FaExternalLinkAlt aria-hidden="true" className="pl-1" />
                 </a>
-              </h4>
+              </h2>
             </div>
             <div className="mb-5 mt-2 w-full px-5 lg:px-2">
               <iframe
@@ -71,7 +71,7 @@ function DeepictContent() {
                 pictures grow familiar the windows glaze over. Deepict is a way
                 to keep pictures fresh and preserve meaning.
               </p>
-              <h5 className="text-accent mt-3">Part 1</h5>
+              <h2 className="text-accent-hover mt-3 text-base">Part 1</h2>
               <p>
                 Although many in the I.T. Innovation program intend to use their
                 capstone as the basis for starting their own company, I didn't
@@ -117,7 +117,7 @@ function DeepictContent() {
                   <img
                     className="max-h-full w-auto max-w-full rounded"
                     src="/img/stexample.png"
-                    alt=""
+                    alt="Style transfer example"
                     loading="lazy"
                   />
                 </div>
@@ -134,20 +134,16 @@ function DeepictContent() {
                     target="_blank"
                     href="/img/Deepict Report.pdf"
                     rel="noreferrer"
+                    className="text-info mx-auto inline-flex cursor-pointer items-center rounded-lg border-2 border-info bg-transparent px-4 py-2 text-lg hover:bg-info/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
                   >
-                    <button
-                      type="button"
-                      className="text-info mx-auto inline-flex cursor-pointer items-center rounded-lg border-2 border-info bg-transparent px-4 py-2 text-lg hover:bg-info/10"
-                    >
-                      Deepict Part 1 Report
-                      <FaDownload className="ml-1 pl-1" />
-                    </button>
+                    Deepict Part 1 Report
+                    <FaDownload aria-hidden="true" className="ml-1 pl-1" />
                   </a>
                 </span>
               </div>
-              <h5 id="part2" className="text-accent mt-3">
+              <h2 id="part2" className="text-accent-hover mt-3 text-base">
                 Part 2
-              </h5>
+              </h2>
               <p className="inline">
                 {" "}
                 With the business portion out of the way, it was time to move on
@@ -380,14 +376,14 @@ function DeepictContent() {
           </p>
           <div className="mb-4 mt-3 flex w-full flex-wrap justify-center">
             <span className="rounded">
-              <a target="_blank" href="https://deepict.xyz" rel="noreferrer">
-                <button
-                  type="button"
-                  className="text-info mx-auto inline-flex cursor-pointer items-center rounded-lg border-2 border-info bg-transparent px-4 py-2 text-lg hover:bg-info/10"
-                >
-                  deepict.yxz
-                  <FaExternalLinkAlt className="ml-1 pl-1" />
-                </button>
+              <a
+                target="_blank"
+                href="https://deepict.xyz"
+                rel="noreferrer"
+                className="text-info mx-auto inline-flex cursor-pointer items-center rounded-lg border-2 border-info bg-transparent px-4 py-2 text-lg hover:bg-info/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              >
+                deepict.yxz
+                <FaExternalLinkAlt aria-hidden="true" className="ml-1 pl-1" />
               </a>
             </span>
           </div>

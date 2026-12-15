@@ -91,7 +91,7 @@ function ExperienceItem({
     <Reveal>
       <article className="mb-5 rounded-theme border border-white/10 bg-surface p-6">
         <div className="flex flex-col-reverse justify-between gap-2 xl:flex-row xl:items-center">
-          <h3 className="text-accent">{positionName}</h3>
+          <h3 className="text-accent-hover">{positionName}</h3>
           <p className="shrink-0 text-info">
             {startDate} - {endDate}
           </p>

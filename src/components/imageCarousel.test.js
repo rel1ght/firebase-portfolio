@@ -46,6 +46,19 @@ describe("ImageCarousel", () => {
     expect(thirdSlideDot).toHaveAttribute("aria-current", "true")
   })
 
+  test("derives slide alt text from separated filename stems", () => {
+    render(
+      <ImageCarousel
+        images={["/img/saki-funnel.gif", "/img/plain.jpg"]}
+        label="Project screenshots"
+      />
+    )
+
+    expect(
+      screen.getByAltText("Project screenshots 1: saki funnel")
+    ).toBeInTheDocument()
+  })
+
   test("renders nothing when there are no images", () => {
     const { container } = render(
       <ImageCarousel images={[]} label="Project screenshots" />

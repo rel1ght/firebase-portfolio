@@ -224,6 +224,39 @@ describe("Skills", () => {
     ).toBeInTheDocument()
   })
 
+  test("skill pill is a button whose pressed state tracks the pinned tooltip", async () => {
+    const user = userEvent.setup()
+    render(<Skills />)
+
+    const reactPill = screen.getByRole("button", { name: /^react$/i })
+    expect(reactPill).toHaveAttribute("aria-pressed", "false")
+
+    // Keyboard activation: focus the pill and press Enter to pin.
+    reactPill.focus()
+    await user.keyboard("{Enter}")
+
+    expect(reactPill).toHaveAttribute("aria-pressed", "true")
+    expect(screen.getByText(/used in:/i)).toBeInTheDocument()
+
+    // Escape closes the pinned tooltip and keeps focus on the pill.
+    await user.keyboard("{Escape}")
+    expect(reactPill).toHaveAttribute("aria-pressed", "false")
+    expect(reactPill).toHaveFocus()
+  })
+
+  test("filter buttons report their on/off state with aria-pressed", async () => {
+    const user = userEvent.setup()
+    render(<Skills />)
+
+    const designFilter = screen.getByRole("button", { name: /^design$/i })
+    const personalFilter = screen.getByRole("button", { name: /^personal$/i })
+    expect(designFilter).toHaveAttribute("aria-pressed", "true")
+    expect(personalFilter).toHaveAttribute("aria-pressed", "false")
+
+    await user.click(personalFilter)
+    expect(personalFilter).toHaveAttribute("aria-pressed", "true")
+  })
+
   test("skill without evidence shows no evidence links", async () => {
     const user = userEvent.setup()
     render(<Skills />)

@@ -4,7 +4,7 @@ import { PROOF_STATS } from "../config/metrics"
 
 // Rotating token colors so adjacent stats stay distinguishable at a
 // glance without inventing a palette beyond the design tokens.
-const VALUE_CLASS_NAMES = ["text-accent", "text-success", "text-info"]
+const VALUE_CLASS_NAMES = ["text-accent-hover", "text-success", "text-info"]
 
 // Scannable proof band between the hero and Experience; rendering from
 // the shared metrics source keeps every value identical to the bullets.

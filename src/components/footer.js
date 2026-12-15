@@ -14,13 +14,13 @@ export default function Footer() {
         <p>Set in Rambla &amp; Muli</p>
         <a
           href="/notes/"
-          className={`font-semibold text-info hover:text-accent ${FOCUS_CLASS_NAME}`}
+          className={`font-semibold text-info hover:text-accent-hover ${FOCUS_CLASS_NAME}`}
         >
           Writing
         </a>
         <a
           href="#about"
-          className={`font-semibold text-info hover:text-accent print:hidden ${FOCUS_CLASS_NAME}`}
+          className={`font-semibold text-info hover:text-accent-hover print:hidden ${FOCUS_CLASS_NAME}`}
         >
           Back to top
         </a>

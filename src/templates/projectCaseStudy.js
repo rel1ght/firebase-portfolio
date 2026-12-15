@@ -38,7 +38,11 @@ export default function ProjectCaseStudy({ pageContext }) {
             {project.title}
           </h1>
           <div className="mb-4 w-full max-w-4xl px-4 text-center">
-            <h6 className="text-success uppercase">{project.tagline}</h6>
+            {/* p styled as the old h6: a tagline is a subtitle, and an
+                h6 straight under the h1 corrupted the heading outline. */}
+            <p className="font-display font-bold text-success uppercase">
+              {project.tagline}
+            </p>
           </div>
         </div>
 
@@ -46,19 +50,19 @@ export default function ProjectCaseStudy({ pageContext }) {
           <dl className="mb-8 flex w-full flex-wrap gap-x-10 gap-y-4 rounded-lg bg-surface p-8">
             {project.role && (
               <div>
-                <dt className="text-accent">Role</dt>
+                <dt className="text-accent-hover">Role</dt>
                 <dd className="mb-0">{project.role}</dd>
               </div>
             )}
             {project.stack && (
               <div>
-                <dt className="text-accent">Stack</dt>
+                <dt className="text-accent-hover">Stack</dt>
                 <dd className="mb-0">{project.stack.join(", ")}</dd>
               </div>
             )}
             {project.outcome && (
               <div>
-                <dt className="text-accent">Outcome</dt>
+                <dt className="text-accent-hover">Outcome</dt>
                 <dd className="mb-0">{project.outcome}</dd>
               </div>
             )}

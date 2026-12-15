@@ -1,9 +1,9 @@
-import React, { useState, useMemo } from "react"
+import React, { useState, useMemo, useRef } from "react"
 import { Tooltip } from "react-tooltip"
 import { FaQuestionCircle } from "react-icons/fa"
 import { skillDict, tags, categories, tagColors } from "../config/skillsList"
 import ClickAwayListener from "react-click-away-listener"
-import { motion, AnimatePresence } from "framer-motion"
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion"
 import SectionHeading from "./sectionHeading"
 
 // Dark canvas text keeps lifted success/info pill backgrounds legible;
@@ -11,20 +11,22 @@ import SectionHeading from "./sectionHeading"
 const FILTER_BTN_ON = {
   info: "border border-info bg-info text-canvas",
   success: "border border-success bg-success text-canvas",
-  warning: "border border-accent bg-accent text-white",
+  // accent-strong is the filled role behind white text; plain accent
+  // behind white only reaches 4.39:1 (see tailwind.css token note).
+  warning: "border border-accent-strong bg-accent-strong text-white",
   light: "border border-text-muted bg-text-muted text-canvas",
 }
 const FILTER_BTN_OFF = {
   info: "border border-info bg-transparent text-info",
   success: "border border-success bg-transparent text-success",
-  warning: "border border-accent bg-transparent text-accent",
+  warning: "border border-accent bg-transparent text-accent-hover",
   light: "border border-text-muted bg-transparent text-text-muted",
 }
 
 const TAG_BG_CLASS = {
   info: "bg-info",
   success: "bg-success",
-  warning: "bg-accent",
+  warning: "bg-accent-strong",
   light: "bg-text-muted",
 }
 
@@ -128,6 +130,7 @@ function getSkillKeysForCategory(category, filteredTagKeys, normalizedQuery) {
 }
 
 export default function Skills() {
+  const shouldReduceMotion = useReducedMotion()
   const [enabledCategories, setEnabledCategories] = useState(
     getInitialEnabledCategories
   )
@@ -203,6 +206,18 @@ export default function Skills() {
                 Clear search &amp; filters
               </button>
             </div>
+          ) : shouldReduceMotion ? (
+            // Height/opacity travel is motion too, so reduced-motion
+            // users get the same sections with no animation wrapper.
+            visibleCategoryKeys.map((visibleCategoryKey) => (
+              <CategorySection
+                category={visibleCategoryKey}
+                key={visibleCategoryKey}
+                enabledTags={enabledTags}
+                normalizedQuery={normalizedQuery}
+                shouldReduceMotion
+              />
+            ))
           ) : (
             <AnimatePresence>
               {visibleCategoryKeys.map((visibleCategoryKey) => (
@@ -256,7 +271,9 @@ function FilterBar({
     <div className="w-full">
       <div className="flex flex-wrap">
         <div className="w-full pt-1 lg:w-auto">
-          <h5>Search</h5>
+          {/* p, not a heading: these label filter groups, and heading
+              order already runs h2 (Skills) straight to h3 categories. */}
+          <p className="font-display font-bold text-heading">Search</p>
           <div className="relative w-60 max-w-full">
             <label htmlFor="skill-search" className="sr-only">
               Search skills
@@ -269,7 +286,7 @@ function FilterBar({
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
               onKeyDown={handleSearchKeyDown}
-              className="w-full rounded-full border border-white/10 bg-surface py-2 pl-3 pr-8 text-sm text-text placeholder:text-text-muted focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+              className="w-full rounded-full border border-white/10 bg-surface py-2 pl-3 pr-8 text-sm text-text placeholder:text-text-muted [&::-webkit-search-cancel-button]:hidden"
             />
             {searchQuery ? (
               <button
@@ -289,7 +306,7 @@ function FilterBar({
           </p>
         </div>
         <div className="w-full pt-1 lg:w-auto">
-          <h5>Categories</h5>
+          <p className="font-display font-bold text-heading">Categories</p>
           <div className="-ml-1">
             {Object.keys(enabledCategories).map((categoryKey) => {
               return (
@@ -305,7 +322,7 @@ function FilterBar({
           </div>
         </div>
         <div className="w-full pt-1 lg:w-auto">
-          <h5>Type</h5>
+          <p className="font-display font-bold text-heading">Type</p>
           <div className="-ml-1">
             {Object.keys(enabledTags).map((tagKey) => {
               return (
@@ -340,6 +357,10 @@ function FilterButton({ itemKey, setItem, text, items, color = "light" }) {
     <button
       type="button"
       onClick={handleClick}
+      aria-pressed={items[itemKey]}
+      aria-describedby={
+        isAquaintedButton ? "aquainted-filter-description" : undefined
+      }
       className={`relative mb-2 ml-0 mr-2 rounded-full px-2 py-2 text-xs uppercase ${HOVER_SHADOW_CLASS_NAME} ${variantClass} ${
         isAquaintedButton ? STRIPED_CLASS_NAME : ""
       }`}
@@ -363,7 +384,14 @@ function FilterButton({ itemKey, setItem, text, items, color = "light" }) {
             >
               Skills I'm familiar with but haven't used as much or as recently
             </Tooltip>
+            {/* The hover tooltip never reaches keyboard users, so the
+                same explanation rides along as the button description. */}
+            <span id="aquainted-filter-description" className="sr-only">
+              Skills I'm familiar with but haven't used as much or as
+              recently
+            </span>
             <div
+              aria-hidden="true"
               className="relative mr-4 inline-block cursor-pointer"
               id="aquaintedTooltip"
             >
@@ -376,7 +404,12 @@ function FilterButton({ itemKey, setItem, text, items, color = "light" }) {
   )
 }
 
-function CategorySection({ category, enabledTags, normalizedQuery }) {
+function CategorySection({
+  category,
+  enabledTags,
+  normalizedQuery,
+  shouldReduceMotion = false,
+}) {
   const filteredTags = useMemo(
     () => getFilteredTagKeys(enabledTags),
     [enabledTags]
@@ -385,6 +418,19 @@ function CategorySection({ category, enabledTags, normalizedQuery }) {
     () => getSkillKeysForCategory(category, filteredTags, normalizedQuery),
     [category, filteredTags, normalizedQuery]
   )
+
+  if (shouldReduceMotion) {
+    return (
+      <div className="w-full pt-5">
+        <h3 className="uppercase">{category}</h3>
+        <div className="-ml-2 flex flex-wrap">
+          {filteredCategorySkillKeys.map((skillKey) => (
+            <Skill key={skillKey} skillKey={skillKey} />
+          ))}
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="w-full pt-5">
@@ -433,6 +479,7 @@ function Skill({ skillKey }) {
   const hasEvidenceLinks = evidenceLinks.length > 0
   const [tooltipIsOpen, setTooltipIsOpen] = useState(false)
   const [isClickFocused, setIsClickFocused] = useState(false)
+  const pillButtonRef = useRef(null)
   function handleHoverIn() {
     if (!tooltipIsOpen) {
       setTooltipIsOpen(true)
@@ -457,6 +504,14 @@ function Skill({ skillKey }) {
     }
     if (tooltipIsOpen) {
       setTooltipIsOpen(false)
+    }
+  }
+  // Escape is the keyboard way out of a pinned tooltip; the pill keeps
+  // focus because it is the control the user pinned it from.
+  function handlePillKeyDown(event) {
+    if (event.key === "Escape" && isClickFocused) {
+      handleClose()
+      pillButtonRef.current?.focus()
     }
   }
   // The tooltip renders outside the pill, so the click-away listener would
@@ -503,12 +558,19 @@ function Skill({ skillKey }) {
         </div>
       </Tooltip>
       <ClickAwayListener onClickAway={handleClose}>
-        <div
+        {/* A real button so keyboard users get Enter/Space activation
+            natively; aria-pressed reports the pinned (clicked) state,
+            which is distinct from the hover-opened tooltip. */}
+        <button
+          ref={pillButtonRef}
+          type="button"
           onClick={handleClickOpen}
           onMouseEnter={handleHoverIn}
           onMouseLeave={handleHoverOut}
+          onKeyDown={handlePillKeyDown}
+          aria-pressed={isClickFocused}
           id={skillKey}
-          className={`relative mb-4 mr-2 cursor-default rounded-full ${HOVER_SHADOW_CLASS_NAME} ${bgColor} ${
+          className={`relative mb-4 mr-2 cursor-default text-left rounded-full ${HOVER_SHADOW_CLASS_NAME} ${bgColor} ${
             striped ? STRIPED_CLASS_NAME : ""
           }`}
         >
@@ -516,11 +578,13 @@ function Skill({ skillKey }) {
             <div
               className={`flex items-center rounded-full px-3 py-1 ${textColor}`}
             >
-              <div className="mr-2 inline-block pb-1">{skill.icon}</div>
+              <div aria-hidden="true" className="mr-2 inline-block pb-1">
+                {skill.icon}
+              </div>
               {skill.title}
             </div>
           </div>
-        </div>
+        </button>
       </ClickAwayListener>
     </>
   )

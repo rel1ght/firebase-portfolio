@@ -69,6 +69,32 @@ describe("Navbar", () => {
     expect(menuContent.className).toContain("hidden")
   })
 
+  test("labels the primary navigation landmark", () => {
+    render(<Navbar siteSections={siteSections} />)
+
+    expect(
+      screen.getByRole("navigation", { name: /primary/i })
+    ).toBeInTheDocument()
+  })
+
+  test("Escape closes the mobile menu and returns focus to the toggle", async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Navbar siteSections={siteSections} />)
+    const menuContent = container.querySelector("#navbarSupportedContent")
+    const toggleButton = screen.getByRole("button", {
+      name: /toggle navigation/i,
+    })
+
+    await user.click(toggleButton)
+    expect(menuContent.className).not.toContain("hidden")
+
+    await user.keyboard("{Escape}")
+
+    expect(menuContent.className).toContain("hidden")
+    expect(toggleButton).toHaveAttribute("aria-expanded", "false")
+    expect(toggleButton).toHaveFocus()
+  })
+
   test("renders the desktop conversion rail and scroll progress bar", () => {
     render(<Navbar siteSections={siteSections} />)
 
@@ -108,6 +134,7 @@ describe("Navbar", () => {
       expect(paletteTriggers.length).toBeGreaterThan(0)
       paletteTriggers.forEach((trigger) => {
         expect(trigger).toHaveTextContent("⌘K")
+        expect(trigger).toHaveAttribute("aria-haspopup", "dialog")
       })
 
       await user.click(paletteTriggers[0])

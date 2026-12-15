@@ -1,7 +1,19 @@
 import React, { useState } from "react"
 
 const CONTROL_BUTTON_CLASS_NAME =
-  "rounded border border-text px-3 py-1 text-sm hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+  "rounded border border-text px-3 py-1 text-sm hover:border-accent hover:text-accent-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+
+// Filename stems are the only per-slide description the data carries, so
+// a stem with separators ("saki-funnel") becomes words; concatenated
+// stems ("msghomepage") stay opaque and the numbered generic wins.
+function getSlideAltDescription(imageSrc) {
+  const fileName = String(imageSrc).split("/").pop() || ""
+  const fileStem = fileName.replace(/\.[^.]*$/, "")
+  if (!/[-_]/.test(fileStem)) {
+    return ""
+  }
+  return fileStem.replace(/[-_]+/g, " ").trim()
+}
 
 // Small purpose-built carousel for case-study screenshots. Replaces a
 // slider library whose CSS/JS shipped on every page for a handful of
@@ -28,7 +40,13 @@ export default function ImageCarousel({ images, label, className = "" }) {
           eagerly; later slides are below the fold until navigated to. */}
       <img
         src={images[activeIndex]}
-        alt={`${label} ${activeIndex + 1}`}
+        alt={
+          getSlideAltDescription(images[activeIndex])
+            ? `${label} ${activeIndex + 1}: ${getSlideAltDescription(
+                images[activeIndex]
+              )}`
+            : `${label} ${activeIndex + 1}`
+        }
         loading={activeIndex === 0 ? "eager" : "lazy"}
         className="mx-auto block w-full max-w-full rounded object-contain"
       />

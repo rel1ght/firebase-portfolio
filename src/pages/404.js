@@ -11,16 +11,18 @@ export default function FourOhFour() {
   return (
     <>
       <Navbar siteSections={siteSections} />
-      <div className="relative flex min-h-screen w-full max-w-full items-center p-0 bg-canvas">
+      <main className="relative flex min-h-screen w-full max-w-full items-center p-0 bg-canvas">
         <div className="flex h-full w-full flex-col items-center justify-center">
           <h1 className="block text-center">
-            <span className="text-accent">404</span>
+            <span className="text-accent-hover">404</span>
           </h1>
-          <h4 className="mt-2 block text-center">
+          {/* p, not h4: nothing sits between the h1 and this line, so a
+              heading here would skip two levels in the outline. */}
+          <p className="mt-2 block text-center font-display font-bold text-heading">
             Sorry, couldn't find what you were looking for
-          </h4>
+          </p>
         </div>
-      </div>
+      </main>
     </>
   )
 }
