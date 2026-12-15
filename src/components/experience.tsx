@@ -81,13 +81,21 @@ export default function Experience() {
   )
 }
 
+interface ExperienceItemProps {
+  startDate: string
+  endDate: string
+  positionName: string
+  employerName: string
+  bulletPoints?: string[]
+}
+
 function ExperienceItem({
   startDate,
   endDate,
   positionName,
   employerName,
   bulletPoints = [],
-}) {
+}: ExperienceItemProps) {
   return (
     <Reveal>
       <article className="mb-5 rounded-theme border border-text/10 bg-surface p-6">

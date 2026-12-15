@@ -1,7 +1,15 @@
 import Reveal from "./reveal"
 
 /** Shared eyebrow + title treatment so every section opens the same way. */
-export default function SectionHeading({ eyebrow, title }) {
+export interface SectionHeadingProps {
+  eyebrow: string
+  title: string
+}
+
+export default function SectionHeading({
+  eyebrow,
+  title,
+}: SectionHeadingProps) {
   return (
     <Reveal>
       <div className="mb-10">

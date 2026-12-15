@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useState, type ReactNode } from "react"
 import { motion, useReducedMotion } from "framer-motion"
 
 /**
@@ -9,7 +9,17 @@ import { motion, useReducedMotion } from "framer-motion"
  * into prerendered HTML, which would leave content invisible for no-JS
  * readers, so the motion wrapper only exists on the client after mount.
  */
-export default function Reveal({ children, delay = 0, className }) {
+export interface RevealProps {
+  children: ReactNode
+  delay?: number
+  className?: string
+}
+
+export default function Reveal({
+  children,
+  delay = 0,
+  className,
+}: RevealProps) {
   const shouldReduceMotion = useReducedMotion()
   const [isMounted, setIsMounted] = useState(false)
 

@@ -1,11 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from "react"
-import { FaLinkedinIn, FaGithub, FaFileAlt } from "react-icons/fa"
-import {
-  CONTACT_EMAIL,
-  GITHUB_URL,
-  LINKEDIN_URL,
-  RESUME_HREF,
-} from "../config/siteLinks"
+import { CONTACT_EMAIL, RESUME_HREF, SOCIAL_LINKS } from "../config/siteLinks"
 
 // Decorative-only, and its wrapper hides it below the lg breakpoint, so
 // load it after the hero text paints and skip the download entirely on
@@ -18,27 +12,6 @@ const FOCUS_CLASS_NAME =
 const PRIMARY_CTA_CLASS_NAME = `inline-flex items-center justify-center rounded-full bg-accent-strong px-6 py-3 font-semibold text-white hover:opacity-90 ${FOCUS_CLASS_NAME}`
 const SECONDARY_CTA_CLASS_NAME = `inline-flex items-center justify-center rounded-full border border-text px-6 py-3 font-semibold text-text hover:border-accent hover:text-accent-hover ${FOCUS_CLASS_NAME}`
 const TEXT_LINK_CLASS_NAME = `text-info hover:text-accent-hover ${FOCUS_CLASS_NAME}`
-
-const SOCIAL_LINKS = [
-  {
-    label: "LinkedIn",
-    href: LINKEDIN_URL,
-    Icon: FaLinkedinIn,
-    ariaLabel: "LinkedIn (opens in new tab)",
-  },
-  {
-    label: "GitHub",
-    href: GITHUB_URL,
-    Icon: FaGithub,
-    ariaLabel: "GitHub (opens in new tab)",
-  },
-  {
-    label: "Résumé",
-    href: RESUME_HREF,
-    Icon: FaFileAlt,
-    ariaLabel: "Résumé PDF (opens in new tab)",
-  },
-]
 
 export default function About() {
   const [shouldLoadParticles, setShouldLoadParticles] = useState(false)

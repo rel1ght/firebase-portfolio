@@ -31,11 +31,11 @@ export default function Education() {
               </div>
               <div className="mt-1">
                 <p>
-                  IT Innovation is a unique degree that combines product
-                  design, entrepreneurship, computer science, and a personal
-                  focus. My focus was in graphic and UX design. The major
-                  prioritizes teaching creative thought, design thinking, and
-                  software development to create innovative solutions.
+                  IT Innovation is a unique degree that combines product design,
+                  entrepreneurship, computer science, and a personal focus. My
+                  focus was in graphic and UX design. The major prioritizes
+                  teaching creative thought, design thinking, and software
+                  development to create innovative solutions.
                 </p>
               </div>
             </div>

@@ -1,19 +1,8 @@
 import { useState } from "react"
-import {
-  FaCheck,
-  FaCopy,
-  FaFileAlt,
-  FaGithub,
-  FaLinkedinIn,
-} from "react-icons/fa"
+import { FaCheck, FaCopy } from "react-icons/fa"
 import SectionHeading from "./sectionHeading"
 import Reveal from "./reveal"
-import {
-  CONTACT_EMAIL,
-  GITHUB_URL,
-  LINKEDIN_URL,
-  RESUME_HREF,
-} from "../config/siteLinks"
+import { CONTACT_EMAIL, SOCIAL_LINKS } from "../config/siteLinks"
 
 const FOCUS_CLASS_NAME =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
@@ -21,31 +10,10 @@ const PRIMARY_CTA_CLASS_NAME = `inline-flex items-center justify-center rounded-
 const SECONDARY_CTA_CLASS_NAME = `inline-flex items-center justify-center gap-2 rounded-full border border-text px-6 py-3 font-semibold text-text hover:border-accent hover:text-accent-hover ${FOCUS_CLASS_NAME}`
 const SOCIAL_LINK_CLASS_NAME = `inline-flex items-center gap-2 rounded-full border border-text/10 bg-surface-raised px-4 py-2 font-semibold text-text hover:border-accent hover:text-accent-hover ${FOCUS_CLASS_NAME}`
 
-const SOCIAL_LINKS = [
-  {
-    label: "LinkedIn",
-    href: LINKEDIN_URL,
-    Icon: FaLinkedinIn,
-    ariaLabel: "LinkedIn (opens in new tab)",
-  },
-  {
-    label: "GitHub",
-    href: GITHUB_URL,
-    Icon: FaGithub,
-    ariaLabel: "GitHub (opens in new tab)",
-  },
-  {
-    label: "Résumé",
-    href: RESUME_HREF,
-    Icon: FaFileAlt,
-    ariaLabel: "Résumé PDF (opens in new tab)",
-  },
-]
-
 // The Clipboard API needs a secure context and user activation, so fall
 // back to a temporary textarea copy where the async API is unavailable or
 // rejected rather than leaving the button silently broken.
-export async function copyEmailToClipboard() {
+export async function copyEmailToClipboard(): Promise<boolean> {
   let didCopyWithClipboardApi = false
   if (
     typeof navigator !== "undefined" &&
