@@ -7,10 +7,10 @@ import Navbar from "../components/navBar"
 import { SiteHead } from "../components/siteHead"
 
 import { siteSections } from "../config/siteSections"
-
-export const Head = SiteHead
 import firebaseSetup from "../config/firebaseSetup"
 import logrocketSetup from "../config/logrocketSetup"
+
+export const Head = SiteHead
 
 export default function Index() {
   useEffect(() => {

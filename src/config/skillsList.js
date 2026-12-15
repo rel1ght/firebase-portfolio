@@ -46,7 +46,7 @@ import {
 } from "react-icons/si"
 import {
   TbBrandAdobeIndesign,
-  TbBrandAdobePremier,
+  TbBrandAdobePremiere,
   TbBrandAdobeXd,
 } from "react-icons/tb"
 import {
@@ -543,7 +543,7 @@ export const skillDict = {
   },
   // premiere
   premiere: {
-    icon: <TbBrandAdobePremier />,
+    icon: <TbBrandAdobePremiere />,
     title: "Premiere",
     description: "",
     category: categories.design,

@@ -6,9 +6,9 @@ import "animate.css"
 import Navbar from "../components/navBar"
 import { SiteHead } from "../components/siteHead"
 import { siteSections } from "../config/siteSections"
+import firebaseSetup from "../config/firebaseSetup"
 
 export const Head = SiteHead
-import firebaseSetup from "../config/firebaseSetup"
 export default function FourOhFour() {
   useEffect(() => {
     firebaseSetup()

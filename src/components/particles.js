@@ -1,29 +1,23 @@
-import React, { useCallback } from "react"
-import ReactParticles from "react-particles"
-import { loadFull } from "tsparticles"
+import React from "react"
+import Particles, { ParticlesProvider } from "@tsparticles/react"
+import { loadSlim } from "@tsparticles/slim"
 
-export default function Particles() {
-  const particlesInit = useCallback(async (engine) => {
-    console.log(engine)
-    // you can initiate the tsParticles instance (engine) here, adding custom shapes or presets
-    // this loads the tsparticles package bundle, it's the easiest method for getting everything ready
-    // starting from v2 you can add only the features you need reducing the bundle size
-    await loadFull(engine)
-  }, [])
-  const particlesLoaded = useCallback(async (container) => {
-    await console.log(container)
-  }, [])
+// Must stay a stable module-level reference: ParticlesProvider throws
+// if the init callback identity changes during the app lifecycle.
+async function initParticles(engine) {
+  await loadSlim(engine)
+}
 
+export default function ParticlesSection() {
   return (
     <div className="pauto particles-container absolute m-0 hidden h-full w-full max-w-full p-0 lg:block">
-      <ReactParticles
-        loaded={particlesLoaded}
-        init={particlesInit}
-        canvasClassName="particlesCanvas"
-        options={configObj}
-        width="100%"
-        height="100%"
-      />
+      <ParticlesProvider init={initParticles}>
+        <Particles
+          id="tsparticles"
+          className="particlesCanvas"
+          options={configObj}
+        />
+      </ParticlesProvider>
     </div>
   )
 }
@@ -50,7 +44,7 @@ const particleConfig = {
     direction: "none",
     random: false,
     straight: false,
-    out_mode: "bounce",
+    outModes: { default: "bounce" },
     bounce: false,
     attract: {
       enable: false,
@@ -69,7 +63,7 @@ function sideParticle(x, y, size = 100) {
         direction: "none",
         random: false,
         straight: false,
-        out_mode: "bounce",
+        outModes: { default: "bounce" },
         bounce: true,
         attract: {
           enable: false,
@@ -125,24 +119,24 @@ const configObj = {
     opacity: {
       value: 1,
       random: false,
-      anim: {
+      animation: {
         enable: false,
         speed: 1,
-        opacity_min: 0.1,
+        minimum: 0.1,
         sync: false,
       },
     },
     size: {
       value: 200,
       random: true,
-      anim: {
+      animation: {
         enable: true,
         speed: 10,
-        size_min: 5,
+        minimum: 5,
         sync: false,
       },
     },
-    line_linked: {
+    links: {
       enable: false,
       distance: 160,
       color: "#282a36",
@@ -155,7 +149,7 @@ const configObj = {
       direction: "none",
       random: false,
       straight: false,
-      out_mode: "bounce",
+      outModes: { default: "bounce" },
       bounce: false,
       attract: {
         enable: false,
@@ -183,12 +177,12 @@ const configObj = {
   interactivity: {
     detect_on: "window",
     events: {
-      onhover: {
+      onHover: {
         enable: true,
         mode: "none",
         parallax: { enable: true, force: 10000, smooth: 2 },
       },
-      onclick: {
+      onClick: {
         enable: false,
         mode: "push",
       },

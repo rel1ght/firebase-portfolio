@@ -1,5 +1,4 @@
 import React, { useState, useMemo } from "react"
-import { without } from "lodash"
 import { Tooltip } from "react-tooltip"
 import { FaQuestionCircle } from "react-icons/fa"
 import { skillDict, tags, categories, tagColors } from "../config/skillsList"
@@ -171,7 +170,7 @@ function FilterButton({ itemKey, setItem, text, items, color = "light" }) {
           <div className="hidden lg:inline-block">
             <Tooltip
               positionStrategy="fixed"
-              anchorId="aquaintedTooltip"
+              anchorSelect="#aquaintedTooltip"
               place="right"
               offset={30}
               className="tooltip"
@@ -202,7 +201,9 @@ function CategorySection({ category, enabledTags }) {
           // e.g. if a skill has the tool and aquainted tags, and the enabled tags are knowledge and tool,
           // don't show it, but do show a skill that only has the knowledge tag,
           // only has the tool tag, or has both the knowledge and tool tags
-          !without(skillDict[skillKey].tags, ...filteredTags).length
+          !skillDict[skillKey].tags.filter(
+            (tagName) => !filteredTags.includes(tagName)
+          ).length
       )
       .sort((skillKey1, skillKey2) => {
         if (
@@ -297,7 +298,7 @@ function Skill({ skillKey }) {
     <>
       <Tooltip
         positionStrategy="fixed"
-        anchorId={skillKey}
+        anchorSelect={`#${skillKey}`}
         isOpen={tooltipIsOpen}
         className="tooltip"
       >

@@ -107,7 +107,7 @@ export default function SakiContent() {
                           <div className="ml-2 hidden lg:inline-block">
                             <Tooltip
                               positionStrategy="fixed"
-                              anchorId="quickExitTooltip"
+                              anchorSelect="#quickExitTooltip"
                               place="top"
                               offset={30}
                               className="tooltip"
